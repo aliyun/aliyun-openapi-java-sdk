@@ -23,9 +23,9 @@ public class VerifySmsCodeResponseUnmarshaller {
 	public static VerifySmsCodeResponse unmarshall(VerifySmsCodeResponse verifySmsCodeResponse, UnmarshallerContext _ctx) {
 		
 		verifySmsCodeResponse.setRequestId(_ctx.stringValue("VerifySmsCodeResponse.RequestId"));
-		verifySmsCodeResponse.setCode(_ctx.stringValue("VerifySmsCodeResponse.Code"));
 		verifySmsCodeResponse.setMessage(_ctx.stringValue("VerifySmsCodeResponse.Message"));
 		verifySmsCodeResponse.setData(_ctx.booleanValue("VerifySmsCodeResponse.Data"));
+		verifySmsCodeResponse.setCode(_ctx.stringValue("VerifySmsCodeResponse.Code"));
 	 
 	 	return verifySmsCodeResponse;
 	}

@@ -28,8 +28,8 @@ public class QueryGateVerifyBillingPublicResponseUnmarshaller {
 	public static QueryGateVerifyBillingPublicResponse unmarshall(QueryGateVerifyBillingPublicResponse queryGateVerifyBillingPublicResponse, UnmarshallerContext _ctx) {
 		
 		queryGateVerifyBillingPublicResponse.setRequestId(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.RequestId"));
-		queryGateVerifyBillingPublicResponse.setCode(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Code"));
 		queryGateVerifyBillingPublicResponse.setMessage(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Message"));
+		queryGateVerifyBillingPublicResponse.setCode(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Code"));
 
 		Data data = new Data();
 		data.setAmountSum(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Data.AmountSum"));
@@ -38,12 +38,12 @@ public class QueryGateVerifyBillingPublicResponseUnmarshaller {
 		for (int i = 0; i < _ctx.lengthValue("QueryGateVerifyBillingPublicResponse.Data.SceneBillingList.Length"); i++) {
 			SceneBillingListItem sceneBillingListItem = new SceneBillingListItem();
 			sceneBillingListItem.setAdd(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Data.SceneBillingList["+ i +"].Add"));
-			sceneBillingListItem.setSinglePrice(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Data.SceneBillingList["+ i +"].SinglePrice"));
-			sceneBillingListItem.setAmount(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Data.SceneBillingList["+ i +"].Amount"));
-			sceneBillingListItem.setItemName(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Data.SceneBillingList["+ i +"].ItemName"));
-			sceneBillingListItem.setSceneCode(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Data.SceneBillingList["+ i +"].SceneCode"));
-			sceneBillingListItem.setAppName(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Data.SceneBillingList["+ i +"].AppName"));
 			sceneBillingListItem.setSceneName(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Data.SceneBillingList["+ i +"].SceneName"));
+			sceneBillingListItem.setAmount(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Data.SceneBillingList["+ i +"].Amount"));
+			sceneBillingListItem.setSceneCode(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Data.SceneBillingList["+ i +"].SceneCode"));
+			sceneBillingListItem.setItemName(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Data.SceneBillingList["+ i +"].ItemName"));
+			sceneBillingListItem.setSinglePrice(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Data.SceneBillingList["+ i +"].SinglePrice"));
+			sceneBillingListItem.setAppName(_ctx.stringValue("QueryGateVerifyBillingPublicResponse.Data.SceneBillingList["+ i +"].AppName"));
 
 			sceneBillingList.add(sceneBillingListItem);
 		}

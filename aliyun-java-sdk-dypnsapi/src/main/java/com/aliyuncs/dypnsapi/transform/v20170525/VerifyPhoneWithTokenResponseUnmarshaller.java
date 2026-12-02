@@ -24,8 +24,8 @@ public class VerifyPhoneWithTokenResponseUnmarshaller {
 	public static VerifyPhoneWithTokenResponse unmarshall(VerifyPhoneWithTokenResponse verifyPhoneWithTokenResponse, UnmarshallerContext _ctx) {
 		
 		verifyPhoneWithTokenResponse.setRequestId(_ctx.stringValue("VerifyPhoneWithTokenResponse.RequestId"));
-		verifyPhoneWithTokenResponse.setCode(_ctx.stringValue("VerifyPhoneWithTokenResponse.Code"));
 		verifyPhoneWithTokenResponse.setMessage(_ctx.stringValue("VerifyPhoneWithTokenResponse.Message"));
+		verifyPhoneWithTokenResponse.setCode(_ctx.stringValue("VerifyPhoneWithTokenResponse.Code"));
 
 		GateVerify gateVerify = new GateVerify();
 		gateVerify.setVerifyResult(_ctx.stringValue("VerifyPhoneWithTokenResponse.GateVerify.VerifyResult"));

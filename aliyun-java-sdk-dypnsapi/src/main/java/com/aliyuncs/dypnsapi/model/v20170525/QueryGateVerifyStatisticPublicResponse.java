@@ -25,21 +25,13 @@ import com.aliyuncs.transform.UnmarshallerContext;
  */
 public class QueryGateVerifyStatisticPublicResponse extends AcsResponse {
 
-	private String code;
-
 	private String message;
 
 	private String requestId;
 
+	private String code;
+
 	private Data data;
-
-	public String getCode() {
-		return this.code;
-	}
-
-	public void setCode(String code) {
-		this.code = code;
-	}
 
 	public String getMessage() {
 		return this.message;
@@ -57,6 +49,14 @@ public class QueryGateVerifyStatisticPublicResponse extends AcsResponse {
 		this.requestId = requestId;
 	}
 
+	public String getCode() {
+		return this.code;
+	}
+
+	public void setCode(String code) {
+		this.code = code;
+	}
+
 	public Data getData() {
 		return this.data;
 	}
@@ -67,15 +67,23 @@ public class QueryGateVerifyStatisticPublicResponse extends AcsResponse {
 
 	public static class Data {
 
+		private Long totalUnknown;
+
 		private Long totalFail;
 
 		private Long total;
 
 		private Long totalSuccess;
 
-		private Long totalUnknown;
-
 		private List<DayStatisticItem> dayStatistic;
+
+		public Long getTotalUnknown() {
+			return this.totalUnknown;
+		}
+
+		public void setTotalUnknown(Long totalUnknown) {
+			this.totalUnknown = totalUnknown;
+		}
 
 		public Long getTotalFail() {
 			return this.totalFail;
@@ -101,14 +109,6 @@ public class QueryGateVerifyStatisticPublicResponse extends AcsResponse {
 			this.totalSuccess = totalSuccess;
 		}
 
-		public Long getTotalUnknown() {
-			return this.totalUnknown;
-		}
-
-		public void setTotalUnknown(Long totalUnknown) {
-			this.totalUnknown = totalUnknown;
-		}
-
 		public List<DayStatisticItem> getDayStatistic() {
 			return this.dayStatistic;
 		}
@@ -119,13 +119,29 @@ public class QueryGateVerifyStatisticPublicResponse extends AcsResponse {
 
 		public static class DayStatisticItem {
 
+			private Long totalUnknown;
+
+			private Long totalFail;
+
 			private String statisticDateStr;
 
 			private Long totalSuccess;
 
-			private Long totalFail;
+			public Long getTotalUnknown() {
+				return this.totalUnknown;
+			}
 
-			private Long totalUnknown;
+			public void setTotalUnknown(Long totalUnknown) {
+				this.totalUnknown = totalUnknown;
+			}
+
+			public Long getTotalFail() {
+				return this.totalFail;
+			}
+
+			public void setTotalFail(Long totalFail) {
+				this.totalFail = totalFail;
+			}
 
 			public String getStatisticDateStr() {
 				return this.statisticDateStr;
@@ -141,22 +157,6 @@ public class QueryGateVerifyStatisticPublicResponse extends AcsResponse {
 
 			public void setTotalSuccess(Long totalSuccess) {
 				this.totalSuccess = totalSuccess;
-			}
-
-			public Long getTotalFail() {
-				return this.totalFail;
-			}
-
-			public void setTotalFail(Long totalFail) {
-				this.totalFail = totalFail;
-			}
-
-			public Long getTotalUnknown() {
-				return this.totalUnknown;
-			}
-
-			public void setTotalUnknown(Long totalUnknown) {
-				this.totalUnknown = totalUnknown;
 			}
 		}
 	}

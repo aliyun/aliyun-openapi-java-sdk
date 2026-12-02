@@ -27,23 +27,17 @@ public class CheckSmsVerifyCodeRequest extends RpcAcsRequest<CheckSmsVerifyCodeR
 
 	private Long caseAuthPolicy;
 
-	private Long resourceOwnerId;
-
 	private String countryCode;
 
 	private String phoneNumber;
 
 	private String verifyCode;
 
-	private String resourceOwnerAccount;
-
-	private Long ownerId;
-
 	private String schemeName;
 
 	private String outId;
 	public CheckSmsVerifyCodeRequest() {
-		super("Dypnsapi", "2017-05-25", "CheckSmsVerifyCode", "dypnsapi");
+		super("Dypnsapi", "2017-05-25", "CheckSmsVerifyCode", "PhoneNumberVerificationService");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
@@ -59,17 +53,6 @@ public class CheckSmsVerifyCodeRequest extends RpcAcsRequest<CheckSmsVerifyCodeR
 		this.caseAuthPolicy = caseAuthPolicy;
 		if(caseAuthPolicy != null){
 			putQueryParameter("CaseAuthPolicy", caseAuthPolicy.toString());
-		}
-	}
-
-	public Long getResourceOwnerId() {
-		return this.resourceOwnerId;
-	}
-
-	public void setResourceOwnerId(Long resourceOwnerId) {
-		this.resourceOwnerId = resourceOwnerId;
-		if(resourceOwnerId != null){
-			putQueryParameter("ResourceOwnerId", resourceOwnerId.toString());
 		}
 	}
 
@@ -103,28 +86,6 @@ public class CheckSmsVerifyCodeRequest extends RpcAcsRequest<CheckSmsVerifyCodeR
 		this.verifyCode = verifyCode;
 		if(verifyCode != null){
 			putQueryParameter("VerifyCode", verifyCode);
-		}
-	}
-
-	public String getResourceOwnerAccount() {
-		return this.resourceOwnerAccount;
-	}
-
-	public void setResourceOwnerAccount(String resourceOwnerAccount) {
-		this.resourceOwnerAccount = resourceOwnerAccount;
-		if(resourceOwnerAccount != null){
-			putQueryParameter("ResourceOwnerAccount", resourceOwnerAccount);
-		}
-	}
-
-	public Long getOwnerId() {
-		return this.ownerId;
-	}
-
-	public void setOwnerId(Long ownerId) {
-		this.ownerId = ownerId;
-		if(ownerId != null){
-			putQueryParameter("OwnerId", ownerId.toString());
 		}
 	}
 

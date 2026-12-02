@@ -25,21 +25,13 @@ import com.aliyuncs.transform.UnmarshallerContext;
  */
 public class QueryGateVerifyBillingPublicResponse extends AcsResponse {
 
-	private String code;
-
 	private String message;
 
 	private String requestId;
 
+	private String code;
+
 	private Data data;
-
-	public String getCode() {
-		return this.code;
-	}
-
-	public void setCode(String code) {
-		this.code = code;
-	}
 
 	public String getMessage() {
 		return this.message;
@@ -55,6 +47,14 @@ public class QueryGateVerifyBillingPublicResponse extends AcsResponse {
 
 	public void setRequestId(String requestId) {
 		this.requestId = requestId;
+	}
+
+	public String getCode() {
+		return this.code;
+	}
+
+	public void setCode(String code) {
+		this.code = code;
 	}
 
 	public Data getData() {
@@ -91,17 +91,17 @@ public class QueryGateVerifyBillingPublicResponse extends AcsResponse {
 
 			private String add;
 
-			private String singlePrice;
+			private String sceneName;
 
 			private String amount;
 
-			private String itemName;
-
 			private String sceneCode;
 
-			private String appName;
+			private String itemName;
 
-			private String sceneName;
+			private String singlePrice;
+
+			private String appName;
 
 			public String getAdd() {
 				return this.add;
@@ -111,12 +111,12 @@ public class QueryGateVerifyBillingPublicResponse extends AcsResponse {
 				this.add = add;
 			}
 
-			public String getSinglePrice() {
-				return this.singlePrice;
+			public String getSceneName() {
+				return this.sceneName;
 			}
 
-			public void setSinglePrice(String singlePrice) {
-				this.singlePrice = singlePrice;
+			public void setSceneName(String sceneName) {
+				this.sceneName = sceneName;
 			}
 
 			public String getAmount() {
@@ -127,14 +127,6 @@ public class QueryGateVerifyBillingPublicResponse extends AcsResponse {
 				this.amount = amount;
 			}
 
-			public String getItemName() {
-				return this.itemName;
-			}
-
-			public void setItemName(String itemName) {
-				this.itemName = itemName;
-			}
-
 			public String getSceneCode() {
 				return this.sceneCode;
 			}
@@ -143,20 +135,28 @@ public class QueryGateVerifyBillingPublicResponse extends AcsResponse {
 				this.sceneCode = sceneCode;
 			}
 
+			public String getItemName() {
+				return this.itemName;
+			}
+
+			public void setItemName(String itemName) {
+				this.itemName = itemName;
+			}
+
+			public String getSinglePrice() {
+				return this.singlePrice;
+			}
+
+			public void setSinglePrice(String singlePrice) {
+				this.singlePrice = singlePrice;
+			}
+
 			public String getAppName() {
 				return this.appName;
 			}
 
 			public void setAppName(String appName) {
 				this.appName = appName;
-			}
-
-			public String getSceneName() {
-				return this.sceneName;
-			}
-
-			public void setSceneName(String sceneName) {
-				this.sceneName = sceneName;
 			}
 		}
 	}

@@ -47,7 +47,7 @@ public class CreateSchemeConfigRequest extends RpcAcsRequest<CreateSchemeConfigR
 
 	private String androidPackageName;
 	public CreateSchemeConfigRequest() {
-		super("Dypnsapi", "2017-05-25", "CreateSchemeConfig", "dypnsapi");
+		super("Dypnsapi", "2017-05-25", "CreateSchemeConfig", "PhoneNumberVerificationService");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);

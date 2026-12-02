@@ -24,8 +24,8 @@ public class GetPhoneWithTokenResponseUnmarshaller {
 	public static GetPhoneWithTokenResponse unmarshall(GetPhoneWithTokenResponse getPhoneWithTokenResponse, UnmarshallerContext _ctx) {
 		
 		getPhoneWithTokenResponse.setRequestId(_ctx.stringValue("GetPhoneWithTokenResponse.RequestId"));
-		getPhoneWithTokenResponse.setCode(_ctx.stringValue("GetPhoneWithTokenResponse.Code"));
 		getPhoneWithTokenResponse.setMessage(_ctx.stringValue("GetPhoneWithTokenResponse.Message"));
+		getPhoneWithTokenResponse.setCode(_ctx.stringValue("GetPhoneWithTokenResponse.Code"));
 
 		Data data = new Data();
 		data.setMobile(_ctx.stringValue("GetPhoneWithTokenResponse.Data.Mobile"));

@@ -24,8 +24,8 @@ public class GetMobileResponseUnmarshaller {
 	public static GetMobileResponse unmarshall(GetMobileResponse getMobileResponse, UnmarshallerContext _ctx) {
 		
 		getMobileResponse.setRequestId(_ctx.stringValue("GetMobileResponse.RequestId"));
-		getMobileResponse.setCode(_ctx.stringValue("GetMobileResponse.Code"));
 		getMobileResponse.setMessage(_ctx.stringValue("GetMobileResponse.Message"));
+		getMobileResponse.setCode(_ctx.stringValue("GetMobileResponse.Code"));
 
 		GetMobileResultDTO getMobileResultDTO = new GetMobileResultDTO();
 		getMobileResultDTO.setMobile(_ctx.stringValue("GetMobileResponse.GetMobileResultDTO.Mobile"));

@@ -24,8 +24,8 @@ public class DescribeVerifySchemeResponseUnmarshaller {
 	public static DescribeVerifySchemeResponse unmarshall(DescribeVerifySchemeResponse describeVerifySchemeResponse, UnmarshallerContext _ctx) {
 		
 		describeVerifySchemeResponse.setRequestId(_ctx.stringValue("DescribeVerifySchemeResponse.RequestId"));
-		describeVerifySchemeResponse.setCode(_ctx.stringValue("DescribeVerifySchemeResponse.Code"));
 		describeVerifySchemeResponse.setMessage(_ctx.stringValue("DescribeVerifySchemeResponse.Message"));
+		describeVerifySchemeResponse.setCode(_ctx.stringValue("DescribeVerifySchemeResponse.Code"));
 
 		SchemeQueryResultDTO schemeQueryResultDTO = new SchemeQueryResultDTO();
 		schemeQueryResultDTO.setAppEncryptInfo(_ctx.stringValue("DescribeVerifySchemeResponse.SchemeQueryResultDTO.AppEncryptInfo"));

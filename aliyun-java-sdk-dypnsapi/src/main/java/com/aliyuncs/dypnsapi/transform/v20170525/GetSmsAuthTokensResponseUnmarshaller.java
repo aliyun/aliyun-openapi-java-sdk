@@ -24,15 +24,15 @@ public class GetSmsAuthTokensResponseUnmarshaller {
 	public static GetSmsAuthTokensResponse unmarshall(GetSmsAuthTokensResponse getSmsAuthTokensResponse, UnmarshallerContext _ctx) {
 		
 		getSmsAuthTokensResponse.setRequestId(_ctx.stringValue("GetSmsAuthTokensResponse.RequestId"));
-		getSmsAuthTokensResponse.setCode(_ctx.stringValue("GetSmsAuthTokensResponse.Code"));
 		getSmsAuthTokensResponse.setMessage(_ctx.stringValue("GetSmsAuthTokensResponse.Message"));
+		getSmsAuthTokensResponse.setCode(_ctx.stringValue("GetSmsAuthTokensResponse.Code"));
 
 		Data data = new Data();
-		data.setBizToken(_ctx.stringValue("GetSmsAuthTokensResponse.Data.BizToken"));
-		data.setStsAccessKeySecret(_ctx.stringValue("GetSmsAuthTokensResponse.Data.StsAccessKeySecret"));
 		data.setStsAccessKeyId(_ctx.stringValue("GetSmsAuthTokensResponse.Data.StsAccessKeyId"));
-		data.setExpireTime(_ctx.longValue("GetSmsAuthTokensResponse.Data.ExpireTime"));
 		data.setStsToken(_ctx.stringValue("GetSmsAuthTokensResponse.Data.StsToken"));
+		data.setBizToken(_ctx.stringValue("GetSmsAuthTokensResponse.Data.BizToken"));
+		data.setExpireTime(_ctx.longValue("GetSmsAuthTokensResponse.Data.ExpireTime"));
+		data.setStsAccessKeySecret(_ctx.stringValue("GetSmsAuthTokensResponse.Data.StsAccessKeySecret"));
 		getSmsAuthTokensResponse.setData(data);
 	 
 	 	return getSmsAuthTokensResponse;

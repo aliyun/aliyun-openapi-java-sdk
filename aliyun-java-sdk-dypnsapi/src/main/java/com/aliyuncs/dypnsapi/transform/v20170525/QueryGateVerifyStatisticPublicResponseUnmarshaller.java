@@ -28,22 +28,22 @@ public class QueryGateVerifyStatisticPublicResponseUnmarshaller {
 	public static QueryGateVerifyStatisticPublicResponse unmarshall(QueryGateVerifyStatisticPublicResponse queryGateVerifyStatisticPublicResponse, UnmarshallerContext _ctx) {
 		
 		queryGateVerifyStatisticPublicResponse.setRequestId(_ctx.stringValue("QueryGateVerifyStatisticPublicResponse.RequestId"));
-		queryGateVerifyStatisticPublicResponse.setCode(_ctx.stringValue("QueryGateVerifyStatisticPublicResponse.Code"));
 		queryGateVerifyStatisticPublicResponse.setMessage(_ctx.stringValue("QueryGateVerifyStatisticPublicResponse.Message"));
+		queryGateVerifyStatisticPublicResponse.setCode(_ctx.stringValue("QueryGateVerifyStatisticPublicResponse.Code"));
 
 		Data data = new Data();
+		data.setTotalUnknown(_ctx.longValue("QueryGateVerifyStatisticPublicResponse.Data.TotalUnknown"));
 		data.setTotalFail(_ctx.longValue("QueryGateVerifyStatisticPublicResponse.Data.TotalFail"));
 		data.setTotal(_ctx.longValue("QueryGateVerifyStatisticPublicResponse.Data.Total"));
 		data.setTotalSuccess(_ctx.longValue("QueryGateVerifyStatisticPublicResponse.Data.TotalSuccess"));
-		data.setTotalUnknown(_ctx.longValue("QueryGateVerifyStatisticPublicResponse.Data.TotalUnknown"));
 
 		List<DayStatisticItem> dayStatistic = new ArrayList<DayStatisticItem>();
 		for (int i = 0; i < _ctx.lengthValue("QueryGateVerifyStatisticPublicResponse.Data.DayStatistic.Length"); i++) {
 			DayStatisticItem dayStatisticItem = new DayStatisticItem();
+			dayStatisticItem.setTotalUnknown(_ctx.longValue("QueryGateVerifyStatisticPublicResponse.Data.DayStatistic["+ i +"].TotalUnknown"));
+			dayStatisticItem.setTotalFail(_ctx.longValue("QueryGateVerifyStatisticPublicResponse.Data.DayStatistic["+ i +"].TotalFail"));
 			dayStatisticItem.setStatisticDateStr(_ctx.stringValue("QueryGateVerifyStatisticPublicResponse.Data.DayStatistic["+ i +"].StatisticDateStr"));
 			dayStatisticItem.setTotalSuccess(_ctx.longValue("QueryGateVerifyStatisticPublicResponse.Data.DayStatistic["+ i +"].TotalSuccess"));
-			dayStatisticItem.setTotalFail(_ctx.longValue("QueryGateVerifyStatisticPublicResponse.Data.DayStatistic["+ i +"].TotalFail"));
-			dayStatisticItem.setTotalUnknown(_ctx.longValue("QueryGateVerifyStatisticPublicResponse.Data.DayStatistic["+ i +"].TotalUnknown"));
 
 			dayStatistic.add(dayStatisticItem);
 		}

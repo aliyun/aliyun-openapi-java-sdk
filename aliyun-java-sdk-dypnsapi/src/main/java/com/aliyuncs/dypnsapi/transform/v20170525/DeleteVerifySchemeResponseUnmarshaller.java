@@ -23,8 +23,8 @@ public class DeleteVerifySchemeResponseUnmarshaller {
 	public static DeleteVerifySchemeResponse unmarshall(DeleteVerifySchemeResponse deleteVerifySchemeResponse, UnmarshallerContext _ctx) {
 		
 		deleteVerifySchemeResponse.setRequestId(_ctx.stringValue("DeleteVerifySchemeResponse.RequestId"));
-		deleteVerifySchemeResponse.setCode(_ctx.stringValue("DeleteVerifySchemeResponse.Code"));
 		deleteVerifySchemeResponse.setMessage(_ctx.stringValue("DeleteVerifySchemeResponse.Message"));
+		deleteVerifySchemeResponse.setCode(_ctx.stringValue("DeleteVerifySchemeResponse.Code"));
 		deleteVerifySchemeResponse.setResult(_ctx.booleanValue("DeleteVerifySchemeResponse.Result"));
 	 
 	 	return deleteVerifySchemeResponse;

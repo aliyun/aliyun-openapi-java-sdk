@@ -24,21 +24,13 @@ import com.aliyuncs.transform.UnmarshallerContext;
  */
 public class GetAuthTokenResponse extends AcsResponse {
 
-	private String code;
-
 	private String message;
 
 	private String requestId;
 
+	private String code;
+
 	private TokenInfo tokenInfo;
-
-	public String getCode() {
-		return this.code;
-	}
-
-	public void setCode(String code) {
-		this.code = code;
-	}
 
 	public String getMessage() {
 		return this.message;
@@ -56,6 +48,14 @@ public class GetAuthTokenResponse extends AcsResponse {
 		this.requestId = requestId;
 	}
 
+	public String getCode() {
+		return this.code;
+	}
+
+	public void setCode(String code) {
+		this.code = code;
+	}
+
 	public TokenInfo getTokenInfo() {
 		return this.tokenInfo;
 	}
@@ -66,17 +66,9 @@ public class GetAuthTokenResponse extends AcsResponse {
 
 	public static class TokenInfo {
 
-		private String accessToken;
-
 		private String jwtToken;
 
-		public String getAccessToken() {
-			return this.accessToken;
-		}
-
-		public void setAccessToken(String accessToken) {
-			this.accessToken = accessToken;
-		}
+		private String accessToken;
 
 		public String getJwtToken() {
 			return this.jwtToken;
@@ -84,6 +76,14 @@ public class GetAuthTokenResponse extends AcsResponse {
 
 		public void setJwtToken(String jwtToken) {
 			this.jwtToken = jwtToken;
+		}
+
+		public String getAccessToken() {
+			return this.accessToken;
+		}
+
+		public void setAccessToken(String accessToken) {
+			this.accessToken = accessToken;
 		}
 	}
 

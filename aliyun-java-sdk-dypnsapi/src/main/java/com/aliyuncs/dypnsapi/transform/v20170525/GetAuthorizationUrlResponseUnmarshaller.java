@@ -24,8 +24,8 @@ public class GetAuthorizationUrlResponseUnmarshaller {
 	public static GetAuthorizationUrlResponse unmarshall(GetAuthorizationUrlResponse getAuthorizationUrlResponse, UnmarshallerContext _ctx) {
 		
 		getAuthorizationUrlResponse.setRequestId(_ctx.stringValue("GetAuthorizationUrlResponse.RequestId"));
-		getAuthorizationUrlResponse.setCode(_ctx.stringValue("GetAuthorizationUrlResponse.Code"));
 		getAuthorizationUrlResponse.setMessage(_ctx.stringValue("GetAuthorizationUrlResponse.Message"));
+		getAuthorizationUrlResponse.setCode(_ctx.stringValue("GetAuthorizationUrlResponse.Code"));
 
 		Data data = new Data();
 		data.setAuthorizationUrl(_ctx.stringValue("GetAuthorizationUrlResponse.Data.AuthorizationUrl"));

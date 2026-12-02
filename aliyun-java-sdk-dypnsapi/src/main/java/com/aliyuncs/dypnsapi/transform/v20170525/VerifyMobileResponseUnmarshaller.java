@@ -24,8 +24,8 @@ public class VerifyMobileResponseUnmarshaller {
 	public static VerifyMobileResponse unmarshall(VerifyMobileResponse verifyMobileResponse, UnmarshallerContext _ctx) {
 		
 		verifyMobileResponse.setRequestId(_ctx.stringValue("VerifyMobileResponse.RequestId"));
-		verifyMobileResponse.setCode(_ctx.stringValue("VerifyMobileResponse.Code"));
 		verifyMobileResponse.setMessage(_ctx.stringValue("VerifyMobileResponse.Message"));
+		verifyMobileResponse.setCode(_ctx.stringValue("VerifyMobileResponse.Code"));
 
 		GateVerifyResultDTO gateVerifyResultDTO = new GateVerifyResultDTO();
 		gateVerifyResultDTO.setVerifyResult(_ctx.stringValue("VerifyMobileResponse.GateVerifyResultDTO.VerifyResult"));

@@ -24,12 +24,12 @@ public class GetAuthTokenResponseUnmarshaller {
 	public static GetAuthTokenResponse unmarshall(GetAuthTokenResponse getAuthTokenResponse, UnmarshallerContext _ctx) {
 		
 		getAuthTokenResponse.setRequestId(_ctx.stringValue("GetAuthTokenResponse.RequestId"));
-		getAuthTokenResponse.setCode(_ctx.stringValue("GetAuthTokenResponse.Code"));
 		getAuthTokenResponse.setMessage(_ctx.stringValue("GetAuthTokenResponse.Message"));
+		getAuthTokenResponse.setCode(_ctx.stringValue("GetAuthTokenResponse.Code"));
 
 		TokenInfo tokenInfo = new TokenInfo();
-		tokenInfo.setAccessToken(_ctx.stringValue("GetAuthTokenResponse.TokenInfo.AccessToken"));
 		tokenInfo.setJwtToken(_ctx.stringValue("GetAuthTokenResponse.TokenInfo.JwtToken"));
+		tokenInfo.setAccessToken(_ctx.stringValue("GetAuthTokenResponse.TokenInfo.AccessToken"));
 		getAuthTokenResponse.setTokenInfo(tokenInfo);
 	 
 	 	return getAuthTokenResponse;

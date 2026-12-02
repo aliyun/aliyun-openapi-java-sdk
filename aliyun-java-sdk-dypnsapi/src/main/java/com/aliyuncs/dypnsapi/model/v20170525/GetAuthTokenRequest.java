@@ -47,7 +47,7 @@ public class GetAuthTokenRequest extends RpcAcsRequest<GetAuthTokenResponse> {
 
 	private Integer cmApiCode;
 	public GetAuthTokenRequest() {
-		super("Dypnsapi", "2017-05-25", "GetAuthToken", "dypnsapi");
+		super("Dypnsapi", "2017-05-25", "GetAuthToken", "PhoneNumberVerificationService");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);

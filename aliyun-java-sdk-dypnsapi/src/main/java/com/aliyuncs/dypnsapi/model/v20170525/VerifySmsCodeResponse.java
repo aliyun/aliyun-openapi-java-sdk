@@ -24,21 +24,13 @@ import com.aliyuncs.transform.UnmarshallerContext;
  */
 public class VerifySmsCodeResponse extends AcsResponse {
 
-	private String code;
-
 	private String message;
-
-	private Boolean data;
 
 	private String requestId;
 
-	public String getCode() {
-		return this.code;
-	}
+	private Boolean data;
 
-	public void setCode(String code) {
-		this.code = code;
-	}
+	private String code;
 
 	public String getMessage() {
 		return this.message;
@@ -46,6 +38,14 @@ public class VerifySmsCodeResponse extends AcsResponse {
 
 	public void setMessage(String message) {
 		this.message = message;
+	}
+
+	public String getRequestId() {
+		return this.requestId;
+	}
+
+	public void setRequestId(String requestId) {
+		this.requestId = requestId;
 	}
 
 	public Boolean getData() {
@@ -56,12 +56,12 @@ public class VerifySmsCodeResponse extends AcsResponse {
 		this.data = data;
 	}
 
-	public String getRequestId() {
-		return this.requestId;
+	public String getCode() {
+		return this.code;
 	}
 
-	public void setRequestId(String requestId) {
-		this.requestId = requestId;
+	public void setCode(String code) {
+		this.code = code;
 	}
 
 	@Override

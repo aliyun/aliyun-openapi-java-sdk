@@ -24,21 +24,13 @@ import com.aliyuncs.transform.UnmarshallerContext;
  */
 public class GetSmsAuthTokensResponse extends AcsResponse {
 
-	private String code;
-
 	private String message;
 
 	private String requestId;
 
+	private String code;
+
 	private Data data;
-
-	public String getCode() {
-		return this.code;
-	}
-
-	public void setCode(String code) {
-		this.code = code;
-	}
 
 	public String getMessage() {
 		return this.message;
@@ -56,6 +48,14 @@ public class GetSmsAuthTokensResponse extends AcsResponse {
 		this.requestId = requestId;
 	}
 
+	public String getCode() {
+		return this.code;
+	}
+
+	public void setCode(String code) {
+		this.code = code;
+	}
+
 	public Data getData() {
 		return this.data;
 	}
@@ -66,31 +66,15 @@ public class GetSmsAuthTokensResponse extends AcsResponse {
 
 	public static class Data {
 
-		private String bizToken;
-
-		private String stsAccessKeySecret;
-
 		private String stsAccessKeyId;
-
-		private Long expireTime;
 
 		private String stsToken;
 
-		public String getBizToken() {
-			return this.bizToken;
-		}
+		private String bizToken;
 
-		public void setBizToken(String bizToken) {
-			this.bizToken = bizToken;
-		}
+		private Long expireTime;
 
-		public String getStsAccessKeySecret() {
-			return this.stsAccessKeySecret;
-		}
-
-		public void setStsAccessKeySecret(String stsAccessKeySecret) {
-			this.stsAccessKeySecret = stsAccessKeySecret;
-		}
+		private String stsAccessKeySecret;
 
 		public String getStsAccessKeyId() {
 			return this.stsAccessKeyId;
@@ -98,6 +82,22 @@ public class GetSmsAuthTokensResponse extends AcsResponse {
 
 		public void setStsAccessKeyId(String stsAccessKeyId) {
 			this.stsAccessKeyId = stsAccessKeyId;
+		}
+
+		public String getStsToken() {
+			return this.stsToken;
+		}
+
+		public void setStsToken(String stsToken) {
+			this.stsToken = stsToken;
+		}
+
+		public String getBizToken() {
+			return this.bizToken;
+		}
+
+		public void setBizToken(String bizToken) {
+			this.bizToken = bizToken;
 		}
 
 		public Long getExpireTime() {
@@ -108,12 +108,12 @@ public class GetSmsAuthTokensResponse extends AcsResponse {
 			this.expireTime = expireTime;
 		}
 
-		public String getStsToken() {
-			return this.stsToken;
+		public String getStsAccessKeySecret() {
+			return this.stsAccessKeySecret;
 		}
 
-		public void setStsToken(String stsToken) {
-			this.stsToken = stsToken;
+		public void setStsAccessKeySecret(String stsAccessKeySecret) {
+			this.stsAccessKeySecret = stsAccessKeySecret;
 		}
 	}
 

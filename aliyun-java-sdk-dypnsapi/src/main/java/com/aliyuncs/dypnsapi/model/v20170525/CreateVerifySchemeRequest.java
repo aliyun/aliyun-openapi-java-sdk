@@ -69,7 +69,7 @@ public class CreateVerifySchemeRequest extends RpcAcsRequest<CreateVerifySchemeR
 
 	private String hmPackageName;
 	public CreateVerifySchemeRequest() {
-		super("Dypnsapi", "2017-05-25", "CreateVerifyScheme", "dypnsapi");
+		super("Dypnsapi", "2017-05-25", "CreateVerifyScheme", "PhoneNumberVerificationService");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);

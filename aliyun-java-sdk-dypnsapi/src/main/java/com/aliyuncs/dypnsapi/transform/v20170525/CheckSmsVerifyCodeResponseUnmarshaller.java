@@ -23,6 +23,7 @@ public class CheckSmsVerifyCodeResponseUnmarshaller {
 
 	public static CheckSmsVerifyCodeResponse unmarshall(CheckSmsVerifyCodeResponse checkSmsVerifyCodeResponse, UnmarshallerContext _ctx) {
 		
+		checkSmsVerifyCodeResponse.setRequestId(_ctx.stringValue("CheckSmsVerifyCodeResponse.RequestId"));
 		checkSmsVerifyCodeResponse.setAccessDeniedDetail(_ctx.stringValue("CheckSmsVerifyCodeResponse.AccessDeniedDetail"));
 		checkSmsVerifyCodeResponse.setMessage(_ctx.stringValue("CheckSmsVerifyCodeResponse.Message"));
 		checkSmsVerifyCodeResponse.setCode(_ctx.stringValue("CheckSmsVerifyCodeResponse.Code"));
