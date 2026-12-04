@@ -50,6 +50,8 @@ public class DefaultAcsClient implements IAcsClient {
     private final UserAgentConfig userAgentConfig = new UserAgentConfig();
     private SignatureVersion signatureVersion = SignatureVersion.V1;
     private SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.ACS3_HMAC_SHA256;
+    private boolean signatureAlgorithmConfigured;
+    private String endpointSuffix;
     private final String SEPARATOR = "::";
     private RetryPolicy retryPolicy = RetryPolicy.none();
 
@@ -118,12 +120,7 @@ public class DefaultAcsClient implements IAcsClient {
     @Override
     public <T extends AcsResponse> HttpResponse doAction(AcsRequest<T> request, String regionId, Credential credential)
             throws ClientException, ServerException {
-        if (null == request.getSysSignatureVersion()) {
-            request.setSysSignatureVersion(this.signatureVersion);
-        }
-        if (null == request.getSysSignatureAlgorithm()) {
-            request.setSysSignatureAlgorithm(this.signatureAlgorithm);
-        }
+        resolveSignature(request);
         Signer signer = Signer.getSigner(new LegacyCredentials(credential), request.getSysSignatureVersion(), request.getSysSignatureAlgorithm());
         if (null == request.getSysRegionId()) {
             request.setSysRegionId(regionId);
@@ -206,12 +203,7 @@ public class DefaultAcsClient implements IAcsClient {
         } else {
             credentials = this.credentialsProvider.getCredentials();
         }
-        if (null == request.getSysSignatureVersion()) {
-            request.setSysSignatureVersion(this.signatureVersion);
-        }
-        if (null == request.getSysSignatureAlgorithm()) {
-            request.setSysSignatureAlgorithm(this.signatureAlgorithm);
-        }
+        resolveSignature(request);
         Signer signer = Signer.getSigner(credentials, request.getSysSignatureVersion(), request.getSysSignatureAlgorithm());
         FormatType format = profile.getFormat();
 
@@ -623,12 +615,43 @@ public class DefaultAcsClient implements IAcsClient {
 
     @Override
     public SignatureAlgorithm getSignatureAlgorithm() {
+        if (!signatureAlgorithmConfigured && signatureVersion == SignatureVersion.V4) {
+            return SignatureAlgorithm.ACS4_HMAC_SHA256;
+        }
         return signatureAlgorithm;
     }
 
     @Override
     public void setSignatureAlgorithm(SignatureAlgorithm signatureAlgorithm) {
         this.signatureAlgorithm = signatureAlgorithm;
+        this.signatureAlgorithmConfigured = true;
+    }
+
+    private void resolveSignature(AcsRequest<?> request) {
+        if (request.getSysSignatureVersion() == null) {
+            request.setSysSignatureVersion(signatureVersion);
+        }
+        if (request.getSysSignatureAlgorithm() == null) {
+            request.setSysSignatureAlgorithm(!signatureAlgorithmConfigured && request.getSysSignatureVersion() == SignatureVersion.V4
+                    ? SignatureAlgorithm.ACS4_HMAC_SHA256 : signatureAlgorithm);
+        }
+        if (request.getSysSignatureVersion() == SignatureVersion.V4 && request.getSysEndpointSuffix() == null) {
+            request.setSysEndpointSuffix(getEndpointSuffix());
+        }
+    }
+
+    public String getEndpointSuffix() {
+        String suffix = endpointSuffix;
+        if (StringUtils.isEmpty(suffix) || suffix.trim().length() == 0) {
+            suffix = System.getenv("ALIBABA_CLOUD_ENDPOINT_SUFFIX");
+        }
+        return StringUtils.isEmpty(suffix) || suffix.trim().length() == 0
+                ? "aliyuncs.com" : suffix.trim().toLowerCase(java.util.Locale.ROOT);
+    }
+
+    /** Suffix for V4 signing-region inference; endpoint resolution is unchanged. */
+    public void setEndpointSuffix(String endpointSuffix) {
+        this.endpointSuffix = endpointSuffix;
     }
 
     @Override
