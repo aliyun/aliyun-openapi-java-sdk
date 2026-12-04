@@ -161,6 +161,10 @@ public abstract class RoaAcsRequest<T extends AcsResponse> extends AcsRequest<T>
     public HttpRequest signRequest(Signer signer, AlibabaCloudCredentials credentials, FormatType format,
                                    ProductDomain domain) throws IllegalStateException,
             UnsupportedEncodingException, NoSuchAlgorithmException {
+        if (getSysSignatureVersion() == SignatureVersion.V4) {
+            String path = RoaSignatureComposer.replaceOccupiedParameters(uriPattern, getPathParameters());
+            return signRequestV4(signer, credentials, format, domain, path, false);
+        }
         this.resolveSignatureComposer();
         Map<String, String> bodyParams = this.getSysBodyParameters();
         String hashedRequestPayload = hexEncode(signer != null ? signer.hash("".getBytes("UTF-8")) : null);
