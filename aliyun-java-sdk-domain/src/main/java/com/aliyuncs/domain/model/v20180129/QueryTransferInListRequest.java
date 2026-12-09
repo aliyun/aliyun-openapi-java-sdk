@@ -29,19 +29,19 @@ public class QueryTransferInListRequest extends RpcAcsRequest<QueryTransferInLis
 
 	private Long submissionEndDate;
 
-	private String domainName;
-
 	private Integer pageNum;
-
-	private String userClientIp;
 
 	private String simpleTransferInStatus;
 
 	private Integer pageSize;
 
 	private String lang;
+
+	private String domainName;
+
+	private String userClientIp;
 	public QueryTransferInListRequest() {
-		super("Domain", "2018-01-29", "QueryTransferInList", "domain");
+		super("Domain", "2018-01-29", "QueryTransferInList", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
@@ -71,17 +71,6 @@ public class QueryTransferInListRequest extends RpcAcsRequest<QueryTransferInLis
 		}
 	}
 
-	public String getDomainName() {
-		return this.domainName;
-	}
-
-	public void setDomainName(String domainName) {
-		this.domainName = domainName;
-		if(domainName != null){
-			putQueryParameter("DomainName", domainName);
-		}
-	}
-
 	public Integer getPageNum() {
 		return this.pageNum;
 	}
@@ -90,17 +79,6 @@ public class QueryTransferInListRequest extends RpcAcsRequest<QueryTransferInLis
 		this.pageNum = pageNum;
 		if(pageNum != null){
 			putQueryParameter("PageNum", pageNum.toString());
-		}
-	}
-
-	public String getUserClientIp() {
-		return this.userClientIp;
-	}
-
-	public void setUserClientIp(String userClientIp) {
-		this.userClientIp = userClientIp;
-		if(userClientIp != null){
-			putQueryParameter("UserClientIp", userClientIp);
 		}
 	}
 
@@ -134,6 +112,28 @@ public class QueryTransferInListRequest extends RpcAcsRequest<QueryTransferInLis
 		this.lang = lang;
 		if(lang != null){
 			putQueryParameter("Lang", lang);
+		}
+	}
+
+	public String getDomainName() {
+		return this.domainName;
+	}
+
+	public void setDomainName(String domainName) {
+		this.domainName = domainName;
+		if(domainName != null){
+			putQueryParameter("DomainName", domainName);
+		}
+	}
+
+	public String getUserClientIp() {
+		return this.userClientIp;
+	}
+
+	public void setUserClientIp(String userClientIp) {
+		this.userClientIp = userClientIp;
+		if(userClientIp != null){
+			putQueryParameter("UserClientIp", userClientIp);
 		}
 	}
 

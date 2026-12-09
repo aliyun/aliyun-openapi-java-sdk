@@ -32,12 +32,12 @@ public class QueryDomainGroupListResponseUnmarshaller {
 		for (int i = 0; i < _ctx.lengthValue("QueryDomainGroupListResponse.Data.Length"); i++) {
 			DomainGroup domainGroup = new DomainGroup();
 			domainGroup.setBeingDeleted(_ctx.booleanValue("QueryDomainGroupListResponse.Data["+ i +"].BeingDeleted"));
-			domainGroup.setDomainGroupStatus(_ctx.stringValue("QueryDomainGroupListResponse.Data["+ i +"].DomainGroupStatus"));
-			domainGroup.setDomainGroupId(_ctx.stringValue("QueryDomainGroupListResponse.Data["+ i +"].DomainGroupId"));
+			domainGroup.setCreationDate(_ctx.stringValue("QueryDomainGroupListResponse.Data["+ i +"].CreationDate"));
 			domainGroup.setDomainGroupName(_ctx.stringValue("QueryDomainGroupListResponse.Data["+ i +"].DomainGroupName"));
 			domainGroup.setModificationDate(_ctx.stringValue("QueryDomainGroupListResponse.Data["+ i +"].ModificationDate"));
+			domainGroup.setDomainGroupId(_ctx.stringValue("QueryDomainGroupListResponse.Data["+ i +"].DomainGroupId"));
+			domainGroup.setDomainGroupStatus(_ctx.stringValue("QueryDomainGroupListResponse.Data["+ i +"].DomainGroupStatus"));
 			domainGroup.setTotalNumber(_ctx.integerValue("QueryDomainGroupListResponse.Data["+ i +"].TotalNumber"));
-			domainGroup.setCreationDate(_ctx.stringValue("QueryDomainGroupListResponse.Data["+ i +"].CreationDate"));
 
 			data.add(domainGroup);
 		}

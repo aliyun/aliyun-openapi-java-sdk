@@ -29,7 +29,7 @@ public class SaveBatchTaskForTransferOutByAuthorizationCodeRequest extends RpcAc
 
 	private List<TransferOutParamList> transferOutParamLists;
 	public SaveBatchTaskForTransferOutByAuthorizationCodeRequest() {
-		super("Domain", "2018-01-29", "SaveBatchTaskForTransferOutByAuthorizationCode", "domain");
+		super("Domain", "2018-01-29", "SaveBatchTaskForTransferOutByAuthorizationCode", "Domain");
 		setProtocol(ProtocolType.HTTPS);
 		setMethod(MethodType.POST);
 		try {

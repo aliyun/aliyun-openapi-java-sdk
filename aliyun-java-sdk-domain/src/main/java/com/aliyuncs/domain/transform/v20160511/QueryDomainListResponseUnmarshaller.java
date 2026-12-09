@@ -1,0 +1,62 @@
+/*
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.aliyuncs.domain.transform.v20160511;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.aliyuncs.domain.model.v20160511.QueryDomainListResponse;
+import com.aliyuncs.domain.model.v20160511.QueryDomainListResponse.Domain;
+import com.aliyuncs.transform.UnmarshallerContext;
+
+
+public class QueryDomainListResponseUnmarshaller {
+
+	public static QueryDomainListResponse unmarshall(QueryDomainListResponse queryDomainListResponse, UnmarshallerContext _ctx) {
+		
+		queryDomainListResponse.setRequestId(_ctx.stringValue("QueryDomainListResponse.RequestId"));
+		queryDomainListResponse.setPrePage(_ctx.booleanValue("QueryDomainListResponse.PrePage"));
+		queryDomainListResponse.setCurrentPageNum(_ctx.integerValue("QueryDomainListResponse.CurrentPageNum"));
+		queryDomainListResponse.setPageSize(_ctx.integerValue("QueryDomainListResponse.PageSize"));
+		queryDomainListResponse.setTotalPageNum(_ctx.integerValue("QueryDomainListResponse.TotalPageNum"));
+		queryDomainListResponse.setTotalItemNum(_ctx.integerValue("QueryDomainListResponse.TotalItemNum"));
+		queryDomainListResponse.setNextPage(_ctx.booleanValue("QueryDomainListResponse.NextPage"));
+
+		List<Domain> data = new ArrayList<Domain>();
+		for (int i = 0; i < _ctx.lengthValue("QueryDomainListResponse.Data.Length"); i++) {
+			Domain domain = new Domain();
+			domain.setDeadDateLong(_ctx.longValue("QueryDomainListResponse.Data["+ i +"].DeadDateLong"));
+			domain.setDeadDateStatus(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DeadDateStatus"));
+			domain.setDomainName(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainName"));
+			domain.setRegDate(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].RegDate"));
+			domain.setSaleId(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].SaleId"));
+			domain.setPremium(_ctx.booleanValue("QueryDomainListResponse.Data["+ i +"].Premium"));
+			domain.setProductId(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].ProductId"));
+			domain.setRegDateLong(_ctx.longValue("QueryDomainListResponse.Data["+ i +"].RegDateLong"));
+			domain.setDomainAuditStatus(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainAuditStatus"));
+			domain.setDomainRegType(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainRegType"));
+			domain.setGroupId(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].GroupId"));
+			domain.setRemark(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].Remark"));
+			domain.setDomainType(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainType"));
+			domain.setDeadDate(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DeadDate"));
+			domain.setDomainStatus(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainStatus"));
+
+			data.add(domain);
+		}
+		queryDomainListResponse.setData(data);
+	 
+	 	return queryDomainListResponse;
+	}
+}

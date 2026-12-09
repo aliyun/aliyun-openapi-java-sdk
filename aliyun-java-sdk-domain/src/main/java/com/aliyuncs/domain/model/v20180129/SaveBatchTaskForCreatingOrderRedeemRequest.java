@@ -28,19 +28,19 @@ public class SaveBatchTaskForCreatingOrderRedeemRequest extends RpcAcsRequest<Sa
 
 	private String couponNo;
 
+	private List<OrderRedeemParam> orderRedeemParams;
+
+	private String lang;
+
 	private Boolean useCoupon;
 
 	private String promotionNo;
 
-	private List<OrderRedeemParam> orderRedeemParams;
-
 	private String userClientIp;
-
-	private String lang;
 
 	private Boolean usePromotion;
 	public SaveBatchTaskForCreatingOrderRedeemRequest() {
-		super("Domain", "2018-01-29", "SaveBatchTaskForCreatingOrderRedeem", "domain");
+		super("Domain", "2018-01-29", "SaveBatchTaskForCreatingOrderRedeem", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
@@ -56,6 +56,31 @@ public class SaveBatchTaskForCreatingOrderRedeemRequest extends RpcAcsRequest<Sa
 		this.couponNo = couponNo;
 		if(couponNo != null){
 			putQueryParameter("CouponNo", couponNo);
+		}
+	}
+
+	public List<OrderRedeemParam> getOrderRedeemParams() {
+		return this.orderRedeemParams;
+	}
+
+	public void setOrderRedeemParams(List<OrderRedeemParam> orderRedeemParams) {
+		this.orderRedeemParams = orderRedeemParams;	
+		if (orderRedeemParams != null) {
+			for (int depth1 = 0; depth1 < orderRedeemParams.size(); depth1++) {
+				putQueryParameter("OrderRedeemParam." + (depth1 + 1) + ".CurrentExpirationDate" , orderRedeemParams.get(depth1).getCurrentExpirationDate());
+				putQueryParameter("OrderRedeemParam." + (depth1 + 1) + ".DomainName" , orderRedeemParams.get(depth1).getDomainName());
+			}
+		}	
+	}
+
+	public String getLang() {
+		return this.lang;
+	}
+
+	public void setLang(String lang) {
+		this.lang = lang;
+		if(lang != null){
+			putQueryParameter("Lang", lang);
 		}
 	}
 
@@ -81,20 +106,6 @@ public class SaveBatchTaskForCreatingOrderRedeemRequest extends RpcAcsRequest<Sa
 		}
 	}
 
-	public List<OrderRedeemParam> getOrderRedeemParams() {
-		return this.orderRedeemParams;
-	}
-
-	public void setOrderRedeemParams(List<OrderRedeemParam> orderRedeemParams) {
-		this.orderRedeemParams = orderRedeemParams;	
-		if (orderRedeemParams != null) {
-			for (int depth1 = 0; depth1 < orderRedeemParams.size(); depth1++) {
-				putQueryParameter("OrderRedeemParam." + (depth1 + 1) + ".CurrentExpirationDate" , orderRedeemParams.get(depth1).getCurrentExpirationDate());
-				putQueryParameter("OrderRedeemParam." + (depth1 + 1) + ".DomainName" , orderRedeemParams.get(depth1).getDomainName());
-			}
-		}	
-	}
-
 	public String getUserClientIp() {
 		return this.userClientIp;
 	}
@@ -103,17 +114,6 @@ public class SaveBatchTaskForCreatingOrderRedeemRequest extends RpcAcsRequest<Sa
 		this.userClientIp = userClientIp;
 		if(userClientIp != null){
 			putQueryParameter("UserClientIp", userClientIp);
-		}
-	}
-
-	public String getLang() {
-		return this.lang;
-	}
-
-	public void setLang(String lang) {
-		this.lang = lang;
-		if(lang != null){
-			putQueryParameter("Lang", lang);
 		}
 	}
 

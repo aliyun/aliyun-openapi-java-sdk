@@ -84,7 +84,7 @@ public class QueryAdvancedDomainListRequest extends RpcAcsRequest<QueryAdvancedD
 
 	private Integer endLength;
 	public QueryAdvancedDomainListRequest() {
-		super("Domain", "2018-01-29", "QueryAdvancedDomainList", "domain");
+		super("Domain", "2018-01-29", "QueryAdvancedDomainList", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);

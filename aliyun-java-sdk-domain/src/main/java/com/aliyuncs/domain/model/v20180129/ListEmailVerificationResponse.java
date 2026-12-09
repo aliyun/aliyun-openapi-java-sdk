@@ -29,9 +29,9 @@ public class ListEmailVerificationResponse extends AcsResponse {
 
 	private Integer currentPageNum;
 
-	private String requestId;
-
 	private Integer pageSize;
+
+	private String requestId;
 
 	private Integer totalPageNum;
 
@@ -57,20 +57,20 @@ public class ListEmailVerificationResponse extends AcsResponse {
 		this.currentPageNum = currentPageNum;
 	}
 
-	public String getRequestId() {
-		return this.requestId;
-	}
-
-	public void setRequestId(String requestId) {
-		this.requestId = requestId;
-	}
-
 	public Integer getPageSize() {
 		return this.pageSize;
 	}
 
 	public void setPageSize(Integer pageSize) {
 		this.pageSize = pageSize;
+	}
+
+	public String getRequestId() {
+		return this.requestId;
+	}
+
+	public void setRequestId(String requestId) {
+		this.requestId = requestId;
 	}
 
 	public Integer getTotalPageNum() {
@@ -107,7 +107,11 @@ public class ListEmailVerificationResponse extends AcsResponse {
 
 	public static class EmailVerification {
 
-		private String verificationTime;
+		private Integer verificationStatus;
+
+		private String gmtCreate;
+
+		private String confirmIp;
 
 		private String email;
 
@@ -115,24 +119,36 @@ public class ListEmailVerificationResponse extends AcsResponse {
 
 		private String userId;
 
-		private String gmtCreate;
-
-		private Integer verificationStatus;
-
-		private String tokenSendTime;
+		private String gmtModified;
 
 		private String sendIp;
 
-		private String gmtModified;
+		private String verificationTime;
 
-		private String confirmIp;
+		private String tokenSendTime;
 
-		public String getVerificationTime() {
-			return this.verificationTime;
+		public Integer getVerificationStatus() {
+			return this.verificationStatus;
 		}
 
-		public void setVerificationTime(String verificationTime) {
-			this.verificationTime = verificationTime;
+		public void setVerificationStatus(Integer verificationStatus) {
+			this.verificationStatus = verificationStatus;
+		}
+
+		public String getGmtCreate() {
+			return this.gmtCreate;
+		}
+
+		public void setGmtCreate(String gmtCreate) {
+			this.gmtCreate = gmtCreate;
+		}
+
+		public String getConfirmIp() {
+			return this.confirmIp;
+		}
+
+		public void setConfirmIp(String confirmIp) {
+			this.confirmIp = confirmIp;
 		}
 
 		public String getEmail() {
@@ -159,28 +175,12 @@ public class ListEmailVerificationResponse extends AcsResponse {
 			this.userId = userId;
 		}
 
-		public String getGmtCreate() {
-			return this.gmtCreate;
+		public String getGmtModified() {
+			return this.gmtModified;
 		}
 
-		public void setGmtCreate(String gmtCreate) {
-			this.gmtCreate = gmtCreate;
-		}
-
-		public Integer getVerificationStatus() {
-			return this.verificationStatus;
-		}
-
-		public void setVerificationStatus(Integer verificationStatus) {
-			this.verificationStatus = verificationStatus;
-		}
-
-		public String getTokenSendTime() {
-			return this.tokenSendTime;
-		}
-
-		public void setTokenSendTime(String tokenSendTime) {
-			this.tokenSendTime = tokenSendTime;
+		public void setGmtModified(String gmtModified) {
+			this.gmtModified = gmtModified;
 		}
 
 		public String getSendIp() {
@@ -191,20 +191,20 @@ public class ListEmailVerificationResponse extends AcsResponse {
 			this.sendIp = sendIp;
 		}
 
-		public String getGmtModified() {
-			return this.gmtModified;
+		public String getVerificationTime() {
+			return this.verificationTime;
 		}
 
-		public void setGmtModified(String gmtModified) {
-			this.gmtModified = gmtModified;
+		public void setVerificationTime(String verificationTime) {
+			this.verificationTime = verificationTime;
 		}
 
-		public String getConfirmIp() {
-			return this.confirmIp;
+		public String getTokenSendTime() {
+			return this.tokenSendTime;
 		}
 
-		public void setConfirmIp(String confirmIp) {
-			this.confirmIp = confirmIp;
+		public void setTokenSendTime(String tokenSendTime) {
+			this.tokenSendTime = tokenSendTime;
 		}
 	}
 

@@ -25,39 +25,28 @@ import com.aliyuncs.domain.Endpoint;
 public class QueryTaskDetailHistoryRequest extends RpcAcsRequest<QueryTaskDetailHistoryResponse> {
 	   
 
-	private String domainName;
-
 	private Integer taskStatus;
+
+	private Integer pageSize;
+
+	private String lang;
+
+	private String domainName;
 
 	private String userClientIp;
 
 	private String taskNo;
 
-	private Integer pageSize;
-
 	private String taskDetailNoCursor;
-
-	private String lang;
 
 	private String domainNameCursor;
 	public QueryTaskDetailHistoryRequest() {
-		super("Domain", "2018-01-29", "QueryTaskDetailHistory", "domain");
+		super("Domain", "2018-01-29", "QueryTaskDetailHistory", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointRegional").set(this, Endpoint.endpointRegionalType);
 		} catch (Exception e) {}
-	}
-
-	public String getDomainName() {
-		return this.domainName;
-	}
-
-	public void setDomainName(String domainName) {
-		this.domainName = domainName;
-		if(domainName != null){
-			putQueryParameter("DomainName", domainName);
-		}
 	}
 
 	public Integer getTaskStatus() {
@@ -68,6 +57,39 @@ public class QueryTaskDetailHistoryRequest extends RpcAcsRequest<QueryTaskDetail
 		this.taskStatus = taskStatus;
 		if(taskStatus != null){
 			putQueryParameter("TaskStatus", taskStatus.toString());
+		}
+	}
+
+	public Integer getPageSize() {
+		return this.pageSize;
+	}
+
+	public void setPageSize(Integer pageSize) {
+		this.pageSize = pageSize;
+		if(pageSize != null){
+			putQueryParameter("PageSize", pageSize.toString());
+		}
+	}
+
+	public String getLang() {
+		return this.lang;
+	}
+
+	public void setLang(String lang) {
+		this.lang = lang;
+		if(lang != null){
+			putQueryParameter("Lang", lang);
+		}
+	}
+
+	public String getDomainName() {
+		return this.domainName;
+	}
+
+	public void setDomainName(String domainName) {
+		this.domainName = domainName;
+		if(domainName != null){
+			putQueryParameter("DomainName", domainName);
 		}
 	}
 
@@ -93,17 +115,6 @@ public class QueryTaskDetailHistoryRequest extends RpcAcsRequest<QueryTaskDetail
 		}
 	}
 
-	public Integer getPageSize() {
-		return this.pageSize;
-	}
-
-	public void setPageSize(Integer pageSize) {
-		this.pageSize = pageSize;
-		if(pageSize != null){
-			putQueryParameter("PageSize", pageSize.toString());
-		}
-	}
-
 	public String getTaskDetailNoCursor() {
 		return this.taskDetailNoCursor;
 	}
@@ -112,17 +123,6 @@ public class QueryTaskDetailHistoryRequest extends RpcAcsRequest<QueryTaskDetail
 		this.taskDetailNoCursor = taskDetailNoCursor;
 		if(taskDetailNoCursor != null){
 			putQueryParameter("TaskDetailNoCursor", taskDetailNoCursor);
-		}
-	}
-
-	public String getLang() {
-		return this.lang;
-	}
-
-	public void setLang(String lang) {
-		this.lang = lang;
-		if(lang != null){
-			putQueryParameter("Lang", lang);
 		}
 	}
 

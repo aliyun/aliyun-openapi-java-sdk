@@ -37,19 +37,19 @@ public class QueryTaskListResponseUnmarshaller {
 		List<TaskInfo> data = new ArrayList<TaskInfo>();
 		for (int i = 0; i < _ctx.lengthValue("QueryTaskListResponse.Data.Length"); i++) {
 			TaskInfo taskInfo = new TaskInfo();
-			taskInfo.setTaskType(_ctx.stringValue("QueryTaskListResponse.Data["+ i +"].TaskType"));
-			taskInfo.setTaskCancelStatus(_ctx.stringValue("QueryTaskListResponse.Data["+ i +"].TaskCancelStatus"));
-			taskInfo.setTaskNo(_ctx.stringValue("QueryTaskListResponse.Data["+ i +"].TaskNo"));
 			taskInfo.setTaskCancelStatusCode(_ctx.integerValue("QueryTaskListResponse.Data["+ i +"].TaskCancelStatusCode"));
+			taskInfo.setTaskTypeCode(_ctx.integerValue("QueryTaskListResponse.Data["+ i +"].TaskTypeCode"));
+			taskInfo.setTaskNo(_ctx.stringValue("QueryTaskListResponse.Data["+ i +"].TaskNo"));
 			taskInfo.setTaskStatusCode(_ctx.integerValue("QueryTaskListResponse.Data["+ i +"].TaskStatusCode"));
+			taskInfo.setCreateTime(_ctx.stringValue("QueryTaskListResponse.Data["+ i +"].CreateTime"));
+			taskInfo.setTaskBizType(_ctx.stringValue("QueryTaskListResponse.Data["+ i +"].TaskBizType"));
+			taskInfo.setTaskCancelStatus(_ctx.stringValue("QueryTaskListResponse.Data["+ i +"].TaskCancelStatus"));
 			taskInfo.setTaskStatus(_ctx.stringValue("QueryTaskListResponse.Data["+ i +"].TaskStatus"));
+			taskInfo.setClientip(_ctx.stringValue("QueryTaskListResponse.Data["+ i +"].Clientip"));
 			taskInfo.setTaskTypeDescription(_ctx.stringValue("QueryTaskListResponse.Data["+ i +"].TaskTypeDescription"));
 			taskInfo.setTaskNum(_ctx.integerValue("QueryTaskListResponse.Data["+ i +"].TaskNum"));
-			taskInfo.setCreateTime(_ctx.stringValue("QueryTaskListResponse.Data["+ i +"].CreateTime"));
-			taskInfo.setClientip(_ctx.stringValue("QueryTaskListResponse.Data["+ i +"].Clientip"));
-			taskInfo.setTaskBizType(_ctx.stringValue("QueryTaskListResponse.Data["+ i +"].TaskBizType"));
+			taskInfo.setTaskType(_ctx.stringValue("QueryTaskListResponse.Data["+ i +"].TaskType"));
 			taskInfo.setTaskResult(_ctx.stringValue("QueryTaskListResponse.Data["+ i +"].TaskResult"));
-			taskInfo.setTaskTypeCode(_ctx.integerValue("QueryTaskListResponse.Data["+ i +"].TaskTypeCode"));
 
 			data.add(taskInfo);
 		}

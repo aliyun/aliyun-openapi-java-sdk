@@ -29,9 +29,9 @@ public class QueryChangeLogListResponse extends AcsResponse {
 
 	private Integer currentPageNum;
 
-	private String requestId;
-
 	private Integer pageSize;
+
+	private String requestId;
 
 	private Integer totalPageNum;
 
@@ -59,20 +59,20 @@ public class QueryChangeLogListResponse extends AcsResponse {
 		this.currentPageNum = currentPageNum;
 	}
 
-	public String getRequestId() {
-		return this.requestId;
-	}
-
-	public void setRequestId(String requestId) {
-		this.requestId = requestId;
-	}
-
 	public Integer getPageSize() {
 		return this.pageSize;
 	}
 
 	public void setPageSize(Integer pageSize) {
 		this.pageSize = pageSize;
+	}
+
+	public String getRequestId() {
+		return this.requestId;
+	}
+
+	public void setRequestId(String requestId) {
+		this.requestId = requestId;
 	}
 
 	public Integer getTotalPageNum() {
@@ -117,51 +117,19 @@ public class QueryChangeLogListResponse extends AcsResponse {
 
 	public static class ChangeLog {
 
-		private String operation;
-
-		private String time;
-
-		private String result;
-
-		private String domainName;
-
 		private String operationIPAddress;
 
 		private String details;
 
+		private String domainName;
+
+		private String time;
+
+		private String operation;
+
 		private String remark;
 
-		public String getOperation() {
-			return this.operation;
-		}
-
-		public void setOperation(String operation) {
-			this.operation = operation;
-		}
-
-		public String getTime() {
-			return this.time;
-		}
-
-		public void setTime(String time) {
-			this.time = time;
-		}
-
-		public String getResult() {
-			return this.result;
-		}
-
-		public void setResult(String result) {
-			this.result = result;
-		}
-
-		public String getDomainName() {
-			return this.domainName;
-		}
-
-		public void setDomainName(String domainName) {
-			this.domainName = domainName;
-		}
+		private String result;
 
 		public String getOperationIPAddress() {
 			return this.operationIPAddress;
@@ -179,12 +147,44 @@ public class QueryChangeLogListResponse extends AcsResponse {
 			this.details = details;
 		}
 
+		public String getDomainName() {
+			return this.domainName;
+		}
+
+		public void setDomainName(String domainName) {
+			this.domainName = domainName;
+		}
+
+		public String getTime() {
+			return this.time;
+		}
+
+		public void setTime(String time) {
+			this.time = time;
+		}
+
+		public String getOperation() {
+			return this.operation;
+		}
+
+		public void setOperation(String operation) {
+			this.operation = operation;
+		}
+
 		public String getRemark() {
 			return this.remark;
 		}
 
 		public void setRemark(String remark) {
 			this.remark = remark;
+		}
+
+		public String getResult() {
+			return this.result;
+		}
+
+		public void setResult(String result) {
+			this.result = result;
 		}
 	}
 

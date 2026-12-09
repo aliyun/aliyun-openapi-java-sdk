@@ -47,21 +47,13 @@ public class QueryDSRecordResponse extends AcsResponse {
 
 	public static class DSRecord {
 
-		private Integer digestType;
-
 		private String digest;
 
-		private Integer algorithm;
+		private Integer digestType;
 
 		private Integer keyTag;
 
-		public Integer getDigestType() {
-			return this.digestType;
-		}
-
-		public void setDigestType(Integer digestType) {
-			this.digestType = digestType;
-		}
+		private Integer algorithm;
 
 		public String getDigest() {
 			return this.digest;
@@ -71,12 +63,12 @@ public class QueryDSRecordResponse extends AcsResponse {
 			this.digest = digest;
 		}
 
-		public Integer getAlgorithm() {
-			return this.algorithm;
+		public Integer getDigestType() {
+			return this.digestType;
 		}
 
-		public void setAlgorithm(Integer algorithm) {
-			this.algorithm = algorithm;
+		public void setDigestType(Integer digestType) {
+			this.digestType = digestType;
 		}
 
 		public Integer getKeyTag() {
@@ -85,6 +77,14 @@ public class QueryDSRecordResponse extends AcsResponse {
 
 		public void setKeyTag(Integer keyTag) {
 			this.keyTag = keyTag;
+		}
+
+		public Integer getAlgorithm() {
+			return this.algorithm;
+		}
+
+		public void setAlgorithm(Integer algorithm) {
+			this.algorithm = algorithm;
 		}
 	}
 

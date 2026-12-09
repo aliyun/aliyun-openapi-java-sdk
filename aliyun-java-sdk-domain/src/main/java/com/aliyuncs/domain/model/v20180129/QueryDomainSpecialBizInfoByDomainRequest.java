@@ -31,7 +31,7 @@ public class QueryDomainSpecialBizInfoByDomainRequest extends RpcAcsRequest<Quer
 
 	private String userClientIp;
 	public QueryDomainSpecialBizInfoByDomainRequest() {
-		super("Domain", "2018-01-29", "QueryDomainSpecialBizInfoByDomain", "domain");
+		super("Domain", "2018-01-29", "QueryDomainSpecialBizInfoByDomain", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);

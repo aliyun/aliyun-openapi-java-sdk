@@ -63,6 +63,8 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends RpcAcsRequest
 
 	private String city;
 
+	private String expectedPunycode;
+
 	private Long registrantProfileId;
 
 	private Boolean aliyunDns;
@@ -91,7 +93,7 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends RpcAcsRequest
 
 	private String userClientIp;
 	public SaveSingleTaskForCreatingOrderActivateRequest() {
-		super("Domain", "2018-01-29", "SaveSingleTaskForCreatingOrderActivate", "domain");
+		super("Domain", "2018-01-29", "SaveSingleTaskForCreatingOrderActivate", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
@@ -305,6 +307,17 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends RpcAcsRequest
 		this.city = city;
 		if(city != null){
 			putQueryParameter("City", city);
+		}
+	}
+
+	public String getExpectedPunycode() {
+		return this.expectedPunycode;
+	}
+
+	public void setExpectedPunycode(String expectedPunycode) {
+		this.expectedPunycode = expectedPunycode;
+		if(expectedPunycode != null){
+			putQueryParameter("ExpectedPunycode", expectedPunycode);
 		}
 	}
 

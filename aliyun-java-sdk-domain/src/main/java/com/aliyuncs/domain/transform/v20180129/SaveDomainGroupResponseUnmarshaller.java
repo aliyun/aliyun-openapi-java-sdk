@@ -27,8 +27,8 @@ public class SaveDomainGroupResponseUnmarshaller {
 		saveDomainGroupResponse.setCreationDate(_ctx.stringValue("SaveDomainGroupResponse.CreationDate"));
 		saveDomainGroupResponse.setDomainGroupName(_ctx.stringValue("SaveDomainGroupResponse.DomainGroupName"));
 		saveDomainGroupResponse.setModificationDate(_ctx.stringValue("SaveDomainGroupResponse.ModificationDate"));
-		saveDomainGroupResponse.setDomainGroupStatus(_ctx.stringValue("SaveDomainGroupResponse.DomainGroupStatus"));
 		saveDomainGroupResponse.setDomainGroupId(_ctx.longValue("SaveDomainGroupResponse.DomainGroupId"));
+		saveDomainGroupResponse.setDomainGroupStatus(_ctx.stringValue("SaveDomainGroupResponse.DomainGroupStatus"));
 		saveDomainGroupResponse.setTotalNumber(_ctx.integerValue("SaveDomainGroupResponse.TotalNumber"));
 	 
 	 	return saveDomainGroupResponse;

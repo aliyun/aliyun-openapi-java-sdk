@@ -27,19 +27,19 @@ public class SaveSingleTaskForAddingDSRecordRequest extends RpcAcsRequest<SaveSi
 
 	private Integer keyTag;
 
-	private String domainName;
-
-	private String userClientIp;
-
-	private Integer digestType;
-
 	private String digest;
 
 	private String lang;
 
 	private Integer algorithm;
+
+	private String domainName;
+
+	private String userClientIp;
+
+	private Integer digestType;
 	public SaveSingleTaskForAddingDSRecordRequest() {
-		super("Domain", "2018-01-29", "SaveSingleTaskForAddingDSRecord", "domain");
+		super("Domain", "2018-01-29", "SaveSingleTaskForAddingDSRecord", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
@@ -55,39 +55,6 @@ public class SaveSingleTaskForAddingDSRecordRequest extends RpcAcsRequest<SaveSi
 		this.keyTag = keyTag;
 		if(keyTag != null){
 			putQueryParameter("KeyTag", keyTag.toString());
-		}
-	}
-
-	public String getDomainName() {
-		return this.domainName;
-	}
-
-	public void setDomainName(String domainName) {
-		this.domainName = domainName;
-		if(domainName != null){
-			putQueryParameter("DomainName", domainName);
-		}
-	}
-
-	public String getUserClientIp() {
-		return this.userClientIp;
-	}
-
-	public void setUserClientIp(String userClientIp) {
-		this.userClientIp = userClientIp;
-		if(userClientIp != null){
-			putQueryParameter("UserClientIp", userClientIp);
-		}
-	}
-
-	public Integer getDigestType() {
-		return this.digestType;
-	}
-
-	public void setDigestType(Integer digestType) {
-		this.digestType = digestType;
-		if(digestType != null){
-			putQueryParameter("DigestType", digestType.toString());
 		}
 	}
 
@@ -121,6 +88,39 @@ public class SaveSingleTaskForAddingDSRecordRequest extends RpcAcsRequest<SaveSi
 		this.algorithm = algorithm;
 		if(algorithm != null){
 			putQueryParameter("Algorithm", algorithm.toString());
+		}
+	}
+
+	public String getDomainName() {
+		return this.domainName;
+	}
+
+	public void setDomainName(String domainName) {
+		this.domainName = domainName;
+		if(domainName != null){
+			putQueryParameter("DomainName", domainName);
+		}
+	}
+
+	public String getUserClientIp() {
+		return this.userClientIp;
+	}
+
+	public void setUserClientIp(String userClientIp) {
+		this.userClientIp = userClientIp;
+		if(userClientIp != null){
+			putQueryParameter("UserClientIp", userClientIp);
+		}
+	}
+
+	public Integer getDigestType() {
+		return this.digestType;
+	}
+
+	public void setDigestType(Integer digestType) {
+		this.digestType = digestType;
+		if(digestType != null){
+			putQueryParameter("DigestType", digestType.toString());
 		}
 	}
 

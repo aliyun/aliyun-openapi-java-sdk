@@ -38,27 +38,27 @@ public class QueryAdvancedDomainListResponseUnmarshaller {
 		List<Domain> data = new ArrayList<Domain>();
 		for (int i = 0; i < _ctx.lengthValue("QueryAdvancedDomainListResponse.Data.Length"); i++) {
 			Domain domain = new Domain();
-			domain.setDomainAuditStatus(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].DomainAuditStatus"));
+			domain.setRegistrantType(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].RegistrantType"));
+			domain.setEmail(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].Email"));
+			domain.setExpirationCurrDateDiff(_ctx.integerValue("QueryAdvancedDomainListResponse.Data["+ i +"].ExpirationCurrDateDiff"));
+			domain.setRegistrationDate(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].RegistrationDate"));
+			domain.setRegistrationDateLong(_ctx.longValue("QueryAdvancedDomainListResponse.Data["+ i +"].RegistrationDateLong"));
+			domain.setResourceGroupId(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].ResourceGroupId"));
+			domain.setDomainName(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].DomainName"));
+			domain.setInstanceId(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].InstanceId"));
 			domain.setDomainGroupId(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].DomainGroupId"));
+			domain.setPremium(_ctx.booleanValue("QueryAdvancedDomainListResponse.Data["+ i +"].Premium"));
+			domain.setProductId(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].ProductId"));
+			domain.setDomainAuditStatus(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].DomainAuditStatus"));
 			domain.setRemark(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].Remark"));
+			domain.setExpirationDateLong(_ctx.longValue("QueryAdvancedDomainListResponse.Data["+ i +"].ExpirationDateLong"));
+			domain.setDomainType(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].DomainType"));
+			domain.setExpirationDateStatus(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].ExpirationDateStatus"));
 			domain.setDomainGroupName(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].DomainGroupName"));
+			domain.setExpirationDate(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].ExpirationDate"));
 			domain.setZhRegistrantOrganization(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].ZhRegistrantOrganization"));
 			domain.setRegistrantOrganization(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].RegistrantOrganization"));
-			domain.setRegistrationDate(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].RegistrationDate"));
-			domain.setInstanceId(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].InstanceId"));
-			domain.setDomainName(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].DomainName"));
-			domain.setExpirationDateStatus(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].ExpirationDateStatus"));
-			domain.setExpirationDate(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].ExpirationDate"));
-			domain.setEmail(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].Email"));
-			domain.setRegistrantType(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].RegistrantType"));
-			domain.setExpirationDateLong(_ctx.longValue("QueryAdvancedDomainListResponse.Data["+ i +"].ExpirationDateLong"));
-			domain.setExpirationCurrDateDiff(_ctx.integerValue("QueryAdvancedDomainListResponse.Data["+ i +"].ExpirationCurrDateDiff"));
-			domain.setPremium(_ctx.booleanValue("QueryAdvancedDomainListResponse.Data["+ i +"].Premium"));
-			domain.setRegistrationDateLong(_ctx.longValue("QueryAdvancedDomainListResponse.Data["+ i +"].RegistrationDateLong"));
-			domain.setProductId(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].ProductId"));
 			domain.setDomainStatus(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].DomainStatus"));
-			domain.setDomainType(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].DomainType"));
-			domain.setResourceGroupId(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].ResourceGroupId"));
 
 			List<String> dnsList = new ArrayList<String>();
 			for (int j = 0; j < _ctx.lengthValue("QueryAdvancedDomainListResponse.Data["+ i +"].DnsList.Length"); j++) {
@@ -69,8 +69,8 @@ public class QueryAdvancedDomainListResponseUnmarshaller {
 			List<TagItem> tag = new ArrayList<TagItem>();
 			for (int j = 0; j < _ctx.lengthValue("QueryAdvancedDomainListResponse.Data["+ i +"].Tag.Length"); j++) {
 				TagItem tagItem = new TagItem();
-				tagItem.setKey(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].Tag["+ j +"].Key"));
 				tagItem.setValue(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].Tag["+ j +"].Value"));
+				tagItem.setKey(_ctx.stringValue("QueryAdvancedDomainListResponse.Data["+ i +"].Tag["+ j +"].Key"));
 
 				tag.add(tagItem);
 			}

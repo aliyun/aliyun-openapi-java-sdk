@@ -69,9 +69,9 @@ public class SubmitEmailVerificationResponse extends AcsResponse {
 
 		private String email;
 
-		private String code;
-
 		private String message;
+
+		private String code;
 
 		public String getEmail() {
 			return this.email;
@@ -81,20 +81,20 @@ public class SubmitEmailVerificationResponse extends AcsResponse {
 			this.email = email;
 		}
 
-		public String getCode() {
-			return this.code;
-		}
-
-		public void setCode(String code) {
-			this.code = code;
-		}
-
 		public String getMessage() {
 			return this.message;
 		}
 
 		public void setMessage(String message) {
 			this.message = message;
+		}
+
+		public String getCode() {
+			return this.code;
+		}
+
+		public void setCode(String code) {
+			this.code = code;
 		}
 	}
 

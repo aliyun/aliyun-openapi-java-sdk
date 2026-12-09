@@ -27,9 +27,9 @@ public class FuzzyMatchDomainSensitiveWordResponse extends AcsResponse {
 
 	private Boolean exist;
 
-	private String requestId;
-
 	private String keyword;
+
+	private String requestId;
 
 	private List<MatchedSensitiveWord> matchedSentiveWords;
 
@@ -41,20 +41,20 @@ public class FuzzyMatchDomainSensitiveWordResponse extends AcsResponse {
 		this.exist = exist;
 	}
 
-	public String getRequestId() {
-		return this.requestId;
-	}
-
-	public void setRequestId(String requestId) {
-		this.requestId = requestId;
-	}
-
 	public String getKeyword() {
 		return this.keyword;
 	}
 
 	public void setKeyword(String keyword) {
 		this.keyword = keyword;
+	}
+
+	public String getRequestId() {
+		return this.requestId;
+	}
+
+	public void setRequestId(String requestId) {
+		this.requestId = requestId;
 	}
 
 	public List<MatchedSensitiveWord> getMatchedSentiveWords() {

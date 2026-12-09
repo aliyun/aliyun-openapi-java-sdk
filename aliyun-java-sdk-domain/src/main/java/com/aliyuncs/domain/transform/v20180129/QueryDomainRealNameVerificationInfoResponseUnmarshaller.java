@@ -24,8 +24,8 @@ public class QueryDomainRealNameVerificationInfoResponseUnmarshaller {
 		
 		queryDomainRealNameVerificationInfoResponse.setRequestId(_ctx.stringValue("QueryDomainRealNameVerificationInfoResponse.RequestId"));
 		queryDomainRealNameVerificationInfoResponse.setIdentityCredentialType(_ctx.stringValue("QueryDomainRealNameVerificationInfoResponse.IdentityCredentialType"));
-		queryDomainRealNameVerificationInfoResponse.setInstanceId(_ctx.stringValue("QueryDomainRealNameVerificationInfoResponse.InstanceId"));
 		queryDomainRealNameVerificationInfoResponse.setDomainName(_ctx.stringValue("QueryDomainRealNameVerificationInfoResponse.DomainName"));
+		queryDomainRealNameVerificationInfoResponse.setInstanceId(_ctx.stringValue("QueryDomainRealNameVerificationInfoResponse.InstanceId"));
 		queryDomainRealNameVerificationInfoResponse.setIdentityCredential(_ctx.stringValue("QueryDomainRealNameVerificationInfoResponse.IdentityCredential"));
 		queryDomainRealNameVerificationInfoResponse.setSubmissionDate(_ctx.stringValue("QueryDomainRealNameVerificationInfoResponse.SubmissionDate"));
 		queryDomainRealNameVerificationInfoResponse.setIdentityCredentialNo(_ctx.stringValue("QueryDomainRealNameVerificationInfoResponse.IdentityCredentialNo"));

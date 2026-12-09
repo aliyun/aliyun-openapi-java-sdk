@@ -28,11 +28,11 @@ public class QueryDomainRealTimePriceResponseUnmarshaller {
 	public static QueryDomainRealTimePriceResponse unmarshall(QueryDomainRealTimePriceResponse queryDomainRealTimePriceResponse, UnmarshallerContext _ctx) {
 		
 		queryDomainRealTimePriceResponse.setRequestId(_ctx.stringValue("QueryDomainRealTimePriceResponse.RequestId"));
+		queryDomainRealTimePriceResponse.setSynchro(_ctx.booleanValue("QueryDomainRealTimePriceResponse.Synchro"));
 		queryDomainRealTimePriceResponse.setHttpStatusCode(_ctx.integerValue("QueryDomainRealTimePriceResponse.HttpStatusCode"));
+		queryDomainRealTimePriceResponse.setErrorMsg(_ctx.stringValue("QueryDomainRealTimePriceResponse.ErrorMsg"));
 		queryDomainRealTimePriceResponse.setDynamicCode(_ctx.stringValue("QueryDomainRealTimePriceResponse.DynamicCode"));
 		queryDomainRealTimePriceResponse.setDynamicMessage(_ctx.stringValue("QueryDomainRealTimePriceResponse.DynamicMessage"));
-		queryDomainRealTimePriceResponse.setSynchro(_ctx.booleanValue("QueryDomainRealTimePriceResponse.Synchro"));
-		queryDomainRealTimePriceResponse.setErrorMsg(_ctx.stringValue("QueryDomainRealTimePriceResponse.ErrorMsg"));
 		queryDomainRealTimePriceResponse.setErrorCode(_ctx.stringValue("QueryDomainRealTimePriceResponse.ErrorCode"));
 		queryDomainRealTimePriceResponse.setSuccess(_ctx.booleanValue("QueryDomainRealTimePriceResponse.Success"));
 
@@ -41,13 +41,13 @@ public class QueryDomainRealTimePriceResponseUnmarshaller {
 		List<DomainPricesItem> domainPrices = new ArrayList<DomainPricesItem>();
 		for (int i = 0; i < _ctx.lengthValue("QueryDomainRealTimePriceResponse.Module.DomainPrices.Length"); i++) {
 			DomainPricesItem domainPricesItem = new DomainPricesItem();
-			domainPricesItem.setDomainName(_ctx.stringValue("QueryDomainRealTimePriceResponse.Module.DomainPrices["+ i +"].DomainName"));
 			domainPricesItem.setAction(_ctx.stringValue("QueryDomainRealTimePriceResponse.Module.DomainPrices["+ i +"].Action"));
-			domainPricesItem.setPeriod(_ctx.integerValue("QueryDomainRealTimePriceResponse.Module.DomainPrices["+ i +"].Period"));
+			domainPricesItem.setAvail(_ctx.integerValue("QueryDomainRealTimePriceResponse.Module.DomainPrices["+ i +"].Avail"));
+			domainPricesItem.setDomainName(_ctx.stringValue("QueryDomainRealTimePriceResponse.Module.DomainPrices["+ i +"].DomainName"));
 			domainPricesItem.setPrice(_ctx.doubleValue("QueryDomainRealTimePriceResponse.Module.DomainPrices["+ i +"].Price"));
 			domainPricesItem.setCurrency(_ctx.stringValue("QueryDomainRealTimePriceResponse.Module.DomainPrices["+ i +"].Currency"));
+			domainPricesItem.setPeriod(_ctx.integerValue("QueryDomainRealTimePriceResponse.Module.DomainPrices["+ i +"].Period"));
 			domainPricesItem.setPremium(_ctx.booleanValue("QueryDomainRealTimePriceResponse.Module.DomainPrices["+ i +"].Premium"));
-			domainPricesItem.setAvail(_ctx.integerValue("QueryDomainRealTimePriceResponse.Module.DomainPrices["+ i +"].Avail"));
 			domainPricesItem.setReason(_ctx.stringValue("QueryDomainRealTimePriceResponse.Module.DomainPrices["+ i +"].Reason"));
 
 			domainPrices.add(domainPricesItem);

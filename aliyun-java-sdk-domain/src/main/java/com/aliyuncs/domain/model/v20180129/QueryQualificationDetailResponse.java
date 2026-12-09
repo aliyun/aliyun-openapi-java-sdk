@@ -67,11 +67,19 @@ public class QueryQualificationDetailResponse extends AcsResponse {
 
 	public static class QualificationCredential {
 
+		private String credentialUrl;
+
 		private String credentialType;
 
 		private String credentialNo;
 
-		private String credentialUrl;
+		public String getCredentialUrl() {
+			return this.credentialUrl;
+		}
+
+		public void setCredentialUrl(String credentialUrl) {
+			this.credentialUrl = credentialUrl;
+		}
 
 		public String getCredentialType() {
 			return this.credentialType;
@@ -87,14 +95,6 @@ public class QueryQualificationDetailResponse extends AcsResponse {
 
 		public void setCredentialNo(String credentialNo) {
 			this.credentialNo = credentialNo;
-		}
-
-		public String getCredentialUrl() {
-			return this.credentialUrl;
-		}
-
-		public void setCredentialUrl(String credentialUrl) {
-			this.credentialUrl = credentialUrl;
 		}
 	}
 

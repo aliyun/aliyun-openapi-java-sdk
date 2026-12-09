@@ -30,17 +30,17 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends RpcAcsRequest<
 
 	private String couponNo;
 
+	private String lang;
+
 	private Boolean useCoupon;
 
 	private String promotionNo;
 
 	private String userClientIp;
 
-	private String lang;
-
 	private Boolean usePromotion;
 	public SaveBatchTaskForCreatingOrderActivateRequest() {
-		super("Domain", "2018-01-29", "SaveBatchTaskForCreatingOrderActivate", "domain");
+		super("Domain", "2018-01-29", "SaveBatchTaskForCreatingOrderActivate", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
@@ -61,6 +61,7 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends RpcAcsRequest<
 				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".PermitPremiumActivation" , orderActivateParams.get(depth1).getPermitPremiumActivation());
 				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".City" , orderActivateParams.get(depth1).getCity());
 				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".Dns2" , orderActivateParams.get(depth1).getDns2());
+				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".ExpectedPunycode" , orderActivateParams.get(depth1).getExpectedPunycode());
 				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".Dns1" , orderActivateParams.get(depth1).getDns1());
 				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".RegistrantProfileId" , orderActivateParams.get(depth1).getRegistrantProfileId());
 				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".AliyunDns" , orderActivateParams.get(depth1).getAliyunDns());
@@ -74,9 +75,9 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends RpcAcsRequest<
 				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".ZhRegistrantOrganization" , orderActivateParams.get(depth1).getZhRegistrantOrganization());
 				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".Address" , orderActivateParams.get(depth1).getAddress());
 				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".TelArea" , orderActivateParams.get(depth1).getTelArea());
-				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".DomainName" , orderActivateParams.get(depth1).getDomainName());
-				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".RegistrantType" , orderActivateParams.get(depth1).getRegistrantType());
 				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".ZhAddress" , orderActivateParams.get(depth1).getZhAddress());
+				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".RegistrantType" , orderActivateParams.get(depth1).getRegistrantType());
+				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".DomainName" , orderActivateParams.get(depth1).getDomainName());
 				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".Telephone" , orderActivateParams.get(depth1).getTelephone());
 				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".TrademarkDomainActivation" , orderActivateParams.get(depth1).getTrademarkDomainActivation());
 				putQueryParameter("OrderActivateParam." + (depth1 + 1) + ".ZhProvince" , orderActivateParams.get(depth1).getZhProvince());
@@ -95,6 +96,17 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends RpcAcsRequest<
 		this.couponNo = couponNo;
 		if(couponNo != null){
 			putQueryParameter("CouponNo", couponNo);
+		}
+	}
+
+	public String getLang() {
+		return this.lang;
+	}
+
+	public void setLang(String lang) {
+		this.lang = lang;
+		if(lang != null){
+			putQueryParameter("Lang", lang);
 		}
 	}
 
@@ -131,17 +143,6 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends RpcAcsRequest<
 		}
 	}
 
-	public String getLang() {
-		return this.lang;
-	}
-
-	public void setLang(String lang) {
-		this.lang = lang;
-		if(lang != null){
-			putQueryParameter("Lang", lang);
-		}
-	}
-
 	public Boolean getUsePromotion() {
 		return this.usePromotion;
 	}
@@ -164,6 +165,8 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends RpcAcsRequest<
 		private String city;
 
 		private String dns2;
+
+		private String expectedPunycode;
 
 		private String dns1;
 
@@ -191,11 +194,11 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends RpcAcsRequest<
 
 		private String telArea;
 
-		private String domainName;
+		private String zhAddress;
 
 		private String registrantType;
 
-		private String zhAddress;
+		private String domainName;
 
 		private String telephone;
 
@@ -247,6 +250,14 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends RpcAcsRequest<
 
 		public void setDns2(String dns2) {
 			this.dns2 = dns2;
+		}
+
+		public String getExpectedPunycode() {
+			return this.expectedPunycode;
+		}
+
+		public void setExpectedPunycode(String expectedPunycode) {
+			this.expectedPunycode = expectedPunycode;
 		}
 
 		public String getDns1() {
@@ -353,12 +364,12 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends RpcAcsRequest<
 			this.telArea = telArea;
 		}
 
-		public String getDomainName() {
-			return this.domainName;
+		public String getZhAddress() {
+			return this.zhAddress;
 		}
 
-		public void setDomainName(String domainName) {
-			this.domainName = domainName;
+		public void setZhAddress(String zhAddress) {
+			this.zhAddress = zhAddress;
 		}
 
 		public String getRegistrantType() {
@@ -369,12 +380,12 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends RpcAcsRequest<
 			this.registrantType = registrantType;
 		}
 
-		public String getZhAddress() {
-			return this.zhAddress;
+		public String getDomainName() {
+			return this.domainName;
 		}
 
-		public void setZhAddress(String zhAddress) {
-			this.zhAddress = zhAddress;
+		public void setDomainName(String domainName) {
+			this.domainName = domainName;
 		}
 
 		public String getTelephone() {

@@ -24,15 +24,15 @@ import com.aliyuncs.transform.UnmarshallerContext;
  */
 public class QueryContactInfoResponse extends AcsResponse {
 
-	private String zhProvince;
-
 	private String email;
 
-	private String telephone;
+	private String zhProvince;
+
+	private String address;
 
 	private String requestId;
 
-	private String address;
+	private String telephone;
 
 	private String postalCode;
 
@@ -44,29 +44,21 @@ public class QueryContactInfoResponse extends AcsResponse {
 
 	private String province;
 
-	private String zhCity;
-
 	private String registrantName;
 
-	private String zhRegistrantOrganization;
+	private String zhCity;
 
 	private String country;
 
-	private String registrantOrganization;
+	private String zhRegistrantOrganization;
 
-	private String telExt;
+	private String registrantOrganization;
 
 	private String telArea;
 
+	private String telExt;
+
 	private String zhAddress;
-
-	public String getZhProvince() {
-		return this.zhProvince;
-	}
-
-	public void setZhProvince(String zhProvince) {
-		this.zhProvince = zhProvince;
-	}
 
 	public String getEmail() {
 		return this.email;
@@ -76,12 +68,20 @@ public class QueryContactInfoResponse extends AcsResponse {
 		this.email = email;
 	}
 
-	public String getTelephone() {
-		return this.telephone;
+	public String getZhProvince() {
+		return this.zhProvince;
 	}
 
-	public void setTelephone(String telephone) {
-		this.telephone = telephone;
+	public void setZhProvince(String zhProvince) {
+		this.zhProvince = zhProvince;
+	}
+
+	public String getAddress() {
+		return this.address;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
 	}
 
 	public String getRequestId() {
@@ -92,12 +92,12 @@ public class QueryContactInfoResponse extends AcsResponse {
 		this.requestId = requestId;
 	}
 
-	public String getAddress() {
-		return this.address;
+	public String getTelephone() {
+		return this.telephone;
 	}
 
-	public void setAddress(String address) {
-		this.address = address;
+	public void setTelephone(String telephone) {
+		this.telephone = telephone;
 	}
 
 	public String getPostalCode() {
@@ -140,14 +140,6 @@ public class QueryContactInfoResponse extends AcsResponse {
 		this.province = province;
 	}
 
-	public String getZhCity() {
-		return this.zhCity;
-	}
-
-	public void setZhCity(String zhCity) {
-		this.zhCity = zhCity;
-	}
-
 	public String getRegistrantName() {
 		return this.registrantName;
 	}
@@ -156,12 +148,12 @@ public class QueryContactInfoResponse extends AcsResponse {
 		this.registrantName = registrantName;
 	}
 
-	public String getZhRegistrantOrganization() {
-		return this.zhRegistrantOrganization;
+	public String getZhCity() {
+		return this.zhCity;
 	}
 
-	public void setZhRegistrantOrganization(String zhRegistrantOrganization) {
-		this.zhRegistrantOrganization = zhRegistrantOrganization;
+	public void setZhCity(String zhCity) {
+		this.zhCity = zhCity;
 	}
 
 	public String getCountry() {
@@ -172,6 +164,14 @@ public class QueryContactInfoResponse extends AcsResponse {
 		this.country = country;
 	}
 
+	public String getZhRegistrantOrganization() {
+		return this.zhRegistrantOrganization;
+	}
+
+	public void setZhRegistrantOrganization(String zhRegistrantOrganization) {
+		this.zhRegistrantOrganization = zhRegistrantOrganization;
+	}
+
 	public String getRegistrantOrganization() {
 		return this.registrantOrganization;
 	}
@@ -180,20 +180,20 @@ public class QueryContactInfoResponse extends AcsResponse {
 		this.registrantOrganization = registrantOrganization;
 	}
 
-	public String getTelExt() {
-		return this.telExt;
-	}
-
-	public void setTelExt(String telExt) {
-		this.telExt = telExt;
-	}
-
 	public String getTelArea() {
 		return this.telArea;
 	}
 
 	public void setTelArea(String telArea) {
 		this.telArea = telArea;
+	}
+
+	public String getTelExt() {
+		return this.telExt;
+	}
+
+	public void setTelExt(String telExt) {
+		this.telExt = telExt;
 	}
 
 	public String getZhAddress() {

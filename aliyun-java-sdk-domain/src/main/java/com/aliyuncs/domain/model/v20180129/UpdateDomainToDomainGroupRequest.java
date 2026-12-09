@@ -30,6 +30,8 @@ public class UpdateDomainToDomainGroupRequest extends RpcAcsRequest<UpdateDomain
 
 	private Boolean replace;
 
+	private String lang;
+
 	private List<String> domainNames;
 
 	private Long domainGroupId;
@@ -37,10 +39,8 @@ public class UpdateDomainToDomainGroupRequest extends RpcAcsRequest<UpdateDomain
 	private Integer dataSource;
 
 	private String userClientIp;
-
-	private String lang;
 	public UpdateDomainToDomainGroupRequest() {
-		super("Domain", "2018-01-29", "UpdateDomainToDomainGroup", "domain");
+		super("Domain", "2018-01-29", "UpdateDomainToDomainGroup", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
@@ -67,6 +67,17 @@ public class UpdateDomainToDomainGroupRequest extends RpcAcsRequest<UpdateDomain
 		this.replace = replace;
 		if(replace != null){
 			putQueryParameter("Replace", replace.toString());
+		}
+	}
+
+	public String getLang() {
+		return this.lang;
+	}
+
+	public void setLang(String lang) {
+		this.lang = lang;
+		if(lang != null){
+			putQueryParameter("Lang", lang);
 		}
 	}
 
@@ -113,17 +124,6 @@ public class UpdateDomainToDomainGroupRequest extends RpcAcsRequest<UpdateDomain
 		this.userClientIp = userClientIp;
 		if(userClientIp != null){
 			putQueryParameter("UserClientIp", userClientIp);
-		}
-	}
-
-	public String getLang() {
-		return this.lang;
-	}
-
-	public void setLang(String lang) {
-		this.lang = lang;
-		if(lang != null){
-			putQueryParameter("Lang", lang);
 		}
 	}
 

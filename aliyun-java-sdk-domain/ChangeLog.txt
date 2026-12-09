@@ -1,3 +1,6 @@
+2026-12-09 Version: 1.0.0
+- Add expectedPunycode parameter to single and batch order activation task creation APIs.
+
 2025-11-05 Version: 3.15.11
 - Added query domain real time price API.
 

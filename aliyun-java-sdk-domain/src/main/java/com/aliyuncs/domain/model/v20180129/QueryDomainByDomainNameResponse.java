@@ -31,15 +31,29 @@ public class QueryDomainByDomainNameResponse extends AcsResponse {
 
 	private Long registrationDateLong;
 
-	private String realNameStatus;
+	private String resourceGroupId;
 
-	private Boolean premium;
+	private String cnnicPrivacyServiceStatus;
+
+	private String privacyServiceStatus;
+
+	private String realNameStatus;
 
 	private String domainNameVerificationStatus;
 
+	private Boolean premium;
+
+	private String remark;
+
 	private Long expirationDateLong;
 
+	private String domainType;
+
+	private String domainGroupName;
+
 	private String transferOutStatus;
+
+	private String registrar;
 
 	private String zhRegistrantOrganization;
 
@@ -57,13 +71,19 @@ public class QueryDomainByDomainNameResponse extends AcsResponse {
 
 	private String registrantUpdatingStatus;
 
+	private Integer expirationCurrDateDiff;
+
 	private String requestId;
 
 	private String domainName;
 
 	private String instanceId;
 
+	private Long domainGroupId;
+
 	private String zhRegistrantName;
+
+	private String expirationDateStatus;
 
 	private String expirationDate;
 
@@ -73,21 +93,7 @@ public class QueryDomainByDomainNameResponse extends AcsResponse {
 
 	private String updateProhibitionLock;
 
-	private Long domainGroupId;
-
-	private String remark;
-
-	private String domainGroupName;
-
-	private String expirationDateStatus;
-
-	private Integer expirationCurrDateDiff;
-
-	private String domainType;
-
 	private String domainStatus;
-
-	private String resourceGroupId;
 
 	private List<TagItem> tag;
 
@@ -117,20 +123,36 @@ public class QueryDomainByDomainNameResponse extends AcsResponse {
 		this.registrationDateLong = registrationDateLong;
 	}
 
+	public String getResourceGroupId() {
+		return this.resourceGroupId;
+	}
+
+	public void setResourceGroupId(String resourceGroupId) {
+		this.resourceGroupId = resourceGroupId;
+	}
+
+	public String getCnnicPrivacyServiceStatus() {
+		return this.cnnicPrivacyServiceStatus;
+	}
+
+	public void setCnnicPrivacyServiceStatus(String cnnicPrivacyServiceStatus) {
+		this.cnnicPrivacyServiceStatus = cnnicPrivacyServiceStatus;
+	}
+
+	public String getPrivacyServiceStatus() {
+		return this.privacyServiceStatus;
+	}
+
+	public void setPrivacyServiceStatus(String privacyServiceStatus) {
+		this.privacyServiceStatus = privacyServiceStatus;
+	}
+
 	public String getRealNameStatus() {
 		return this.realNameStatus;
 	}
 
 	public void setRealNameStatus(String realNameStatus) {
 		this.realNameStatus = realNameStatus;
-	}
-
-	public Boolean getPremium() {
-		return this.premium;
-	}
-
-	public void setPremium(Boolean premium) {
-		this.premium = premium;
 	}
 
 	public String getDomainNameVerificationStatus() {
@@ -141,6 +163,22 @@ public class QueryDomainByDomainNameResponse extends AcsResponse {
 		this.domainNameVerificationStatus = domainNameVerificationStatus;
 	}
 
+	public Boolean getPremium() {
+		return this.premium;
+	}
+
+	public void setPremium(Boolean premium) {
+		this.premium = premium;
+	}
+
+	public String getRemark() {
+		return this.remark;
+	}
+
+	public void setRemark(String remark) {
+		this.remark = remark;
+	}
+
 	public Long getExpirationDateLong() {
 		return this.expirationDateLong;
 	}
@@ -149,12 +187,36 @@ public class QueryDomainByDomainNameResponse extends AcsResponse {
 		this.expirationDateLong = expirationDateLong;
 	}
 
+	public String getDomainType() {
+		return this.domainType;
+	}
+
+	public void setDomainType(String domainType) {
+		this.domainType = domainType;
+	}
+
+	public String getDomainGroupName() {
+		return this.domainGroupName;
+	}
+
+	public void setDomainGroupName(String domainGroupName) {
+		this.domainGroupName = domainGroupName;
+	}
+
 	public String getTransferOutStatus() {
 		return this.transferOutStatus;
 	}
 
 	public void setTransferOutStatus(String transferOutStatus) {
 		this.transferOutStatus = transferOutStatus;
+	}
+
+	public String getRegistrar() {
+		return this.registrar;
+	}
+
+	public void setRegistrar(String registrar) {
+		this.registrar = registrar;
 	}
 
 	public String getZhRegistrantOrganization() {
@@ -221,6 +283,14 @@ public class QueryDomainByDomainNameResponse extends AcsResponse {
 		this.registrantUpdatingStatus = registrantUpdatingStatus;
 	}
 
+	public Integer getExpirationCurrDateDiff() {
+		return this.expirationCurrDateDiff;
+	}
+
+	public void setExpirationCurrDateDiff(Integer expirationCurrDateDiff) {
+		this.expirationCurrDateDiff = expirationCurrDateDiff;
+	}
+
 	public String getRequestId() {
 		return this.requestId;
 	}
@@ -245,12 +315,28 @@ public class QueryDomainByDomainNameResponse extends AcsResponse {
 		this.instanceId = instanceId;
 	}
 
+	public Long getDomainGroupId() {
+		return this.domainGroupId;
+	}
+
+	public void setDomainGroupId(Long domainGroupId) {
+		this.domainGroupId = domainGroupId;
+	}
+
 	public String getZhRegistrantName() {
 		return this.zhRegistrantName;
 	}
 
 	public void setZhRegistrantName(String zhRegistrantName) {
 		this.zhRegistrantName = zhRegistrantName;
+	}
+
+	public String getExpirationDateStatus() {
+		return this.expirationDateStatus;
+	}
+
+	public void setExpirationDateStatus(String expirationDateStatus) {
+		this.expirationDateStatus = expirationDateStatus;
 	}
 
 	public String getExpirationDate() {
@@ -285,68 +371,12 @@ public class QueryDomainByDomainNameResponse extends AcsResponse {
 		this.updateProhibitionLock = updateProhibitionLock;
 	}
 
-	public Long getDomainGroupId() {
-		return this.domainGroupId;
-	}
-
-	public void setDomainGroupId(Long domainGroupId) {
-		this.domainGroupId = domainGroupId;
-	}
-
-	public String getRemark() {
-		return this.remark;
-	}
-
-	public void setRemark(String remark) {
-		this.remark = remark;
-	}
-
-	public String getDomainGroupName() {
-		return this.domainGroupName;
-	}
-
-	public void setDomainGroupName(String domainGroupName) {
-		this.domainGroupName = domainGroupName;
-	}
-
-	public String getExpirationDateStatus() {
-		return this.expirationDateStatus;
-	}
-
-	public void setExpirationDateStatus(String expirationDateStatus) {
-		this.expirationDateStatus = expirationDateStatus;
-	}
-
-	public Integer getExpirationCurrDateDiff() {
-		return this.expirationCurrDateDiff;
-	}
-
-	public void setExpirationCurrDateDiff(Integer expirationCurrDateDiff) {
-		this.expirationCurrDateDiff = expirationCurrDateDiff;
-	}
-
-	public String getDomainType() {
-		return this.domainType;
-	}
-
-	public void setDomainType(String domainType) {
-		this.domainType = domainType;
-	}
-
 	public String getDomainStatus() {
 		return this.domainStatus;
 	}
 
 	public void setDomainStatus(String domainStatus) {
 		this.domainStatus = domainStatus;
-	}
-
-	public String getResourceGroupId() {
-		return this.resourceGroupId;
-	}
-
-	public void setResourceGroupId(String resourceGroupId) {
-		this.resourceGroupId = resourceGroupId;
 	}
 
 	public List<TagItem> getTag() {
@@ -367,17 +397,9 @@ public class QueryDomainByDomainNameResponse extends AcsResponse {
 
 	public static class TagItem {
 
-		private String key;
-
 		private String vaue;
 
-		public String getKey() {
-			return this.key;
-		}
-
-		public void setKey(String key) {
-			this.key = key;
-		}
+		private String key;
 
 		public String getVaue() {
 			return this.vaue;
@@ -385,6 +407,14 @@ public class QueryDomainByDomainNameResponse extends AcsResponse {
 
 		public void setVaue(String vaue) {
 			this.vaue = vaue;
+		}
+
+		public String getKey() {
+			return this.key;
+		}
+
+		public void setKey(String key) {
+			this.key = key;
 		}
 	}
 

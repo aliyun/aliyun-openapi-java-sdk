@@ -87,60 +87,36 @@ public class QueryTaskDetailHistoryResponse extends AcsResponse {
 
 	public static class TaskDetailHistory {
 
-		private String updateTime;
-
-		private String taskDetailNo;
-
-		private String createTime;
-
-		private String instanceId;
+		private Integer tryCount;
 
 		private String domainName;
 
-		private String taskType;
+		private String instanceId;
 
 		private String taskNo;
 
 		private Integer taskStatusCode;
 
+		private String createTime;
+
+		private String taskType;
+
+		private String errorMsg;
+
+		private String updateTime;
+
 		private String taskStatus;
 
 		private String taskTypeDescription;
 
-		private Integer tryCount;
+		private String taskDetailNo;
 
-		private String errorMsg;
-
-		public String getUpdateTime() {
-			return this.updateTime;
+		public Integer getTryCount() {
+			return this.tryCount;
 		}
 
-		public void setUpdateTime(String updateTime) {
-			this.updateTime = updateTime;
-		}
-
-		public String getTaskDetailNo() {
-			return this.taskDetailNo;
-		}
-
-		public void setTaskDetailNo(String taskDetailNo) {
-			this.taskDetailNo = taskDetailNo;
-		}
-
-		public String getCreateTime() {
-			return this.createTime;
-		}
-
-		public void setCreateTime(String createTime) {
-			this.createTime = createTime;
-		}
-
-		public String getInstanceId() {
-			return this.instanceId;
-		}
-
-		public void setInstanceId(String instanceId) {
-			this.instanceId = instanceId;
+		public void setTryCount(Integer tryCount) {
+			this.tryCount = tryCount;
 		}
 
 		public String getDomainName() {
@@ -151,12 +127,12 @@ public class QueryTaskDetailHistoryResponse extends AcsResponse {
 			this.domainName = domainName;
 		}
 
-		public String getTaskType() {
-			return this.taskType;
+		public String getInstanceId() {
+			return this.instanceId;
 		}
 
-		public void setTaskType(String taskType) {
-			this.taskType = taskType;
+		public void setInstanceId(String instanceId) {
+			this.instanceId = instanceId;
 		}
 
 		public String getTaskNo() {
@@ -175,6 +151,38 @@ public class QueryTaskDetailHistoryResponse extends AcsResponse {
 			this.taskStatusCode = taskStatusCode;
 		}
 
+		public String getCreateTime() {
+			return this.createTime;
+		}
+
+		public void setCreateTime(String createTime) {
+			this.createTime = createTime;
+		}
+
+		public String getTaskType() {
+			return this.taskType;
+		}
+
+		public void setTaskType(String taskType) {
+			this.taskType = taskType;
+		}
+
+		public String getErrorMsg() {
+			return this.errorMsg;
+		}
+
+		public void setErrorMsg(String errorMsg) {
+			this.errorMsg = errorMsg;
+		}
+
+		public String getUpdateTime() {
+			return this.updateTime;
+		}
+
+		public void setUpdateTime(String updateTime) {
+			this.updateTime = updateTime;
+		}
+
 		public String getTaskStatus() {
 			return this.taskStatus;
 		}
@@ -191,79 +199,47 @@ public class QueryTaskDetailHistoryResponse extends AcsResponse {
 			this.taskTypeDescription = taskTypeDescription;
 		}
 
-		public Integer getTryCount() {
-			return this.tryCount;
+		public String getTaskDetailNo() {
+			return this.taskDetailNo;
 		}
 
-		public void setTryCount(Integer tryCount) {
-			this.tryCount = tryCount;
-		}
-
-		public String getErrorMsg() {
-			return this.errorMsg;
-		}
-
-		public void setErrorMsg(String errorMsg) {
-			this.errorMsg = errorMsg;
+		public void setTaskDetailNo(String taskDetailNo) {
+			this.taskDetailNo = taskDetailNo;
 		}
 	}
 
 	public static class CurrentPageCursor {
 
-		private String updateTime;
-
-		private String taskDetailNo;
-
-		private String createTime;
-
-		private String instanceId;
+		private Integer tryCount;
 
 		private String domainName;
 
-		private String taskType;
+		private String instanceId;
 
 		private String taskNo;
 
 		private Integer taskStatusCode;
 
+		private String createTime;
+
+		private String taskType;
+
+		private String errorMsg;
+
+		private String updateTime;
+
 		private String taskStatus;
 
 		private String taskTypeDescription;
 
-		private Integer tryCount;
+		private String taskDetailNo;
 
-		private String errorMsg;
-
-		public String getUpdateTime() {
-			return this.updateTime;
+		public Integer getTryCount() {
+			return this.tryCount;
 		}
 
-		public void setUpdateTime(String updateTime) {
-			this.updateTime = updateTime;
-		}
-
-		public String getTaskDetailNo() {
-			return this.taskDetailNo;
-		}
-
-		public void setTaskDetailNo(String taskDetailNo) {
-			this.taskDetailNo = taskDetailNo;
-		}
-
-		public String getCreateTime() {
-			return this.createTime;
-		}
-
-		public void setCreateTime(String createTime) {
-			this.createTime = createTime;
-		}
-
-		public String getInstanceId() {
-			return this.instanceId;
-		}
-
-		public void setInstanceId(String instanceId) {
-			this.instanceId = instanceId;
+		public void setTryCount(Integer tryCount) {
+			this.tryCount = tryCount;
 		}
 
 		public String getDomainName() {
@@ -274,12 +250,12 @@ public class QueryTaskDetailHistoryResponse extends AcsResponse {
 			this.domainName = domainName;
 		}
 
-		public String getTaskType() {
-			return this.taskType;
+		public String getInstanceId() {
+			return this.instanceId;
 		}
 
-		public void setTaskType(String taskType) {
-			this.taskType = taskType;
+		public void setInstanceId(String instanceId) {
+			this.instanceId = instanceId;
 		}
 
 		public String getTaskNo() {
@@ -298,6 +274,38 @@ public class QueryTaskDetailHistoryResponse extends AcsResponse {
 			this.taskStatusCode = taskStatusCode;
 		}
 
+		public String getCreateTime() {
+			return this.createTime;
+		}
+
+		public void setCreateTime(String createTime) {
+			this.createTime = createTime;
+		}
+
+		public String getTaskType() {
+			return this.taskType;
+		}
+
+		public void setTaskType(String taskType) {
+			this.taskType = taskType;
+		}
+
+		public String getErrorMsg() {
+			return this.errorMsg;
+		}
+
+		public void setErrorMsg(String errorMsg) {
+			this.errorMsg = errorMsg;
+		}
+
+		public String getUpdateTime() {
+			return this.updateTime;
+		}
+
+		public void setUpdateTime(String updateTime) {
+			this.updateTime = updateTime;
+		}
+
 		public String getTaskStatus() {
 			return this.taskStatus;
 		}
@@ -314,79 +322,47 @@ public class QueryTaskDetailHistoryResponse extends AcsResponse {
 			this.taskTypeDescription = taskTypeDescription;
 		}
 
-		public Integer getTryCount() {
-			return this.tryCount;
+		public String getTaskDetailNo() {
+			return this.taskDetailNo;
 		}
 
-		public void setTryCount(Integer tryCount) {
-			this.tryCount = tryCount;
-		}
-
-		public String getErrorMsg() {
-			return this.errorMsg;
-		}
-
-		public void setErrorMsg(String errorMsg) {
-			this.errorMsg = errorMsg;
+		public void setTaskDetailNo(String taskDetailNo) {
+			this.taskDetailNo = taskDetailNo;
 		}
 	}
 
 	public static class PrePageCursor {
 
-		private String updateTime;
-
-		private String taskDetailNo;
-
-		private String createTime;
-
-		private String instanceId;
+		private Integer tryCount;
 
 		private String domainName;
 
-		private String taskType;
+		private String instanceId;
 
 		private String taskNo;
 
 		private Integer taskStatusCode;
 
+		private String createTime;
+
+		private String taskType;
+
+		private String errorMsg;
+
+		private String updateTime;
+
 		private String taskStatus;
 
 		private String taskTypeDescription;
 
-		private Integer tryCount;
+		private String taskDetailNo;
 
-		private String errorMsg;
-
-		public String getUpdateTime() {
-			return this.updateTime;
+		public Integer getTryCount() {
+			return this.tryCount;
 		}
 
-		public void setUpdateTime(String updateTime) {
-			this.updateTime = updateTime;
-		}
-
-		public String getTaskDetailNo() {
-			return this.taskDetailNo;
-		}
-
-		public void setTaskDetailNo(String taskDetailNo) {
-			this.taskDetailNo = taskDetailNo;
-		}
-
-		public String getCreateTime() {
-			return this.createTime;
-		}
-
-		public void setCreateTime(String createTime) {
-			this.createTime = createTime;
-		}
-
-		public String getInstanceId() {
-			return this.instanceId;
-		}
-
-		public void setInstanceId(String instanceId) {
-			this.instanceId = instanceId;
+		public void setTryCount(Integer tryCount) {
+			this.tryCount = tryCount;
 		}
 
 		public String getDomainName() {
@@ -397,12 +373,12 @@ public class QueryTaskDetailHistoryResponse extends AcsResponse {
 			this.domainName = domainName;
 		}
 
-		public String getTaskType() {
-			return this.taskType;
+		public String getInstanceId() {
+			return this.instanceId;
 		}
 
-		public void setTaskType(String taskType) {
-			this.taskType = taskType;
+		public void setInstanceId(String instanceId) {
+			this.instanceId = instanceId;
 		}
 
 		public String getTaskNo() {
@@ -421,6 +397,38 @@ public class QueryTaskDetailHistoryResponse extends AcsResponse {
 			this.taskStatusCode = taskStatusCode;
 		}
 
+		public String getCreateTime() {
+			return this.createTime;
+		}
+
+		public void setCreateTime(String createTime) {
+			this.createTime = createTime;
+		}
+
+		public String getTaskType() {
+			return this.taskType;
+		}
+
+		public void setTaskType(String taskType) {
+			this.taskType = taskType;
+		}
+
+		public String getErrorMsg() {
+			return this.errorMsg;
+		}
+
+		public void setErrorMsg(String errorMsg) {
+			this.errorMsg = errorMsg;
+		}
+
+		public String getUpdateTime() {
+			return this.updateTime;
+		}
+
+		public void setUpdateTime(String updateTime) {
+			this.updateTime = updateTime;
+		}
+
 		public String getTaskStatus() {
 			return this.taskStatus;
 		}
@@ -437,79 +445,47 @@ public class QueryTaskDetailHistoryResponse extends AcsResponse {
 			this.taskTypeDescription = taskTypeDescription;
 		}
 
-		public Integer getTryCount() {
-			return this.tryCount;
+		public String getTaskDetailNo() {
+			return this.taskDetailNo;
 		}
 
-		public void setTryCount(Integer tryCount) {
-			this.tryCount = tryCount;
-		}
-
-		public String getErrorMsg() {
-			return this.errorMsg;
-		}
-
-		public void setErrorMsg(String errorMsg) {
-			this.errorMsg = errorMsg;
+		public void setTaskDetailNo(String taskDetailNo) {
+			this.taskDetailNo = taskDetailNo;
 		}
 	}
 
 	public static class NextPageCursor {
 
-		private String updateTime;
-
-		private String taskDetailNo;
-
-		private String createTime;
-
-		private String instanceId;
+		private Integer tryCount;
 
 		private String domainName;
 
-		private String taskType;
+		private String instanceId;
 
 		private String taskNo;
 
 		private Integer taskStatusCode;
 
+		private String createTime;
+
+		private String taskType;
+
+		private String errorMsg;
+
+		private String updateTime;
+
 		private String taskStatus;
 
 		private String taskTypeDescription;
 
-		private Integer tryCount;
+		private String taskDetailNo;
 
-		private String errorMsg;
-
-		public String getUpdateTime() {
-			return this.updateTime;
+		public Integer getTryCount() {
+			return this.tryCount;
 		}
 
-		public void setUpdateTime(String updateTime) {
-			this.updateTime = updateTime;
-		}
-
-		public String getTaskDetailNo() {
-			return this.taskDetailNo;
-		}
-
-		public void setTaskDetailNo(String taskDetailNo) {
-			this.taskDetailNo = taskDetailNo;
-		}
-
-		public String getCreateTime() {
-			return this.createTime;
-		}
-
-		public void setCreateTime(String createTime) {
-			this.createTime = createTime;
-		}
-
-		public String getInstanceId() {
-			return this.instanceId;
-		}
-
-		public void setInstanceId(String instanceId) {
-			this.instanceId = instanceId;
+		public void setTryCount(Integer tryCount) {
+			this.tryCount = tryCount;
 		}
 
 		public String getDomainName() {
@@ -520,12 +496,12 @@ public class QueryTaskDetailHistoryResponse extends AcsResponse {
 			this.domainName = domainName;
 		}
 
-		public String getTaskType() {
-			return this.taskType;
+		public String getInstanceId() {
+			return this.instanceId;
 		}
 
-		public void setTaskType(String taskType) {
-			this.taskType = taskType;
+		public void setInstanceId(String instanceId) {
+			this.instanceId = instanceId;
 		}
 
 		public String getTaskNo() {
@@ -544,6 +520,38 @@ public class QueryTaskDetailHistoryResponse extends AcsResponse {
 			this.taskStatusCode = taskStatusCode;
 		}
 
+		public String getCreateTime() {
+			return this.createTime;
+		}
+
+		public void setCreateTime(String createTime) {
+			this.createTime = createTime;
+		}
+
+		public String getTaskType() {
+			return this.taskType;
+		}
+
+		public void setTaskType(String taskType) {
+			this.taskType = taskType;
+		}
+
+		public String getErrorMsg() {
+			return this.errorMsg;
+		}
+
+		public void setErrorMsg(String errorMsg) {
+			this.errorMsg = errorMsg;
+		}
+
+		public String getUpdateTime() {
+			return this.updateTime;
+		}
+
+		public void setUpdateTime(String updateTime) {
+			this.updateTime = updateTime;
+		}
+
 		public String getTaskStatus() {
 			return this.taskStatus;
 		}
@@ -560,20 +568,12 @@ public class QueryTaskDetailHistoryResponse extends AcsResponse {
 			this.taskTypeDescription = taskTypeDescription;
 		}
 
-		public Integer getTryCount() {
-			return this.tryCount;
+		public String getTaskDetailNo() {
+			return this.taskDetailNo;
 		}
 
-		public void setTryCount(Integer tryCount) {
-			this.tryCount = tryCount;
-		}
-
-		public String getErrorMsg() {
-			return this.errorMsg;
-		}
-
-		public void setErrorMsg(String errorMsg) {
-			this.errorMsg = errorMsg;
+		public void setTaskDetailNo(String taskDetailNo) {
+			this.taskDetailNo = taskDetailNo;
 		}
 	}
 

@@ -49,17 +49,17 @@ public class QueryDomainGroupListResponse extends AcsResponse {
 
 		private Boolean beingDeleted;
 
-		private String domainGroupStatus;
-
-		private String domainGroupId;
+		private String creationDate;
 
 		private String domainGroupName;
 
 		private String modificationDate;
 
-		private Integer totalNumber;
+		private String domainGroupId;
 
-		private String creationDate;
+		private String domainGroupStatus;
+
+		private Integer totalNumber;
 
 		public Boolean getBeingDeleted() {
 			return this.beingDeleted;
@@ -69,20 +69,12 @@ public class QueryDomainGroupListResponse extends AcsResponse {
 			this.beingDeleted = beingDeleted;
 		}
 
-		public String getDomainGroupStatus() {
-			return this.domainGroupStatus;
+		public String getCreationDate() {
+			return this.creationDate;
 		}
 
-		public void setDomainGroupStatus(String domainGroupStatus) {
-			this.domainGroupStatus = domainGroupStatus;
-		}
-
-		public String getDomainGroupId() {
-			return this.domainGroupId;
-		}
-
-		public void setDomainGroupId(String domainGroupId) {
-			this.domainGroupId = domainGroupId;
+		public void setCreationDate(String creationDate) {
+			this.creationDate = creationDate;
 		}
 
 		public String getDomainGroupName() {
@@ -101,20 +93,28 @@ public class QueryDomainGroupListResponse extends AcsResponse {
 			this.modificationDate = modificationDate;
 		}
 
+		public String getDomainGroupId() {
+			return this.domainGroupId;
+		}
+
+		public void setDomainGroupId(String domainGroupId) {
+			this.domainGroupId = domainGroupId;
+		}
+
+		public String getDomainGroupStatus() {
+			return this.domainGroupStatus;
+		}
+
+		public void setDomainGroupStatus(String domainGroupStatus) {
+			this.domainGroupStatus = domainGroupStatus;
+		}
+
 		public Integer getTotalNumber() {
 			return this.totalNumber;
 		}
 
 		public void setTotalNumber(Integer totalNumber) {
 			this.totalNumber = totalNumber;
-		}
-
-		public String getCreationDate() {
-			return this.creationDate;
-		}
-
-		public void setCreationDate(String creationDate) {
-			this.creationDate = creationDate;
 		}
 	}
 

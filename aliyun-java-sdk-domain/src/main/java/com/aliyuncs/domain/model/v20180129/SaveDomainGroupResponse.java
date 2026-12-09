@@ -28,15 +28,15 @@ public class SaveDomainGroupResponse extends AcsResponse {
 
 	private String creationDate;
 
-	private String requestId;
-
 	private String domainGroupName;
+
+	private String requestId;
 
 	private String modificationDate;
 
-	private String domainGroupStatus;
-
 	private Long domainGroupId;
+
+	private String domainGroupStatus;
 
 	private Integer totalNumber;
 
@@ -56,20 +56,20 @@ public class SaveDomainGroupResponse extends AcsResponse {
 		this.creationDate = creationDate;
 	}
 
-	public String getRequestId() {
-		return this.requestId;
-	}
-
-	public void setRequestId(String requestId) {
-		this.requestId = requestId;
-	}
-
 	public String getDomainGroupName() {
 		return this.domainGroupName;
 	}
 
 	public void setDomainGroupName(String domainGroupName) {
 		this.domainGroupName = domainGroupName;
+	}
+
+	public String getRequestId() {
+		return this.requestId;
+	}
+
+	public void setRequestId(String requestId) {
+		this.requestId = requestId;
 	}
 
 	public String getModificationDate() {
@@ -80,20 +80,20 @@ public class SaveDomainGroupResponse extends AcsResponse {
 		this.modificationDate = modificationDate;
 	}
 
-	public String getDomainGroupStatus() {
-		return this.domainGroupStatus;
-	}
-
-	public void setDomainGroupStatus(String domainGroupStatus) {
-		this.domainGroupStatus = domainGroupStatus;
-	}
-
 	public Long getDomainGroupId() {
 		return this.domainGroupId;
 	}
 
 	public void setDomainGroupId(Long domainGroupId) {
 		this.domainGroupId = domainGroupId;
+	}
+
+	public String getDomainGroupStatus() {
+		return this.domainGroupStatus;
+	}
+
+	public void setDomainGroupStatus(String domainGroupStatus) {
+		this.domainGroupStatus = domainGroupStatus;
 	}
 
 	public Integer getTotalNumber() {

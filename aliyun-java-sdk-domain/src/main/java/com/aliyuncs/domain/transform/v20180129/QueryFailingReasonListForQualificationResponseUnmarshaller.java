@@ -31,8 +31,8 @@ public class QueryFailingReasonListForQualificationResponseUnmarshaller {
 		List<FailRecord> data = new ArrayList<FailRecord>();
 		for (int i = 0; i < _ctx.lengthValue("QueryFailingReasonListForQualificationResponse.Data.Length"); i++) {
 			FailRecord failRecord = new FailRecord();
-			failRecord.setDate(_ctx.stringValue("QueryFailingReasonListForQualificationResponse.Data["+ i +"].Date"));
 			failRecord.setFailReason(_ctx.stringValue("QueryFailingReasonListForQualificationResponse.Data["+ i +"].FailReason"));
+			failRecord.setDate(_ctx.stringValue("QueryFailingReasonListForQualificationResponse.Data["+ i +"].Date"));
 
 			data.add(failRecord);
 		}

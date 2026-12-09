@@ -29,9 +29,9 @@ public class QueryOperationAuditInfoListResponse extends AcsResponse {
 
 	private Integer currentPageNum;
 
-	private String requestId;
-
 	private Integer pageSize;
+
+	private String requestId;
 
 	private Integer totalPageNum;
 
@@ -57,20 +57,20 @@ public class QueryOperationAuditInfoListResponse extends AcsResponse {
 		this.currentPageNum = currentPageNum;
 	}
 
-	public String getRequestId() {
-		return this.requestId;
-	}
-
-	public void setRequestId(String requestId) {
-		this.requestId = requestId;
-	}
-
 	public Integer getPageSize() {
 		return this.pageSize;
 	}
 
 	public void setPageSize(Integer pageSize) {
 		this.pageSize = pageSize;
+	}
+
+	public String getRequestId() {
+		return this.requestId;
+	}
+
+	public void setRequestId(String requestId) {
+		this.requestId = requestId;
 	}
 
 	public Integer getTotalPageNum() {
@@ -107,63 +107,23 @@ public class QueryOperationAuditInfoListResponse extends AcsResponse {
 
 	public static class OperationAuditRecord {
 
-		private Long updateTime;
-
-		private String remark;
-
-		private Long createTime;
-
-		private Integer auditType;
-
-		private String businessName;
-
 		private String auditInfo;
-
-		private String domainName;
 
 		private Integer auditStatus;
 
+		private String businessName;
+
+		private Integer auditType;
+
+		private String domainName;
+
+		private Long createTime;
+
+		private Long updateTime;
+
 		private Long id;
 
-		public Long getUpdateTime() {
-			return this.updateTime;
-		}
-
-		public void setUpdateTime(Long updateTime) {
-			this.updateTime = updateTime;
-		}
-
-		public String getRemark() {
-			return this.remark;
-		}
-
-		public void setRemark(String remark) {
-			this.remark = remark;
-		}
-
-		public Long getCreateTime() {
-			return this.createTime;
-		}
-
-		public void setCreateTime(Long createTime) {
-			this.createTime = createTime;
-		}
-
-		public Integer getAuditType() {
-			return this.auditType;
-		}
-
-		public void setAuditType(Integer auditType) {
-			this.auditType = auditType;
-		}
-
-		public String getBusinessName() {
-			return this.businessName;
-		}
-
-		public void setBusinessName(String businessName) {
-			this.businessName = businessName;
-		}
+		private String remark;
 
 		public String getAuditInfo() {
 			return this.auditInfo;
@@ -171,14 +131,6 @@ public class QueryOperationAuditInfoListResponse extends AcsResponse {
 
 		public void setAuditInfo(String auditInfo) {
 			this.auditInfo = auditInfo;
-		}
-
-		public String getDomainName() {
-			return this.domainName;
-		}
-
-		public void setDomainName(String domainName) {
-			this.domainName = domainName;
 		}
 
 		public Integer getAuditStatus() {
@@ -189,12 +141,60 @@ public class QueryOperationAuditInfoListResponse extends AcsResponse {
 			this.auditStatus = auditStatus;
 		}
 
+		public String getBusinessName() {
+			return this.businessName;
+		}
+
+		public void setBusinessName(String businessName) {
+			this.businessName = businessName;
+		}
+
+		public Integer getAuditType() {
+			return this.auditType;
+		}
+
+		public void setAuditType(Integer auditType) {
+			this.auditType = auditType;
+		}
+
+		public String getDomainName() {
+			return this.domainName;
+		}
+
+		public void setDomainName(String domainName) {
+			this.domainName = domainName;
+		}
+
+		public Long getCreateTime() {
+			return this.createTime;
+		}
+
+		public void setCreateTime(Long createTime) {
+			this.createTime = createTime;
+		}
+
+		public Long getUpdateTime() {
+			return this.updateTime;
+		}
+
+		public void setUpdateTime(Long updateTime) {
+			this.updateTime = updateTime;
+		}
+
 		public Long getId() {
 			return this.id;
 		}
 
 		public void setId(Long id) {
 			this.id = id;
+		}
+
+		public String getRemark() {
+			return this.remark;
+		}
+
+		public void setRemark(String remark) {
+			this.remark = remark;
 		}
 	}
 

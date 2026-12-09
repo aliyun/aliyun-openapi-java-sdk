@@ -25,48 +25,26 @@ import com.aliyuncs.domain.Endpoint;
 public class SaveSingleTaskForUpdatingContactInfoRequest extends RpcAcsRequest<SaveSingleTaskForUpdatingContactInfoResponse> {
 	   
 
-	private String contactType;
-
-	private String domainName;
-
 	private Long registrantProfileId;
 
 	private Boolean addTransferLock;
 
+	private String lang;
+
+	private String contactType;
+
+	private String domainName;
+
 	private String instanceId;
 
 	private String userClientIp;
-
-	private String lang;
 	public SaveSingleTaskForUpdatingContactInfoRequest() {
-		super("Domain", "2018-01-29", "SaveSingleTaskForUpdatingContactInfo", "domain");
+		super("Domain", "2018-01-29", "SaveSingleTaskForUpdatingContactInfo", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointRegional").set(this, Endpoint.endpointRegionalType);
 		} catch (Exception e) {}
-	}
-
-	public String getContactType() {
-		return this.contactType;
-	}
-
-	public void setContactType(String contactType) {
-		this.contactType = contactType;
-		if(contactType != null){
-			putQueryParameter("ContactType", contactType);
-		}
-	}
-
-	public String getDomainName() {
-		return this.domainName;
-	}
-
-	public void setDomainName(String domainName) {
-		this.domainName = domainName;
-		if(domainName != null){
-			putQueryParameter("DomainName", domainName);
-		}
 	}
 
 	public Long getRegistrantProfileId() {
@@ -91,6 +69,39 @@ public class SaveSingleTaskForUpdatingContactInfoRequest extends RpcAcsRequest<S
 		}
 	}
 
+	public String getLang() {
+		return this.lang;
+	}
+
+	public void setLang(String lang) {
+		this.lang = lang;
+		if(lang != null){
+			putQueryParameter("Lang", lang);
+		}
+	}
+
+	public String getContactType() {
+		return this.contactType;
+	}
+
+	public void setContactType(String contactType) {
+		this.contactType = contactType;
+		if(contactType != null){
+			putQueryParameter("ContactType", contactType);
+		}
+	}
+
+	public String getDomainName() {
+		return this.domainName;
+	}
+
+	public void setDomainName(String domainName) {
+		this.domainName = domainName;
+		if(domainName != null){
+			putQueryParameter("DomainName", domainName);
+		}
+	}
+
 	public String getInstanceId() {
 		return this.instanceId;
 	}
@@ -110,17 +121,6 @@ public class SaveSingleTaskForUpdatingContactInfoRequest extends RpcAcsRequest<S
 		this.userClientIp = userClientIp;
 		if(userClientIp != null){
 			putQueryParameter("UserClientIp", userClientIp);
-		}
-	}
-
-	public String getLang() {
-		return this.lang;
-	}
-
-	public void setLang(String lang) {
-		this.lang = lang;
-		if(lang != null){
-			putQueryParameter("Lang", lang);
 		}
 	}
 

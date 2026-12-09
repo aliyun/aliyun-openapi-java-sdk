@@ -27,15 +27,15 @@ public class QueryDomainRealTimePriceResponse extends AcsResponse {
 
 	private String requestId;
 
+	private Boolean synchro;
+
 	private Integer httpStatusCode;
+
+	private String errorMsg;
 
 	private String dynamicCode;
 
 	private String dynamicMessage;
-
-	private Boolean synchro;
-
-	private String errorMsg;
 
 	private String errorCode;
 
@@ -51,12 +51,28 @@ public class QueryDomainRealTimePriceResponse extends AcsResponse {
 		this.requestId = requestId;
 	}
 
+	public Boolean getSynchro() {
+		return this.synchro;
+	}
+
+	public void setSynchro(Boolean synchro) {
+		this.synchro = synchro;
+	}
+
 	public Integer getHttpStatusCode() {
 		return this.httpStatusCode;
 	}
 
 	public void setHttpStatusCode(Integer httpStatusCode) {
 		this.httpStatusCode = httpStatusCode;
+	}
+
+	public String getErrorMsg() {
+		return this.errorMsg;
+	}
+
+	public void setErrorMsg(String errorMsg) {
+		this.errorMsg = errorMsg;
 	}
 
 	public String getDynamicCode() {
@@ -73,22 +89,6 @@ public class QueryDomainRealTimePriceResponse extends AcsResponse {
 
 	public void setDynamicMessage(String dynamicMessage) {
 		this.dynamicMessage = dynamicMessage;
-	}
-
-	public Boolean getSynchro() {
-		return this.synchro;
-	}
-
-	public void setSynchro(Boolean synchro) {
-		this.synchro = synchro;
-	}
-
-	public String getErrorMsg() {
-		return this.errorMsg;
-	}
-
-	public void setErrorMsg(String errorMsg) {
-		this.errorMsg = errorMsg;
 	}
 
 	public String getErrorCode() {
@@ -129,29 +129,21 @@ public class QueryDomainRealTimePriceResponse extends AcsResponse {
 
 		public static class DomainPricesItem {
 
-			private String domainName;
-
 			private String action;
 
-			private Integer period;
+			private Integer avail;
+
+			private String domainName;
 
 			private Double price;
 
 			private String currency;
 
+			private Integer period;
+
 			private Boolean premium;
 
-			private Integer avail;
-
 			private String reason;
-
-			public String getDomainName() {
-				return this.domainName;
-			}
-
-			public void setDomainName(String domainName) {
-				this.domainName = domainName;
-			}
 
 			public String getAction() {
 				return this.action;
@@ -161,12 +153,20 @@ public class QueryDomainRealTimePriceResponse extends AcsResponse {
 				this.action = action;
 			}
 
-			public Integer getPeriod() {
-				return this.period;
+			public Integer getAvail() {
+				return this.avail;
 			}
 
-			public void setPeriod(Integer period) {
-				this.period = period;
+			public void setAvail(Integer avail) {
+				this.avail = avail;
+			}
+
+			public String getDomainName() {
+				return this.domainName;
+			}
+
+			public void setDomainName(String domainName) {
+				this.domainName = domainName;
 			}
 
 			public Double getPrice() {
@@ -185,20 +185,20 @@ public class QueryDomainRealTimePriceResponse extends AcsResponse {
 				this.currency = currency;
 			}
 
+			public Integer getPeriod() {
+				return this.period;
+			}
+
+			public void setPeriod(Integer period) {
+				this.period = period;
+			}
+
 			public Boolean getPremium() {
 				return this.premium;
 			}
 
 			public void setPremium(Boolean premium) {
 				this.premium = premium;
-			}
-
-			public Integer getAvail() {
-				return this.avail;
-			}
-
-			public void setAvail(Integer avail) {
-				this.avail = avail;
 			}
 
 			public String getReason() {

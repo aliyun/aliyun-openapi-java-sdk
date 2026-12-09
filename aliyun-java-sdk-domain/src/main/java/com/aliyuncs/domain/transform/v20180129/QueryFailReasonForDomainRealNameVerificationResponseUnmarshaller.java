@@ -31,9 +31,9 @@ public class QueryFailReasonForDomainRealNameVerificationResponseUnmarshaller {
 		List<FailRecord> data = new ArrayList<FailRecord>();
 		for (int i = 0; i < _ctx.lengthValue("QueryFailReasonForDomainRealNameVerificationResponse.Data.Length"); i++) {
 			FailRecord failRecord = new FailRecord();
-			failRecord.setDate(_ctx.stringValue("QueryFailReasonForDomainRealNameVerificationResponse.Data["+ i +"].Date"));
-			failRecord.setFailReason(_ctx.stringValue("QueryFailReasonForDomainRealNameVerificationResponse.Data["+ i +"].FailReason"));
 			failRecord.setDomainNameVerificationStatus(_ctx.stringValue("QueryFailReasonForDomainRealNameVerificationResponse.Data["+ i +"].DomainNameVerificationStatus"));
+			failRecord.setFailReason(_ctx.stringValue("QueryFailReasonForDomainRealNameVerificationResponse.Data["+ i +"].FailReason"));
+			failRecord.setDate(_ctx.stringValue("QueryFailReasonForDomainRealNameVerificationResponse.Data["+ i +"].Date"));
 
 			data.add(failRecord);
 		}

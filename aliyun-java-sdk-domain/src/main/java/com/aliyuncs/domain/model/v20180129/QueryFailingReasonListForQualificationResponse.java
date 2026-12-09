@@ -47,17 +47,9 @@ public class QueryFailingReasonListForQualificationResponse extends AcsResponse 
 
 	public static class FailRecord {
 
-		private String date;
-
 		private String failReason;
 
-		public String getDate() {
-			return this.date;
-		}
-
-		public void setDate(String date) {
-			this.date = date;
-		}
+		private String date;
 
 		public String getFailReason() {
 			return this.failReason;
@@ -65,6 +57,14 @@ public class QueryFailingReasonListForQualificationResponse extends AcsResponse 
 
 		public void setFailReason(String failReason) {
 			this.failReason = failReason;
+		}
+
+		public String getDate() {
+			return this.date;
+		}
+
+		public void setDate(String date) {
+			this.date = date;
 		}
 	}
 

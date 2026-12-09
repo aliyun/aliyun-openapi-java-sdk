@@ -32,9 +32,11 @@ public class CreateIntlFixedPriceDomainOrderRequest extends RpcAcsRequest<Create
 
 	private Long expectedPrice;
 
+	private Integer productType;
+
 	private String domain;
 	public CreateIntlFixedPriceDomainOrderRequest() {
-		super("Domain", "2018-01-29", "CreateIntlFixedPriceDomainOrder", "domain");
+		super("Domain", "2018-01-29", "CreateIntlFixedPriceDomainOrder", "Domain");
 		setProtocol(ProtocolType.HTTPS);
 		setMethod(MethodType.POST);
 		try {
@@ -73,6 +75,17 @@ public class CreateIntlFixedPriceDomainOrderRequest extends RpcAcsRequest<Create
 		this.expectedPrice = expectedPrice;
 		if(expectedPrice != null){
 			putQueryParameter("ExpectedPrice", expectedPrice.toString());
+		}
+	}
+
+	public Integer getProductType() {
+		return this.productType;
+	}
+
+	public void setProductType(Integer productType) {
+		this.productType = productType;
+		if(productType != null){
+			putQueryParameter("ProductType", productType.toString());
 		}
 	}
 

@@ -25,37 +25,26 @@ import com.aliyuncs.domain.Endpoint;
 public class QueryChangeLogListRequest extends RpcAcsRequest<QueryChangeLogListResponse> {
 	   
 
-	private String domainName;
-
 	private Integer pageNum;
 
 	private Long startDate;
 
-	private Long endDate;
-
-	private String userClientIp;
-
 	private Integer pageSize;
 
 	private String lang;
+
+	private String domainName;
+
+	private Long endDate;
+
+	private String userClientIp;
 	public QueryChangeLogListRequest() {
-		super("Domain", "2018-01-29", "QueryChangeLogList", "domain");
+		super("Domain", "2018-01-29", "QueryChangeLogList", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointRegional").set(this, Endpoint.endpointRegionalType);
 		} catch (Exception e) {}
-	}
-
-	public String getDomainName() {
-		return this.domainName;
-	}
-
-	public void setDomainName(String domainName) {
-		this.domainName = domainName;
-		if(domainName != null){
-			putQueryParameter("DomainName", domainName);
-		}
 	}
 
 	public Integer getPageNum() {
@@ -80,28 +69,6 @@ public class QueryChangeLogListRequest extends RpcAcsRequest<QueryChangeLogListR
 		}
 	}
 
-	public Long getEndDate() {
-		return this.endDate;
-	}
-
-	public void setEndDate(Long endDate) {
-		this.endDate = endDate;
-		if(endDate != null){
-			putQueryParameter("EndDate", endDate.toString());
-		}
-	}
-
-	public String getUserClientIp() {
-		return this.userClientIp;
-	}
-
-	public void setUserClientIp(String userClientIp) {
-		this.userClientIp = userClientIp;
-		if(userClientIp != null){
-			putQueryParameter("UserClientIp", userClientIp);
-		}
-	}
-
 	public Integer getPageSize() {
 		return this.pageSize;
 	}
@@ -121,6 +88,39 @@ public class QueryChangeLogListRequest extends RpcAcsRequest<QueryChangeLogListR
 		this.lang = lang;
 		if(lang != null){
 			putQueryParameter("Lang", lang);
+		}
+	}
+
+	public String getDomainName() {
+		return this.domainName;
+	}
+
+	public void setDomainName(String domainName) {
+		this.domainName = domainName;
+		if(domainName != null){
+			putQueryParameter("DomainName", domainName);
+		}
+	}
+
+	public Long getEndDate() {
+		return this.endDate;
+	}
+
+	public void setEndDate(Long endDate) {
+		this.endDate = endDate;
+		if(endDate != null){
+			putQueryParameter("EndDate", endDate.toString());
+		}
+	}
+
+	public String getUserClientIp() {
+		return this.userClientIp;
+	}
+
+	public void setUserClientIp(String userClientIp) {
+		this.userClientIp = userClientIp;
+		if(userClientIp != null){
+			putQueryParameter("UserClientIp", userClientIp);
 		}
 	}
 

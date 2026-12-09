@@ -46,26 +46,26 @@ public class CheckIntlFixPriceDomainStatusResponse extends AcsResponse {
 
 	public static class Module {
 
-		private String domain;
+		private Long endTime;
 
 		private Long price;
 
-		private String currency;
-
 		private Long regDate;
 
-		private Long deadDate;
-
-		private Long endTime;
+		private String currency;
 
 		private Boolean premium;
 
-		public String getDomain() {
-			return this.domain;
+		private String domain;
+
+		private Long deadDate;
+
+		public Long getEndTime() {
+			return this.endTime;
 		}
 
-		public void setDomain(String domain) {
-			this.domain = domain;
+		public void setEndTime(Long endTime) {
+			this.endTime = endTime;
 		}
 
 		public Long getPrice() {
@@ -76,14 +76,6 @@ public class CheckIntlFixPriceDomainStatusResponse extends AcsResponse {
 			this.price = price;
 		}
 
-		public String getCurrency() {
-			return this.currency;
-		}
-
-		public void setCurrency(String currency) {
-			this.currency = currency;
-		}
-
 		public Long getRegDate() {
 			return this.regDate;
 		}
@@ -92,20 +84,12 @@ public class CheckIntlFixPriceDomainStatusResponse extends AcsResponse {
 			this.regDate = regDate;
 		}
 
-		public Long getDeadDate() {
-			return this.deadDate;
+		public String getCurrency() {
+			return this.currency;
 		}
 
-		public void setDeadDate(Long deadDate) {
-			this.deadDate = deadDate;
-		}
-
-		public Long getEndTime() {
-			return this.endTime;
-		}
-
-		public void setEndTime(Long endTime) {
-			this.endTime = endTime;
+		public void setCurrency(String currency) {
+			this.currency = currency;
 		}
 
 		public Boolean getPremium() {
@@ -114,6 +98,22 @@ public class CheckIntlFixPriceDomainStatusResponse extends AcsResponse {
 
 		public void setPremium(Boolean premium) {
 			this.premium = premium;
+		}
+
+		public String getDomain() {
+			return this.domain;
+		}
+
+		public void setDomain(String domain) {
+			this.domain = domain;
+		}
+
+		public Long getDeadDate() {
+			return this.deadDate;
+		}
+
+		public void setDeadDate(Long deadDate) {
+			this.deadDate = deadDate;
 		}
 	}
 

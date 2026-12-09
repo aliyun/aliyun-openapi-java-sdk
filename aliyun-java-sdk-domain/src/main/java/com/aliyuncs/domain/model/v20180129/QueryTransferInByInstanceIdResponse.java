@@ -34,9 +34,9 @@ public class QueryTransferInByInstanceIdResponse extends AcsResponse {
 
 	private String requestId;
 
-	private String instanceId;
-
 	private String domainName;
+
+	private String instanceId;
 
 	private Long submissionDateLong;
 
@@ -52,9 +52,9 @@ public class QueryTransferInByInstanceIdResponse extends AcsResponse {
 
 	private Boolean needMailCheck;
 
-	private String userId;
-
 	private String modificationDate;
+
+	private String userId;
 
 	private Long resultDateLong;
 
@@ -108,20 +108,20 @@ public class QueryTransferInByInstanceIdResponse extends AcsResponse {
 		this.requestId = requestId;
 	}
 
-	public String getInstanceId() {
-		return this.instanceId;
-	}
-
-	public void setInstanceId(String instanceId) {
-		this.instanceId = instanceId;
-	}
-
 	public String getDomainName() {
 		return this.domainName;
 	}
 
 	public void setDomainName(String domainName) {
 		this.domainName = domainName;
+	}
+
+	public String getInstanceId() {
+		return this.instanceId;
+	}
+
+	public void setInstanceId(String instanceId) {
+		this.instanceId = instanceId;
 	}
 
 	public Long getSubmissionDateLong() {
@@ -180,20 +180,20 @@ public class QueryTransferInByInstanceIdResponse extends AcsResponse {
 		this.needMailCheck = needMailCheck;
 	}
 
-	public String getUserId() {
-		return this.userId;
-	}
-
-	public void setUserId(String userId) {
-		this.userId = userId;
-	}
-
 	public String getModificationDate() {
 		return this.modificationDate;
 	}
 
 	public void setModificationDate(String modificationDate) {
 		this.modificationDate = modificationDate;
+	}
+
+	public String getUserId() {
+		return this.userId;
+	}
+
+	public void setUserId(String userId) {
+		this.userId = userId;
 	}
 
 	public Long getResultDateLong() {

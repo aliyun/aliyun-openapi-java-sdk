@@ -25,45 +25,21 @@ import com.aliyuncs.transform.UnmarshallerContext;
  */
 public class QueryRegistrantProfilesResponse extends AcsResponse {
 
-	private Boolean nextPage;
-
-	private String requestId;
-
-	private Integer totalItemNum;
-
 	private Boolean prePage;
 
 	private Integer currentPageNum;
 
-	private Integer totalPageNum;
-
 	private Integer pageSize;
 
+	private String requestId;
+
+	private Integer totalPageNum;
+
+	private Integer totalItemNum;
+
+	private Boolean nextPage;
+
 	private List<RegistrantProfile> registrantProfiles;
-
-	public Boolean getNextPage() {
-		return this.nextPage;
-	}
-
-	public void setNextPage(Boolean nextPage) {
-		this.nextPage = nextPage;
-	}
-
-	public String getRequestId() {
-		return this.requestId;
-	}
-
-	public void setRequestId(String requestId) {
-		this.requestId = requestId;
-	}
-
-	public Integer getTotalItemNum() {
-		return this.totalItemNum;
-	}
-
-	public void setTotalItemNum(Integer totalItemNum) {
-		this.totalItemNum = totalItemNum;
-	}
 
 	public Boolean getPrePage() {
 		return this.prePage;
@@ -81,6 +57,22 @@ public class QueryRegistrantProfilesResponse extends AcsResponse {
 		this.currentPageNum = currentPageNum;
 	}
 
+	public Integer getPageSize() {
+		return this.pageSize;
+	}
+
+	public void setPageSize(Integer pageSize) {
+		this.pageSize = pageSize;
+	}
+
+	public String getRequestId() {
+		return this.requestId;
+	}
+
+	public void setRequestId(String requestId) {
+		this.requestId = requestId;
+	}
+
 	public Integer getTotalPageNum() {
 		return this.totalPageNum;
 	}
@@ -89,12 +81,20 @@ public class QueryRegistrantProfilesResponse extends AcsResponse {
 		this.totalPageNum = totalPageNum;
 	}
 
-	public Integer getPageSize() {
-		return this.pageSize;
+	public Integer getTotalItemNum() {
+		return this.totalItemNum;
 	}
 
-	public void setPageSize(Integer pageSize) {
-		this.pageSize = pageSize;
+	public void setTotalItemNum(Integer totalItemNum) {
+		this.totalItemNum = totalItemNum;
+	}
+
+	public Boolean getNextPage() {
+		return this.nextPage;
+	}
+
+	public void setNextPage(Boolean nextPage) {
+		this.nextPage = nextPage;
 	}
 
 	public List<RegistrantProfile> getRegistrantProfiles() {
@@ -107,76 +107,76 @@ public class QueryRegistrantProfilesResponse extends AcsResponse {
 
 	public static class RegistrantProfile {
 
-		private String telExt;
+		private Boolean defaultRegistrantProfile;
 
-		private String updateTime;
+		private String email;
 
 		private String zhProvince;
 
-		private String createTime;
+		private String address;
 
 		private String telephone;
-
-		private String registrantOrganization;
-
-		private String city;
-
-		private String zhCity;
-
-		private String telArea;
-
-		private String address;
 
 		private String realNameStatus;
 
 		private String postalCode;
 
-		private String registrantProfileType;
-
 		private Long registrantProfileId;
-
-		private String zhRegistrantOrganization;
-
-		private Boolean defaultRegistrantProfile;
-
-		private String email;
-
-		private String zhRegistrantName;
-
-		private String registrantType;
-
-		private String country;
-
-		private String registrantName;
-
-		private Integer emailVerificationStatus;
-
-		private String zhAddress;
-
-		private String province;
-
-		private String credentialNo;
-
-		private String credentialType;
 
 		private String remark;
 
+		private String registrantProfileType;
+
+		private String credentialType;
+
+		private String zhRegistrantOrganization;
+
+		private Integer emailVerificationStatus;
+
+		private String registrantOrganization;
+
+		private String telArea;
+
+		private String zhAddress;
+
+		private String registrantType;
+
+		private String createTime;
+
 		private String params;
 
-		public String getTelExt() {
-			return this.telExt;
+		private String zhRegistrantName;
+
+		private String city;
+
+		private String credentialNo;
+
+		private String province;
+
+		private String registrantName;
+
+		private String zhCity;
+
+		private String updateTime;
+
+		private String country;
+
+		private String telExt;
+
+		public Boolean getDefaultRegistrantProfile() {
+			return this.defaultRegistrantProfile;
 		}
 
-		public void setTelExt(String telExt) {
-			this.telExt = telExt;
+		public void setDefaultRegistrantProfile(Boolean defaultRegistrantProfile) {
+			this.defaultRegistrantProfile = defaultRegistrantProfile;
 		}
 
-		public String getUpdateTime() {
-			return this.updateTime;
+		public String getEmail() {
+			return this.email;
 		}
 
-		public void setUpdateTime(String updateTime) {
-			this.updateTime = updateTime;
+		public void setEmail(String email) {
+			this.email = email;
 		}
 
 		public String getZhProvince() {
@@ -187,12 +187,12 @@ public class QueryRegistrantProfilesResponse extends AcsResponse {
 			this.zhProvince = zhProvince;
 		}
 
-		public String getCreateTime() {
-			return this.createTime;
+		public String getAddress() {
+			return this.address;
 		}
 
-		public void setCreateTime(String createTime) {
-			this.createTime = createTime;
+		public void setAddress(String address) {
+			this.address = address;
 		}
 
 		public String getTelephone() {
@@ -201,46 +201,6 @@ public class QueryRegistrantProfilesResponse extends AcsResponse {
 
 		public void setTelephone(String telephone) {
 			this.telephone = telephone;
-		}
-
-		public String getRegistrantOrganization() {
-			return this.registrantOrganization;
-		}
-
-		public void setRegistrantOrganization(String registrantOrganization) {
-			this.registrantOrganization = registrantOrganization;
-		}
-
-		public String getCity() {
-			return this.city;
-		}
-
-		public void setCity(String city) {
-			this.city = city;
-		}
-
-		public String getZhCity() {
-			return this.zhCity;
-		}
-
-		public void setZhCity(String zhCity) {
-			this.zhCity = zhCity;
-		}
-
-		public String getTelArea() {
-			return this.telArea;
-		}
-
-		public void setTelArea(String telArea) {
-			this.telArea = telArea;
-		}
-
-		public String getAddress() {
-			return this.address;
-		}
-
-		public void setAddress(String address) {
-			this.address = address;
 		}
 
 		public String getRealNameStatus() {
@@ -259,116 +219,12 @@ public class QueryRegistrantProfilesResponse extends AcsResponse {
 			this.postalCode = postalCode;
 		}
 
-		public String getRegistrantProfileType() {
-			return this.registrantProfileType;
-		}
-
-		public void setRegistrantProfileType(String registrantProfileType) {
-			this.registrantProfileType = registrantProfileType;
-		}
-
 		public Long getRegistrantProfileId() {
 			return this.registrantProfileId;
 		}
 
 		public void setRegistrantProfileId(Long registrantProfileId) {
 			this.registrantProfileId = registrantProfileId;
-		}
-
-		public String getZhRegistrantOrganization() {
-			return this.zhRegistrantOrganization;
-		}
-
-		public void setZhRegistrantOrganization(String zhRegistrantOrganization) {
-			this.zhRegistrantOrganization = zhRegistrantOrganization;
-		}
-
-		public Boolean getDefaultRegistrantProfile() {
-			return this.defaultRegistrantProfile;
-		}
-
-		public void setDefaultRegistrantProfile(Boolean defaultRegistrantProfile) {
-			this.defaultRegistrantProfile = defaultRegistrantProfile;
-		}
-
-		public String getEmail() {
-			return this.email;
-		}
-
-		public void setEmail(String email) {
-			this.email = email;
-		}
-
-		public String getZhRegistrantName() {
-			return this.zhRegistrantName;
-		}
-
-		public void setZhRegistrantName(String zhRegistrantName) {
-			this.zhRegistrantName = zhRegistrantName;
-		}
-
-		public String getRegistrantType() {
-			return this.registrantType;
-		}
-
-		public void setRegistrantType(String registrantType) {
-			this.registrantType = registrantType;
-		}
-
-		public String getCountry() {
-			return this.country;
-		}
-
-		public void setCountry(String country) {
-			this.country = country;
-		}
-
-		public String getRegistrantName() {
-			return this.registrantName;
-		}
-
-		public void setRegistrantName(String registrantName) {
-			this.registrantName = registrantName;
-		}
-
-		public Integer getEmailVerificationStatus() {
-			return this.emailVerificationStatus;
-		}
-
-		public void setEmailVerificationStatus(Integer emailVerificationStatus) {
-			this.emailVerificationStatus = emailVerificationStatus;
-		}
-
-		public String getZhAddress() {
-			return this.zhAddress;
-		}
-
-		public void setZhAddress(String zhAddress) {
-			this.zhAddress = zhAddress;
-		}
-
-		public String getProvince() {
-			return this.province;
-		}
-
-		public void setProvince(String province) {
-			this.province = province;
-		}
-
-		public String getCredentialNo() {
-			return this.credentialNo;
-		}
-
-		public void setCredentialNo(String credentialNo) {
-			this.credentialNo = credentialNo;
-		}
-
-		public String getCredentialType() {
-			return this.credentialType;
-		}
-
-		public void setCredentialType(String credentialType) {
-			this.credentialType = credentialType;
 		}
 
 		public String getRemark() {
@@ -379,12 +235,156 @@ public class QueryRegistrantProfilesResponse extends AcsResponse {
 			this.remark = remark;
 		}
 
+		public String getRegistrantProfileType() {
+			return this.registrantProfileType;
+		}
+
+		public void setRegistrantProfileType(String registrantProfileType) {
+			this.registrantProfileType = registrantProfileType;
+		}
+
+		public String getCredentialType() {
+			return this.credentialType;
+		}
+
+		public void setCredentialType(String credentialType) {
+			this.credentialType = credentialType;
+		}
+
+		public String getZhRegistrantOrganization() {
+			return this.zhRegistrantOrganization;
+		}
+
+		public void setZhRegistrantOrganization(String zhRegistrantOrganization) {
+			this.zhRegistrantOrganization = zhRegistrantOrganization;
+		}
+
+		public Integer getEmailVerificationStatus() {
+			return this.emailVerificationStatus;
+		}
+
+		public void setEmailVerificationStatus(Integer emailVerificationStatus) {
+			this.emailVerificationStatus = emailVerificationStatus;
+		}
+
+		public String getRegistrantOrganization() {
+			return this.registrantOrganization;
+		}
+
+		public void setRegistrantOrganization(String registrantOrganization) {
+			this.registrantOrganization = registrantOrganization;
+		}
+
+		public String getTelArea() {
+			return this.telArea;
+		}
+
+		public void setTelArea(String telArea) {
+			this.telArea = telArea;
+		}
+
+		public String getZhAddress() {
+			return this.zhAddress;
+		}
+
+		public void setZhAddress(String zhAddress) {
+			this.zhAddress = zhAddress;
+		}
+
+		public String getRegistrantType() {
+			return this.registrantType;
+		}
+
+		public void setRegistrantType(String registrantType) {
+			this.registrantType = registrantType;
+		}
+
+		public String getCreateTime() {
+			return this.createTime;
+		}
+
+		public void setCreateTime(String createTime) {
+			this.createTime = createTime;
+		}
+
 		public String getParams() {
 			return this.params;
 		}
 
 		public void setParams(String params) {
 			this.params = params;
+		}
+
+		public String getZhRegistrantName() {
+			return this.zhRegistrantName;
+		}
+
+		public void setZhRegistrantName(String zhRegistrantName) {
+			this.zhRegistrantName = zhRegistrantName;
+		}
+
+		public String getCity() {
+			return this.city;
+		}
+
+		public void setCity(String city) {
+			this.city = city;
+		}
+
+		public String getCredentialNo() {
+			return this.credentialNo;
+		}
+
+		public void setCredentialNo(String credentialNo) {
+			this.credentialNo = credentialNo;
+		}
+
+		public String getProvince() {
+			return this.province;
+		}
+
+		public void setProvince(String province) {
+			this.province = province;
+		}
+
+		public String getRegistrantName() {
+			return this.registrantName;
+		}
+
+		public void setRegistrantName(String registrantName) {
+			this.registrantName = registrantName;
+		}
+
+		public String getZhCity() {
+			return this.zhCity;
+		}
+
+		public void setZhCity(String zhCity) {
+			this.zhCity = zhCity;
+		}
+
+		public String getUpdateTime() {
+			return this.updateTime;
+		}
+
+		public void setUpdateTime(String updateTime) {
+			this.updateTime = updateTime;
+		}
+
+		public String getCountry() {
+			return this.country;
+		}
+
+		public void setCountry(String country) {
+			this.country = country;
+		}
+
+		public String getTelExt() {
+			return this.telExt;
+		}
+
+		public void setTelExt(String telExt) {
+			this.telExt = telExt;
 		}
 	}
 

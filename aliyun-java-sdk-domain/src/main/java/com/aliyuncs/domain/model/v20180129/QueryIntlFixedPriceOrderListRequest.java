@@ -34,7 +34,7 @@ public class QueryIntlFixedPriceOrderListRequest extends RpcAcsRequest<QueryIntl
 
 	private Long status;
 	public QueryIntlFixedPriceOrderListRequest() {
-		super("Domain", "2018-01-29", "QueryIntlFixedPriceOrderList", "domain");
+		super("Domain", "2018-01-29", "QueryIntlFixedPriceOrderList", "Domain");
 		setProtocol(ProtocolType.HTTPS);
 		setMethod(MethodType.POST);
 		try {

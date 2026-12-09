@@ -25,6 +25,10 @@ import com.aliyuncs.domain.Endpoint;
 public class QueryTaskInfoHistoryRequest extends RpcAcsRequest<QueryTaskInfoHistoryResponse> {
 	   
 
+	private Integer pageSize;
+
+	private String lang;
+
 	private Long endCreateTime;
 
 	private Long beginCreateTime;
@@ -33,18 +37,36 @@ public class QueryTaskInfoHistoryRequest extends RpcAcsRequest<QueryTaskInfoHist
 
 	private String userClientIp;
 
-	private Integer pageSize;
-
-	private String lang;
-
 	private Long createTimeCursor;
 	public QueryTaskInfoHistoryRequest() {
-		super("Domain", "2018-01-29", "QueryTaskInfoHistory", "domain");
+		super("Domain", "2018-01-29", "QueryTaskInfoHistory", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointRegional").set(this, Endpoint.endpointRegionalType);
 		} catch (Exception e) {}
+	}
+
+	public Integer getPageSize() {
+		return this.pageSize;
+	}
+
+	public void setPageSize(Integer pageSize) {
+		this.pageSize = pageSize;
+		if(pageSize != null){
+			putQueryParameter("PageSize", pageSize.toString());
+		}
+	}
+
+	public String getLang() {
+		return this.lang;
+	}
+
+	public void setLang(String lang) {
+		this.lang = lang;
+		if(lang != null){
+			putQueryParameter("Lang", lang);
+		}
 	}
 
 	public Long getEndCreateTime() {
@@ -88,28 +110,6 @@ public class QueryTaskInfoHistoryRequest extends RpcAcsRequest<QueryTaskInfoHist
 		this.userClientIp = userClientIp;
 		if(userClientIp != null){
 			putQueryParameter("UserClientIp", userClientIp);
-		}
-	}
-
-	public Integer getPageSize() {
-		return this.pageSize;
-	}
-
-	public void setPageSize(Integer pageSize) {
-		this.pageSize = pageSize;
-		if(pageSize != null){
-			putQueryParameter("PageSize", pageSize.toString());
-		}
-	}
-
-	public String getLang() {
-		return this.lang;
-	}
-
-	public void setLang(String lang) {
-		this.lang = lang;
-		if(lang != null){
-			putQueryParameter("Lang", lang);
 		}
 	}
 

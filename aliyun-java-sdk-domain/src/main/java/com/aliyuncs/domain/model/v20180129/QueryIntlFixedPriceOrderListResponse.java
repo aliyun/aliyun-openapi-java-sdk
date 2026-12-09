@@ -47,23 +47,15 @@ public class QueryIntlFixedPriceOrderListResponse extends AcsResponse {
 
 	public static class Module {
 
-		private Integer totalItemNum;
-
 		private Integer currentPageNum;
 
 		private Integer pageSize;
 
 		private Integer totalPageNum;
 
+		private Integer totalItemNum;
+
 		private List<OrderList> data;
-
-		public Integer getTotalItemNum() {
-			return this.totalItemNum;
-		}
-
-		public void setTotalItemNum(Integer totalItemNum) {
-			this.totalItemNum = totalItemNum;
-		}
 
 		public Integer getCurrentPageNum() {
 			return this.currentPageNum;
@@ -89,6 +81,14 @@ public class QueryIntlFixedPriceOrderListResponse extends AcsResponse {
 			this.totalPageNum = totalPageNum;
 		}
 
+		public Integer getTotalItemNum() {
+			return this.totalItemNum;
+		}
+
+		public void setTotalItemNum(Integer totalItemNum) {
+			this.totalItemNum = totalItemNum;
+		}
+
 		public List<OrderList> getData() {
 			return this.data;
 		}
@@ -99,45 +99,21 @@ public class QueryIntlFixedPriceOrderListResponse extends AcsResponse {
 
 		public static class OrderList {
 
-			private Integer orderType;
-
-			private String bizId;
-
-			private String userId;
-
 			private Integer status;
+
+			private Integer orderType;
 
 			private Long price;
 
-			private String domain;
+			private String userId;
 
 			private Long createTime;
 
 			private Long updateTime;
 
-			public Integer getOrderType() {
-				return this.orderType;
-			}
+			private String domain;
 
-			public void setOrderType(Integer orderType) {
-				this.orderType = orderType;
-			}
-
-			public String getBizId() {
-				return this.bizId;
-			}
-
-			public void setBizId(String bizId) {
-				this.bizId = bizId;
-			}
-
-			public String getUserId() {
-				return this.userId;
-			}
-
-			public void setUserId(String userId) {
-				this.userId = userId;
-			}
+			private String bizId;
 
 			public Integer getStatus() {
 				return this.status;
@@ -145,6 +121,14 @@ public class QueryIntlFixedPriceOrderListResponse extends AcsResponse {
 
 			public void setStatus(Integer status) {
 				this.status = status;
+			}
+
+			public Integer getOrderType() {
+				return this.orderType;
+			}
+
+			public void setOrderType(Integer orderType) {
+				this.orderType = orderType;
 			}
 
 			public Long getPrice() {
@@ -155,12 +139,12 @@ public class QueryIntlFixedPriceOrderListResponse extends AcsResponse {
 				this.price = price;
 			}
 
-			public String getDomain() {
-				return this.domain;
+			public String getUserId() {
+				return this.userId;
 			}
 
-			public void setDomain(String domain) {
-				this.domain = domain;
+			public void setUserId(String userId) {
+				this.userId = userId;
 			}
 
 			public Long getCreateTime() {
@@ -177,6 +161,22 @@ public class QueryIntlFixedPriceOrderListResponse extends AcsResponse {
 
 			public void setUpdateTime(Long updateTime) {
 				this.updateTime = updateTime;
+			}
+
+			public String getDomain() {
+				return this.domain;
+			}
+
+			public void setDomain(String domain) {
+				this.domain = domain;
+			}
+
+			public String getBizId() {
+				return this.bizId;
+			}
+
+			public void setBizId(String bizId) {
+				this.bizId = bizId;
 			}
 		}
 	}

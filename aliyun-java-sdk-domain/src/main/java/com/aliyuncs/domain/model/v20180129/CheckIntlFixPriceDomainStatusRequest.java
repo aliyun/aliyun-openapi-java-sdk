@@ -28,7 +28,7 @@ public class CheckIntlFixPriceDomainStatusRequest extends RpcAcsRequest<CheckInt
 
 	private String domain;
 	public CheckIntlFixPriceDomainStatusRequest() {
-		super("Domain", "2018-01-29", "CheckIntlFixPriceDomainStatus", "domain");
+		super("Domain", "2018-01-29", "CheckIntlFixPriceDomainStatus", "Domain");
 		setProtocol(ProtocolType.HTTPS);
 		setMethod(MethodType.POST);
 		try {

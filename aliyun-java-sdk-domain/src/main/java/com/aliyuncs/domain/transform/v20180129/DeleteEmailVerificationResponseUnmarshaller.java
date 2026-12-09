@@ -32,8 +32,8 @@ public class DeleteEmailVerificationResponseUnmarshaller {
 		for (int i = 0; i < _ctx.lengthValue("DeleteEmailVerificationResponse.SuccessList.Length"); i++) {
 			SendResult sendResult = new SendResult();
 			sendResult.setEmail(_ctx.stringValue("DeleteEmailVerificationResponse.SuccessList["+ i +"].Email"));
-			sendResult.setCode(_ctx.stringValue("DeleteEmailVerificationResponse.SuccessList["+ i +"].Code"));
 			sendResult.setMessage(_ctx.stringValue("DeleteEmailVerificationResponse.SuccessList["+ i +"].Message"));
+			sendResult.setCode(_ctx.stringValue("DeleteEmailVerificationResponse.SuccessList["+ i +"].Code"));
 
 			successList.add(sendResult);
 		}
@@ -43,8 +43,8 @@ public class DeleteEmailVerificationResponseUnmarshaller {
 		for (int i = 0; i < _ctx.lengthValue("DeleteEmailVerificationResponse.FailList.Length"); i++) {
 			SendResult sendResult1 = new SendResult();
 			sendResult1.setEmail(_ctx.stringValue("DeleteEmailVerificationResponse.FailList["+ i +"].Email"));
-			sendResult1.setCode(_ctx.stringValue("DeleteEmailVerificationResponse.FailList["+ i +"].Code"));
 			sendResult1.setMessage(_ctx.stringValue("DeleteEmailVerificationResponse.FailList["+ i +"].Message"));
+			sendResult1.setCode(_ctx.stringValue("DeleteEmailVerificationResponse.FailList["+ i +"].Code"));
 
 			failList.add(sendResult1);
 		}

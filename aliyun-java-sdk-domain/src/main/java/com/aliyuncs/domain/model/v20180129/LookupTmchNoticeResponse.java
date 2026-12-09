@@ -31,9 +31,9 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 
 	private Long id;
 
-	private String notBefore;
-
 	private String notAfter;
+
+	private String notBefore;
 
 	private List<Claim> claims;
 
@@ -61,20 +61,20 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 		this.id = id;
 	}
 
-	public String getNotBefore() {
-		return this.notBefore;
-	}
-
-	public void setNotBefore(String notBefore) {
-		this.notBefore = notBefore;
-	}
-
 	public String getNotAfter() {
 		return this.notAfter;
 	}
 
 	public void setNotAfter(String notAfter) {
 		this.notAfter = notAfter;
+	}
+
+	public String getNotBefore() {
+		return this.notBefore;
+	}
+
+	public void setNotBefore(String notBefore) {
+		this.notBefore = notBefore;
 	}
 
 	public List<Claim> getClaims() {
@@ -87,9 +87,9 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 
 	public static class Claim {
 
-		private String goodsAndServices;
-
 		private String markName;
+
+		private String goodsAndServices;
 
 		private List<Contact> contacts;
 
@@ -99,20 +99,20 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 
 		private JurDesc jurDesc;
 
-		public String getGoodsAndServices() {
-			return this.goodsAndServices;
-		}
-
-		public void setGoodsAndServices(String goodsAndServices) {
-			this.goodsAndServices = goodsAndServices;
-		}
-
 		public String getMarkName() {
 			return this.markName;
 		}
 
 		public void setMarkName(String markName) {
 			this.markName = markName;
+		}
+
+		public String getGoodsAndServices() {
+			return this.goodsAndServices;
+		}
+
+		public void setGoodsAndServices(String goodsAndServices) {
+			this.goodsAndServices = goodsAndServices;
 		}
 
 		public List<Contact> getContacts() {
@@ -151,13 +151,13 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 
 			private String type;
 
-			private String voice;
-
 			private String email;
+
+			private String org;
 
 			private String fax;
 
-			private String org;
+			private String voice;
 
 			private String name;
 
@@ -171,20 +171,20 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 				this.type = type;
 			}
 
-			public String getVoice() {
-				return this.voice;
-			}
-
-			public void setVoice(String voice) {
-				this.voice = voice;
-			}
-
 			public String getEmail() {
 				return this.email;
 			}
 
 			public void setEmail(String email) {
 				this.email = email;
+			}
+
+			public String getOrg() {
+				return this.org;
+			}
+
+			public void setOrg(String org) {
+				this.org = org;
 			}
 
 			public String getFax() {
@@ -195,12 +195,12 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 				this.fax = fax;
 			}
 
-			public String getOrg() {
-				return this.org;
+			public String getVoice() {
+				return this.voice;
 			}
 
-			public void setOrg(String org) {
-				this.org = org;
+			public void setVoice(String voice) {
+				this.voice = voice;
 			}
 
 			public String getName() {
@@ -223,11 +223,11 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 
 				private String cc;
 
-				private String sp;
-
 				private String pc;
 
 				private String city;
+
+				private String sp;
 
 				private List<String> street;
 
@@ -237,14 +237,6 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 
 				public void setCc(String cc) {
 					this.cc = cc;
-				}
-
-				public String getSp() {
-					return this.sp;
-				}
-
-				public void setSp(String sp) {
-					this.sp = sp;
 				}
 
 				public String getPc() {
@@ -261,6 +253,14 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 
 				public void setCity(String city) {
 					this.city = city;
+				}
+
+				public String getSp() {
+					return this.sp;
+				}
+
+				public void setSp(String sp) {
+					this.sp = sp;
 				}
 
 				public List<String> getStreet() {
@@ -298,19 +298,11 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 
 		public static class Holder {
 
-			private String entitlement;
-
 			private String org;
 
+			private String entitlement;
+
 			private Addr1 addr1;
-
-			public String getEntitlement() {
-				return this.entitlement;
-			}
-
-			public void setEntitlement(String entitlement) {
-				this.entitlement = entitlement;
-			}
 
 			public String getOrg() {
 				return this.org;
@@ -318,6 +310,14 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 
 			public void setOrg(String org) {
 				this.org = org;
+			}
+
+			public String getEntitlement() {
+				return this.entitlement;
+			}
+
+			public void setEntitlement(String entitlement) {
+				this.entitlement = entitlement;
 			}
 
 			public Addr1 getAddr1() {
@@ -332,11 +332,11 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 
 				private String cc;
 
-				private String sp;
-
 				private String pc;
 
 				private String city;
+
+				private String sp;
 
 				private List<String> street2;
 
@@ -346,14 +346,6 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 
 				public void setCc(String cc) {
 					this.cc = cc;
-				}
-
-				public String getSp() {
-					return this.sp;
-				}
-
-				public void setSp(String sp) {
-					this.sp = sp;
 				}
 
 				public String getPc() {
@@ -372,6 +364,14 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 					this.city = city;
 				}
 
+				public String getSp() {
+					return this.sp;
+				}
+
+				public void setSp(String sp) {
+					this.sp = sp;
+				}
+
 				public List<String> getStreet2() {
 					return this.street2;
 				}
@@ -384,17 +384,9 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 
 		public static class JurDesc {
 
-			private String jurCC;
-
 			private String desc;
 
-			public String getJurCC() {
-				return this.jurCC;
-			}
-
-			public void setJurCC(String jurCC) {
-				this.jurCC = jurCC;
-			}
+			private String jurCC;
 
 			public String getDesc() {
 				return this.desc;
@@ -402,6 +394,14 @@ public class LookupTmchNoticeResponse extends AcsResponse {
 
 			public void setDesc(String desc) {
 				this.desc = desc;
+			}
+
+			public String getJurCC() {
+				return this.jurCC;
+			}
+
+			public void setJurCC(String jurCC) {
+				this.jurCC = jurCC;
 			}
 		}
 	}

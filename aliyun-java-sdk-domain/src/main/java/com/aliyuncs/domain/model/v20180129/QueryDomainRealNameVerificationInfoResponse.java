@@ -28,9 +28,9 @@ public class QueryDomainRealNameVerificationInfoResponse extends AcsResponse {
 
 	private String requestId;
 
-	private String instanceId;
-
 	private String domainName;
+
+	private String instanceId;
 
 	private String identityCredential;
 
@@ -56,20 +56,20 @@ public class QueryDomainRealNameVerificationInfoResponse extends AcsResponse {
 		this.requestId = requestId;
 	}
 
-	public String getInstanceId() {
-		return this.instanceId;
-	}
-
-	public void setInstanceId(String instanceId) {
-		this.instanceId = instanceId;
-	}
-
 	public String getDomainName() {
 		return this.domainName;
 	}
 
 	public void setDomainName(String domainName) {
 		this.domainName = domainName;
+	}
+
+	public String getInstanceId() {
+		return this.instanceId;
+	}
+
+	public void setInstanceId(String instanceId) {
+		this.instanceId = instanceId;
 	}
 
 	public String getIdentityCredential() {

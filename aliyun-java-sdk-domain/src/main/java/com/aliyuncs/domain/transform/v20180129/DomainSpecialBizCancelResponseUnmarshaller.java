@@ -14,6 +14,9 @@
 
 package com.aliyuncs.domain.transform.v20180129;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.aliyuncs.domain.model.v20180129.DomainSpecialBizCancelResponse;
 import com.aliyuncs.transform.UnmarshallerContext;
 
@@ -22,6 +25,22 @@ public class DomainSpecialBizCancelResponseUnmarshaller {
 
 	public static DomainSpecialBizCancelResponse unmarshall(DomainSpecialBizCancelResponse domainSpecialBizCancelResponse, UnmarshallerContext _ctx) {
 		
+		domainSpecialBizCancelResponse.setRequestId(_ctx.stringValue("DomainSpecialBizCancelResponse.RequestId"));
+		domainSpecialBizCancelResponse.setAllowRetry(_ctx.booleanValue("DomainSpecialBizCancelResponse.AllowRetry"));
+		domainSpecialBizCancelResponse.setSynchro(_ctx.booleanValue("DomainSpecialBizCancelResponse.Synchro"));
+		domainSpecialBizCancelResponse.setErrorMsg(_ctx.stringValue("DomainSpecialBizCancelResponse.ErrorMsg"));
+		domainSpecialBizCancelResponse.setHttpStatusCode(_ctx.integerValue("DomainSpecialBizCancelResponse.HttpStatusCode"));
+		domainSpecialBizCancelResponse.setDynamicCode(_ctx.stringValue("DomainSpecialBizCancelResponse.DynamicCode"));
+		domainSpecialBizCancelResponse.setDynamicMessage(_ctx.stringValue("DomainSpecialBizCancelResponse.DynamicMessage"));
+		domainSpecialBizCancelResponse.setErrorCode(_ctx.stringValue("DomainSpecialBizCancelResponse.ErrorCode"));
+		domainSpecialBizCancelResponse.setSuccess(_ctx.booleanValue("DomainSpecialBizCancelResponse.Success"));
+		domainSpecialBizCancelResponse.setAppName(_ctx.stringValue("DomainSpecialBizCancelResponse.AppName"));
+
+		List<String> errorArgs = new ArrayList<String>();
+		for (int i = 0; i < _ctx.lengthValue("DomainSpecialBizCancelResponse.ErrorArgs.Length"); i++) {
+			errorArgs.add(_ctx.stringValue("DomainSpecialBizCancelResponse.ErrorArgs["+ i +"]"));
+		}
+		domainSpecialBizCancelResponse.setErrorArgs(errorArgs);
 	 
 	 	return domainSpecialBizCancelResponse;
 	}

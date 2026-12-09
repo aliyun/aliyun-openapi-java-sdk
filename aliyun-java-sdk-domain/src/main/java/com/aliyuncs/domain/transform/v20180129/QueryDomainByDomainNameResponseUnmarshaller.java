@@ -30,11 +30,18 @@ public class QueryDomainByDomainNameResponseUnmarshaller {
 		queryDomainByDomainNameResponse.setEmail(_ctx.stringValue("QueryDomainByDomainNameResponse.Email"));
 		queryDomainByDomainNameResponse.setRegistrationDate(_ctx.stringValue("QueryDomainByDomainNameResponse.RegistrationDate"));
 		queryDomainByDomainNameResponse.setRegistrationDateLong(_ctx.longValue("QueryDomainByDomainNameResponse.RegistrationDateLong"));
+		queryDomainByDomainNameResponse.setResourceGroupId(_ctx.stringValue("QueryDomainByDomainNameResponse.ResourceGroupId"));
+		queryDomainByDomainNameResponse.setCnnicPrivacyServiceStatus(_ctx.stringValue("QueryDomainByDomainNameResponse.CnnicPrivacyServiceStatus"));
+		queryDomainByDomainNameResponse.setPrivacyServiceStatus(_ctx.stringValue("QueryDomainByDomainNameResponse.PrivacyServiceStatus"));
 		queryDomainByDomainNameResponse.setRealNameStatus(_ctx.stringValue("QueryDomainByDomainNameResponse.RealNameStatus"));
-		queryDomainByDomainNameResponse.setPremium(_ctx.booleanValue("QueryDomainByDomainNameResponse.Premium"));
 		queryDomainByDomainNameResponse.setDomainNameVerificationStatus(_ctx.stringValue("QueryDomainByDomainNameResponse.DomainNameVerificationStatus"));
+		queryDomainByDomainNameResponse.setPremium(_ctx.booleanValue("QueryDomainByDomainNameResponse.Premium"));
+		queryDomainByDomainNameResponse.setRemark(_ctx.stringValue("QueryDomainByDomainNameResponse.Remark"));
 		queryDomainByDomainNameResponse.setExpirationDateLong(_ctx.longValue("QueryDomainByDomainNameResponse.ExpirationDateLong"));
+		queryDomainByDomainNameResponse.setDomainType(_ctx.stringValue("QueryDomainByDomainNameResponse.DomainType"));
+		queryDomainByDomainNameResponse.setDomainGroupName(_ctx.stringValue("QueryDomainByDomainNameResponse.DomainGroupName"));
 		queryDomainByDomainNameResponse.setTransferOutStatus(_ctx.stringValue("QueryDomainByDomainNameResponse.TransferOutStatus"));
+		queryDomainByDomainNameResponse.setRegistrar(_ctx.stringValue("QueryDomainByDomainNameResponse.Registrar"));
 		queryDomainByDomainNameResponse.setZhRegistrantOrganization(_ctx.stringValue("QueryDomainByDomainNameResponse.ZhRegistrantOrganization"));
 		queryDomainByDomainNameResponse.setEmailVerificationClientHold(_ctx.booleanValue("QueryDomainByDomainNameResponse.EmailVerificationClientHold"));
 		queryDomainByDomainNameResponse.setEmailVerificationStatus(_ctx.integerValue("QueryDomainByDomainNameResponse.EmailVerificationStatus"));
@@ -43,21 +50,17 @@ public class QueryDomainByDomainNameResponseUnmarshaller {
 		queryDomainByDomainNameResponse.setDomainNameProxyService(_ctx.booleanValue("QueryDomainByDomainNameResponse.DomainNameProxyService"));
 		queryDomainByDomainNameResponse.setRegistrantType(_ctx.stringValue("QueryDomainByDomainNameResponse.RegistrantType"));
 		queryDomainByDomainNameResponse.setRegistrantUpdatingStatus(_ctx.stringValue("QueryDomainByDomainNameResponse.RegistrantUpdatingStatus"));
+		queryDomainByDomainNameResponse.setExpirationCurrDateDiff(_ctx.integerValue("QueryDomainByDomainNameResponse.ExpirationCurrDateDiff"));
 		queryDomainByDomainNameResponse.setDomainName(_ctx.stringValue("QueryDomainByDomainNameResponse.DomainName"));
 		queryDomainByDomainNameResponse.setInstanceId(_ctx.stringValue("QueryDomainByDomainNameResponse.InstanceId"));
+		queryDomainByDomainNameResponse.setDomainGroupId(_ctx.longValue("QueryDomainByDomainNameResponse.DomainGroupId"));
 		queryDomainByDomainNameResponse.setZhRegistrantName(_ctx.stringValue("QueryDomainByDomainNameResponse.ZhRegistrantName"));
+		queryDomainByDomainNameResponse.setExpirationDateStatus(_ctx.stringValue("QueryDomainByDomainNameResponse.ExpirationDateStatus"));
 		queryDomainByDomainNameResponse.setExpirationDate(_ctx.stringValue("QueryDomainByDomainNameResponse.ExpirationDate"));
 		queryDomainByDomainNameResponse.setRegistrantName(_ctx.stringValue("QueryDomainByDomainNameResponse.RegistrantName"));
 		queryDomainByDomainNameResponse.setUserId(_ctx.stringValue("QueryDomainByDomainNameResponse.UserId"));
 		queryDomainByDomainNameResponse.setUpdateProhibitionLock(_ctx.stringValue("QueryDomainByDomainNameResponse.UpdateProhibitionLock"));
-		queryDomainByDomainNameResponse.setDomainGroupId(_ctx.longValue("QueryDomainByDomainNameResponse.DomainGroupId"));
-		queryDomainByDomainNameResponse.setRemark(_ctx.stringValue("QueryDomainByDomainNameResponse.Remark"));
-		queryDomainByDomainNameResponse.setDomainGroupName(_ctx.stringValue("QueryDomainByDomainNameResponse.DomainGroupName"));
-		queryDomainByDomainNameResponse.setExpirationDateStatus(_ctx.stringValue("QueryDomainByDomainNameResponse.ExpirationDateStatus"));
-		queryDomainByDomainNameResponse.setExpirationCurrDateDiff(_ctx.integerValue("QueryDomainByDomainNameResponse.ExpirationCurrDateDiff"));
-		queryDomainByDomainNameResponse.setDomainType(_ctx.stringValue("QueryDomainByDomainNameResponse.DomainType"));
 		queryDomainByDomainNameResponse.setDomainStatus(_ctx.stringValue("QueryDomainByDomainNameResponse.DomainStatus"));
-		queryDomainByDomainNameResponse.setResourceGroupId(_ctx.stringValue("QueryDomainByDomainNameResponse.ResourceGroupId"));
 
 		List<String> dnsList = new ArrayList<String>();
 		for (int i = 0; i < _ctx.lengthValue("QueryDomainByDomainNameResponse.DnsList.Length"); i++) {
@@ -68,8 +71,8 @@ public class QueryDomainByDomainNameResponseUnmarshaller {
 		List<TagItem> tag = new ArrayList<TagItem>();
 		for (int i = 0; i < _ctx.lengthValue("QueryDomainByDomainNameResponse.Tag.Length"); i++) {
 			TagItem tagItem = new TagItem();
-			tagItem.setKey(_ctx.stringValue("QueryDomainByDomainNameResponse.Tag["+ i +"].Key"));
 			tagItem.setVaue(_ctx.stringValue("QueryDomainByDomainNameResponse.Tag["+ i +"].Vaue"));
+			tagItem.setKey(_ctx.stringValue("QueryDomainByDomainNameResponse.Tag["+ i +"].Key"));
 
 			tag.add(tagItem);
 		}

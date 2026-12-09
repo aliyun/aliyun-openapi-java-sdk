@@ -37,16 +37,16 @@ public class ListEmailVerificationResponseUnmarshaller {
 		List<EmailVerification> data = new ArrayList<EmailVerification>();
 		for (int i = 0; i < _ctx.lengthValue("ListEmailVerificationResponse.Data.Length"); i++) {
 			EmailVerification emailVerification = new EmailVerification();
-			emailVerification.setVerificationTime(_ctx.stringValue("ListEmailVerificationResponse.Data["+ i +"].VerificationTime"));
+			emailVerification.setVerificationStatus(_ctx.integerValue("ListEmailVerificationResponse.Data["+ i +"].VerificationStatus"));
+			emailVerification.setGmtCreate(_ctx.stringValue("ListEmailVerificationResponse.Data["+ i +"].GmtCreate"));
+			emailVerification.setConfirmIp(_ctx.stringValue("ListEmailVerificationResponse.Data["+ i +"].ConfirmIp"));
 			emailVerification.setEmail(_ctx.stringValue("ListEmailVerificationResponse.Data["+ i +"].Email"));
 			emailVerification.setEmailVerificationNo(_ctx.stringValue("ListEmailVerificationResponse.Data["+ i +"].EmailVerificationNo"));
 			emailVerification.setUserId(_ctx.stringValue("ListEmailVerificationResponse.Data["+ i +"].UserId"));
-			emailVerification.setGmtCreate(_ctx.stringValue("ListEmailVerificationResponse.Data["+ i +"].GmtCreate"));
-			emailVerification.setVerificationStatus(_ctx.integerValue("ListEmailVerificationResponse.Data["+ i +"].VerificationStatus"));
-			emailVerification.setTokenSendTime(_ctx.stringValue("ListEmailVerificationResponse.Data["+ i +"].TokenSendTime"));
-			emailVerification.setSendIp(_ctx.stringValue("ListEmailVerificationResponse.Data["+ i +"].SendIp"));
 			emailVerification.setGmtModified(_ctx.stringValue("ListEmailVerificationResponse.Data["+ i +"].GmtModified"));
-			emailVerification.setConfirmIp(_ctx.stringValue("ListEmailVerificationResponse.Data["+ i +"].ConfirmIp"));
+			emailVerification.setSendIp(_ctx.stringValue("ListEmailVerificationResponse.Data["+ i +"].SendIp"));
+			emailVerification.setVerificationTime(_ctx.stringValue("ListEmailVerificationResponse.Data["+ i +"].VerificationTime"));
+			emailVerification.setTokenSendTime(_ctx.stringValue("ListEmailVerificationResponse.Data["+ i +"].TokenSendTime"));
 
 			data.add(emailVerification);
 		}

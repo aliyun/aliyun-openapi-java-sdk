@@ -28,19 +28,19 @@ public class SaveBatchTaskForCreatingOrderRenewRequest extends RpcAcsRequest<Sav
 
 	private String couponNo;
 
+	private List<OrderRenewParam> orderRenewParams;
+
+	private String lang;
+
 	private Boolean useCoupon;
 
 	private String promotionNo;
 
 	private String userClientIp;
 
-	private List<OrderRenewParam> orderRenewParams;
-
-	private String lang;
-
 	private Boolean usePromotion;
 	public SaveBatchTaskForCreatingOrderRenewRequest() {
-		super("Domain", "2018-01-29", "SaveBatchTaskForCreatingOrderRenew", "domain");
+		super("Domain", "2018-01-29", "SaveBatchTaskForCreatingOrderRenew", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
@@ -56,6 +56,33 @@ public class SaveBatchTaskForCreatingOrderRenewRequest extends RpcAcsRequest<Sav
 		this.couponNo = couponNo;
 		if(couponNo != null){
 			putQueryParameter("CouponNo", couponNo);
+		}
+	}
+
+	public List<OrderRenewParam> getOrderRenewParams() {
+		return this.orderRenewParams;
+	}
+
+	public void setOrderRenewParams(List<OrderRenewParam> orderRenewParams) {
+		this.orderRenewParams = orderRenewParams;	
+		if (orderRenewParams != null) {
+			for (int depth1 = 0; depth1 < orderRenewParams.size(); depth1++) {
+				putQueryParameter("OrderRenewParam." + (depth1 + 1) + ".SubscriptionDuration" , orderRenewParams.get(depth1).getSubscriptionDuration());
+				putQueryParameter("OrderRenewParam." + (depth1 + 1) + ".CurrentExpirationDate" , orderRenewParams.get(depth1).getCurrentExpirationDate());
+				putQueryParameter("OrderRenewParam." + (depth1 + 1) + ".PermitPremiumRenew" , orderRenewParams.get(depth1).getPermitPremiumRenew());
+				putQueryParameter("OrderRenewParam." + (depth1 + 1) + ".DomainName" , orderRenewParams.get(depth1).getDomainName());
+			}
+		}	
+	}
+
+	public String getLang() {
+		return this.lang;
+	}
+
+	public void setLang(String lang) {
+		this.lang = lang;
+		if(lang != null){
+			putQueryParameter("Lang", lang);
 		}
 	}
 
@@ -92,32 +119,6 @@ public class SaveBatchTaskForCreatingOrderRenewRequest extends RpcAcsRequest<Sav
 		}
 	}
 
-	public List<OrderRenewParam> getOrderRenewParams() {
-		return this.orderRenewParams;
-	}
-
-	public void setOrderRenewParams(List<OrderRenewParam> orderRenewParams) {
-		this.orderRenewParams = orderRenewParams;	
-		if (orderRenewParams != null) {
-			for (int depth1 = 0; depth1 < orderRenewParams.size(); depth1++) {
-				putQueryParameter("OrderRenewParam." + (depth1 + 1) + ".SubscriptionDuration" , orderRenewParams.get(depth1).getSubscriptionDuration());
-				putQueryParameter("OrderRenewParam." + (depth1 + 1) + ".CurrentExpirationDate" , orderRenewParams.get(depth1).getCurrentExpirationDate());
-				putQueryParameter("OrderRenewParam." + (depth1 + 1) + ".DomainName" , orderRenewParams.get(depth1).getDomainName());
-			}
-		}	
-	}
-
-	public String getLang() {
-		return this.lang;
-	}
-
-	public void setLang(String lang) {
-		this.lang = lang;
-		if(lang != null){
-			putQueryParameter("Lang", lang);
-		}
-	}
-
 	public Boolean getUsePromotion() {
 		return this.usePromotion;
 	}
@@ -135,6 +136,8 @@ public class SaveBatchTaskForCreatingOrderRenewRequest extends RpcAcsRequest<Sav
 
 		private Long currentExpirationDate;
 
+		private Boolean permitPremiumRenew;
+
 		private String domainName;
 
 		public Integer getSubscriptionDuration() {
@@ -151,6 +154,14 @@ public class SaveBatchTaskForCreatingOrderRenewRequest extends RpcAcsRequest<Sav
 
 		public void setCurrentExpirationDate(Long currentExpirationDate) {
 			this.currentExpirationDate = currentExpirationDate;
+		}
+
+		public Boolean getPermitPremiumRenew() {
+			return this.permitPremiumRenew;
+		}
+
+		public void setPermitPremiumRenew(Boolean permitPremiumRenew) {
+			this.permitPremiumRenew = permitPremiumRenew;
 		}
 
 		public String getDomainName() {

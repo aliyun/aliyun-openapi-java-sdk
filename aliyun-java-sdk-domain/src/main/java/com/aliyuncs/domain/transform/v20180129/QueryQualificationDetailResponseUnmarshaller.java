@@ -33,9 +33,9 @@ public class QueryQualificationDetailResponseUnmarshaller {
 		List<QualificationCredential> credentials = new ArrayList<QualificationCredential>();
 		for (int i = 0; i < _ctx.lengthValue("QueryQualificationDetailResponse.Credentials.Length"); i++) {
 			QualificationCredential qualificationCredential = new QualificationCredential();
+			qualificationCredential.setCredentialUrl(_ctx.stringValue("QueryQualificationDetailResponse.Credentials["+ i +"].CredentialUrl"));
 			qualificationCredential.setCredentialType(_ctx.stringValue("QueryQualificationDetailResponse.Credentials["+ i +"].CredentialType"));
 			qualificationCredential.setCredentialNo(_ctx.stringValue("QueryQualificationDetailResponse.Credentials["+ i +"].CredentialNo"));
-			qualificationCredential.setCredentialUrl(_ctx.stringValue("QueryQualificationDetailResponse.Credentials["+ i +"].CredentialUrl"));
 
 			credentials.add(qualificationCredential);
 		}

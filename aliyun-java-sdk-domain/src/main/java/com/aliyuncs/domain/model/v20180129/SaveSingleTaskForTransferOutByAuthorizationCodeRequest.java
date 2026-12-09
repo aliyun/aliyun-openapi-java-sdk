@@ -30,7 +30,7 @@ public class SaveSingleTaskForTransferOutByAuthorizationCodeRequest extends RpcA
 
 	private String authorizationCode;
 	public SaveSingleTaskForTransferOutByAuthorizationCodeRequest() {
-		super("Domain", "2018-01-29", "SaveSingleTaskForTransferOutByAuthorizationCode", "domain");
+		super("Domain", "2018-01-29", "SaveSingleTaskForTransferOutByAuthorizationCode", "Domain");
 		setProtocol(ProtocolType.HTTPS);
 		setMethod(MethodType.POST);
 		try {

@@ -38,13 +38,13 @@ public class QueryChangeLogListResponseUnmarshaller {
 		List<ChangeLog> data = new ArrayList<ChangeLog>();
 		for (int i = 0; i < _ctx.lengthValue("QueryChangeLogListResponse.Data.Length"); i++) {
 			ChangeLog changeLog = new ChangeLog();
-			changeLog.setOperation(_ctx.stringValue("QueryChangeLogListResponse.Data["+ i +"].Operation"));
-			changeLog.setTime(_ctx.stringValue("QueryChangeLogListResponse.Data["+ i +"].Time"));
-			changeLog.setResult(_ctx.stringValue("QueryChangeLogListResponse.Data["+ i +"].Result"));
-			changeLog.setDomainName(_ctx.stringValue("QueryChangeLogListResponse.Data["+ i +"].DomainName"));
 			changeLog.setOperationIPAddress(_ctx.stringValue("QueryChangeLogListResponse.Data["+ i +"].OperationIPAddress"));
 			changeLog.setDetails(_ctx.stringValue("QueryChangeLogListResponse.Data["+ i +"].Details"));
+			changeLog.setDomainName(_ctx.stringValue("QueryChangeLogListResponse.Data["+ i +"].DomainName"));
+			changeLog.setTime(_ctx.stringValue("QueryChangeLogListResponse.Data["+ i +"].Time"));
+			changeLog.setOperation(_ctx.stringValue("QueryChangeLogListResponse.Data["+ i +"].Operation"));
 			changeLog.setRemark(_ctx.stringValue("QueryChangeLogListResponse.Data["+ i +"].Remark"));
+			changeLog.setResult(_ctx.stringValue("QueryChangeLogListResponse.Data["+ i +"].Result"));
 
 			data.add(changeLog);
 		}

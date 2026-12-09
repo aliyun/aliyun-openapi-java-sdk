@@ -29,9 +29,9 @@ public class PollTaskResultResponse extends AcsResponse {
 
 	private Integer currentPageNum;
 
-	private String requestId;
-
 	private Integer pageSize;
+
+	private String requestId;
 
 	private Integer totalPageNum;
 
@@ -57,20 +57,20 @@ public class PollTaskResultResponse extends AcsResponse {
 		this.currentPageNum = currentPageNum;
 	}
 
-	public String getRequestId() {
-		return this.requestId;
-	}
-
-	public void setRequestId(String requestId) {
-		this.requestId = requestId;
-	}
-
 	public Integer getPageSize() {
 		return this.pageSize;
 	}
 
 	public void setPageSize(Integer pageSize) {
 		this.pageSize = pageSize;
+	}
+
+	public String getRequestId() {
+		return this.requestId;
+	}
+
+	public void setRequestId(String requestId) {
+		this.requestId = requestId;
 	}
 
 	public Integer getTotalPageNum() {
@@ -107,23 +107,17 @@ public class PollTaskResultResponse extends AcsResponse {
 
 	public static class TaskDetail {
 
-		private String updateTime;
-
-		private String taskDetailNo;
-
-		private String createTime;
+		private String domainName;
 
 		private String instanceId;
 
-		private String domainName;
-
-		private String taskType;
-
 		private String taskNo;
 
-		private String taskResult;
-
 		private Integer taskStatusCode;
+
+		private String createTime;
+
+		private String errorMsg;
 
 		private String taskStatus;
 
@@ -131,30 +125,20 @@ public class PollTaskResultResponse extends AcsResponse {
 
 		private Integer tryCount;
 
-		private String errorMsg;
+		private String taskType;
 
-		public String getUpdateTime() {
-			return this.updateTime;
+		private String updateTime;
+
+		private String taskResult;
+
+		private String taskDetailNo;
+
+		public String getDomainName() {
+			return this.domainName;
 		}
 
-		public void setUpdateTime(String updateTime) {
-			this.updateTime = updateTime;
-		}
-
-		public String getTaskDetailNo() {
-			return this.taskDetailNo;
-		}
-
-		public void setTaskDetailNo(String taskDetailNo) {
-			this.taskDetailNo = taskDetailNo;
-		}
-
-		public String getCreateTime() {
-			return this.createTime;
-		}
-
-		public void setCreateTime(String createTime) {
-			this.createTime = createTime;
+		public void setDomainName(String domainName) {
+			this.domainName = domainName;
 		}
 
 		public String getInstanceId() {
@@ -165,22 +149,6 @@ public class PollTaskResultResponse extends AcsResponse {
 			this.instanceId = instanceId;
 		}
 
-		public String getDomainName() {
-			return this.domainName;
-		}
-
-		public void setDomainName(String domainName) {
-			this.domainName = domainName;
-		}
-
-		public String getTaskType() {
-			return this.taskType;
-		}
-
-		public void setTaskType(String taskType) {
-			this.taskType = taskType;
-		}
-
 		public String getTaskNo() {
 			return this.taskNo;
 		}
@@ -189,20 +157,28 @@ public class PollTaskResultResponse extends AcsResponse {
 			this.taskNo = taskNo;
 		}
 
-		public String getTaskResult() {
-			return this.taskResult;
-		}
-
-		public void setTaskResult(String taskResult) {
-			this.taskResult = taskResult;
-		}
-
 		public Integer getTaskStatusCode() {
 			return this.taskStatusCode;
 		}
 
 		public void setTaskStatusCode(Integer taskStatusCode) {
 			this.taskStatusCode = taskStatusCode;
+		}
+
+		public String getCreateTime() {
+			return this.createTime;
+		}
+
+		public void setCreateTime(String createTime) {
+			this.createTime = createTime;
+		}
+
+		public String getErrorMsg() {
+			return this.errorMsg;
+		}
+
+		public void setErrorMsg(String errorMsg) {
+			this.errorMsg = errorMsg;
 		}
 
 		public String getTaskStatus() {
@@ -229,12 +205,36 @@ public class PollTaskResultResponse extends AcsResponse {
 			this.tryCount = tryCount;
 		}
 
-		public String getErrorMsg() {
-			return this.errorMsg;
+		public String getTaskType() {
+			return this.taskType;
 		}
 
-		public void setErrorMsg(String errorMsg) {
-			this.errorMsg = errorMsg;
+		public void setTaskType(String taskType) {
+			this.taskType = taskType;
+		}
+
+		public String getUpdateTime() {
+			return this.updateTime;
+		}
+
+		public void setUpdateTime(String updateTime) {
+			this.updateTime = updateTime;
+		}
+
+		public String getTaskResult() {
+			return this.taskResult;
+		}
+
+		public void setTaskResult(String taskResult) {
+			this.taskResult = taskResult;
+		}
+
+		public String getTaskDetailNo() {
+			return this.taskDetailNo;
+		}
+
+		public void setTaskDetailNo(String taskDetailNo) {
+			this.taskDetailNo = taskDetailNo;
 		}
 	}
 

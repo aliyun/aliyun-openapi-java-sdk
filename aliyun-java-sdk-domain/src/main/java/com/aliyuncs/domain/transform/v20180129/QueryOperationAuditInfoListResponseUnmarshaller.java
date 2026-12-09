@@ -37,15 +37,15 @@ public class QueryOperationAuditInfoListResponseUnmarshaller {
 		List<OperationAuditRecord> data = new ArrayList<OperationAuditRecord>();
 		for (int i = 0; i < _ctx.lengthValue("QueryOperationAuditInfoListResponse.Data.Length"); i++) {
 			OperationAuditRecord operationAuditRecord = new OperationAuditRecord();
-			operationAuditRecord.setUpdateTime(_ctx.longValue("QueryOperationAuditInfoListResponse.Data["+ i +"].UpdateTime"));
-			operationAuditRecord.setRemark(_ctx.stringValue("QueryOperationAuditInfoListResponse.Data["+ i +"].Remark"));
-			operationAuditRecord.setCreateTime(_ctx.longValue("QueryOperationAuditInfoListResponse.Data["+ i +"].CreateTime"));
-			operationAuditRecord.setAuditType(_ctx.integerValue("QueryOperationAuditInfoListResponse.Data["+ i +"].AuditType"));
-			operationAuditRecord.setBusinessName(_ctx.stringValue("QueryOperationAuditInfoListResponse.Data["+ i +"].BusinessName"));
 			operationAuditRecord.setAuditInfo(_ctx.stringValue("QueryOperationAuditInfoListResponse.Data["+ i +"].AuditInfo"));
-			operationAuditRecord.setDomainName(_ctx.stringValue("QueryOperationAuditInfoListResponse.Data["+ i +"].DomainName"));
 			operationAuditRecord.setAuditStatus(_ctx.integerValue("QueryOperationAuditInfoListResponse.Data["+ i +"].AuditStatus"));
+			operationAuditRecord.setBusinessName(_ctx.stringValue("QueryOperationAuditInfoListResponse.Data["+ i +"].BusinessName"));
+			operationAuditRecord.setAuditType(_ctx.integerValue("QueryOperationAuditInfoListResponse.Data["+ i +"].AuditType"));
+			operationAuditRecord.setDomainName(_ctx.stringValue("QueryOperationAuditInfoListResponse.Data["+ i +"].DomainName"));
+			operationAuditRecord.setCreateTime(_ctx.longValue("QueryOperationAuditInfoListResponse.Data["+ i +"].CreateTime"));
+			operationAuditRecord.setUpdateTime(_ctx.longValue("QueryOperationAuditInfoListResponse.Data["+ i +"].UpdateTime"));
 			operationAuditRecord.setId(_ctx.longValue("QueryOperationAuditInfoListResponse.Data["+ i +"].Id"));
+			operationAuditRecord.setRemark(_ctx.stringValue("QueryOperationAuditInfoListResponse.Data["+ i +"].Remark"));
 
 			data.add(operationAuditRecord);
 		}

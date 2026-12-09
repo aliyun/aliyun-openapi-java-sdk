@@ -25,9 +25,9 @@ import com.aliyuncs.transform.UnmarshallerContext;
  */
 public class ScrollDomainListResponse extends AcsResponse {
 
-	private String requestId;
-
 	private Integer pageSize;
+
+	private String requestId;
 
 	private String scrollId;
 
@@ -35,20 +35,20 @@ public class ScrollDomainListResponse extends AcsResponse {
 
 	private List<Domain> data;
 
-	public String getRequestId() {
-		return this.requestId;
-	}
-
-	public void setRequestId(String requestId) {
-		this.requestId = requestId;
-	}
-
 	public Integer getPageSize() {
 		return this.pageSize;
 	}
 
 	public void setPageSize(Integer pageSize) {
 		this.pageSize = pageSize;
+	}
+
+	public String getRequestId() {
+		return this.requestId;
+	}
+
+	public void setRequestId(String requestId) {
+		this.requestId = requestId;
 	}
 
 	public String getScrollId() {
@@ -77,58 +77,114 @@ public class ScrollDomainListResponse extends AcsResponse {
 
 	public static class Domain {
 
-		private String domainAuditStatus;
+		private String registrantType;
+
+		private String email;
+
+		private Integer expirationCurrDateDiff;
+
+		private String registrationDate;
+
+		private Long registrationDateLong;
+
+		private String resourceGroupId;
+
+		private String domainName;
+
+		private String instanceId;
 
 		private String domainGroupId;
 
+		private Boolean premium;
+
+		private String productId;
+
+		private String domainAuditStatus;
+
 		private String remark;
 
+		private Long expirationDateLong;
+
+		private String domainType;
+
+		private String expirationDateStatus;
+
 		private String domainGroupName;
+
+		private String expirationDate;
 
 		private String zhRegistrantOrganization;
 
 		private String registrantOrganization;
 
-		private String registrationDate;
-
-		private String instanceId;
-
-		private String domainName;
-
-		private String expirationDateStatus;
-
-		private String expirationDate;
-
-		private String email;
-
-		private String registrantType;
-
-		private Long expirationDateLong;
-
-		private Integer expirationCurrDateDiff;
-
-		private Boolean premium;
-
-		private Long registrationDateLong;
-
-		private String productId;
-
 		private String domainStatus;
-
-		private String domainType;
-
-		private String resourceGroupId;
 
 		private List<TagItem> tag;
 
 		private List<String> dnsList;
 
-		public String getDomainAuditStatus() {
-			return this.domainAuditStatus;
+		public String getRegistrantType() {
+			return this.registrantType;
 		}
 
-		public void setDomainAuditStatus(String domainAuditStatus) {
-			this.domainAuditStatus = domainAuditStatus;
+		public void setRegistrantType(String registrantType) {
+			this.registrantType = registrantType;
+		}
+
+		public String getEmail() {
+			return this.email;
+		}
+
+		public void setEmail(String email) {
+			this.email = email;
+		}
+
+		public Integer getExpirationCurrDateDiff() {
+			return this.expirationCurrDateDiff;
+		}
+
+		public void setExpirationCurrDateDiff(Integer expirationCurrDateDiff) {
+			this.expirationCurrDateDiff = expirationCurrDateDiff;
+		}
+
+		public String getRegistrationDate() {
+			return this.registrationDate;
+		}
+
+		public void setRegistrationDate(String registrationDate) {
+			this.registrationDate = registrationDate;
+		}
+
+		public Long getRegistrationDateLong() {
+			return this.registrationDateLong;
+		}
+
+		public void setRegistrationDateLong(Long registrationDateLong) {
+			this.registrationDateLong = registrationDateLong;
+		}
+
+		public String getResourceGroupId() {
+			return this.resourceGroupId;
+		}
+
+		public void setResourceGroupId(String resourceGroupId) {
+			this.resourceGroupId = resourceGroupId;
+		}
+
+		public String getDomainName() {
+			return this.domainName;
+		}
+
+		public void setDomainName(String domainName) {
+			this.domainName = domainName;
+		}
+
+		public String getInstanceId() {
+			return this.instanceId;
+		}
+
+		public void setInstanceId(String instanceId) {
+			this.instanceId = instanceId;
 		}
 
 		public String getDomainGroupId() {
@@ -139,6 +195,30 @@ public class ScrollDomainListResponse extends AcsResponse {
 			this.domainGroupId = domainGroupId;
 		}
 
+		public Boolean getPremium() {
+			return this.premium;
+		}
+
+		public void setPremium(Boolean premium) {
+			this.premium = premium;
+		}
+
+		public String getProductId() {
+			return this.productId;
+		}
+
+		public void setProductId(String productId) {
+			this.productId = productId;
+		}
+
+		public String getDomainAuditStatus() {
+			return this.domainAuditStatus;
+		}
+
+		public void setDomainAuditStatus(String domainAuditStatus) {
+			this.domainAuditStatus = domainAuditStatus;
+		}
+
 		public String getRemark() {
 			return this.remark;
 		}
@@ -147,12 +227,44 @@ public class ScrollDomainListResponse extends AcsResponse {
 			this.remark = remark;
 		}
 
+		public Long getExpirationDateLong() {
+			return this.expirationDateLong;
+		}
+
+		public void setExpirationDateLong(Long expirationDateLong) {
+			this.expirationDateLong = expirationDateLong;
+		}
+
+		public String getDomainType() {
+			return this.domainType;
+		}
+
+		public void setDomainType(String domainType) {
+			this.domainType = domainType;
+		}
+
+		public String getExpirationDateStatus() {
+			return this.expirationDateStatus;
+		}
+
+		public void setExpirationDateStatus(String expirationDateStatus) {
+			this.expirationDateStatus = expirationDateStatus;
+		}
+
 		public String getDomainGroupName() {
 			return this.domainGroupName;
 		}
 
 		public void setDomainGroupName(String domainGroupName) {
 			this.domainGroupName = domainGroupName;
+		}
+
+		public String getExpirationDate() {
+			return this.expirationDate;
+		}
+
+		public void setExpirationDate(String expirationDate) {
+			this.expirationDate = expirationDate;
 		}
 
 		public String getZhRegistrantOrganization() {
@@ -171,124 +283,12 @@ public class ScrollDomainListResponse extends AcsResponse {
 			this.registrantOrganization = registrantOrganization;
 		}
 
-		public String getRegistrationDate() {
-			return this.registrationDate;
-		}
-
-		public void setRegistrationDate(String registrationDate) {
-			this.registrationDate = registrationDate;
-		}
-
-		public String getInstanceId() {
-			return this.instanceId;
-		}
-
-		public void setInstanceId(String instanceId) {
-			this.instanceId = instanceId;
-		}
-
-		public String getDomainName() {
-			return this.domainName;
-		}
-
-		public void setDomainName(String domainName) {
-			this.domainName = domainName;
-		}
-
-		public String getExpirationDateStatus() {
-			return this.expirationDateStatus;
-		}
-
-		public void setExpirationDateStatus(String expirationDateStatus) {
-			this.expirationDateStatus = expirationDateStatus;
-		}
-
-		public String getExpirationDate() {
-			return this.expirationDate;
-		}
-
-		public void setExpirationDate(String expirationDate) {
-			this.expirationDate = expirationDate;
-		}
-
-		public String getEmail() {
-			return this.email;
-		}
-
-		public void setEmail(String email) {
-			this.email = email;
-		}
-
-		public String getRegistrantType() {
-			return this.registrantType;
-		}
-
-		public void setRegistrantType(String registrantType) {
-			this.registrantType = registrantType;
-		}
-
-		public Long getExpirationDateLong() {
-			return this.expirationDateLong;
-		}
-
-		public void setExpirationDateLong(Long expirationDateLong) {
-			this.expirationDateLong = expirationDateLong;
-		}
-
-		public Integer getExpirationCurrDateDiff() {
-			return this.expirationCurrDateDiff;
-		}
-
-		public void setExpirationCurrDateDiff(Integer expirationCurrDateDiff) {
-			this.expirationCurrDateDiff = expirationCurrDateDiff;
-		}
-
-		public Boolean getPremium() {
-			return this.premium;
-		}
-
-		public void setPremium(Boolean premium) {
-			this.premium = premium;
-		}
-
-		public Long getRegistrationDateLong() {
-			return this.registrationDateLong;
-		}
-
-		public void setRegistrationDateLong(Long registrationDateLong) {
-			this.registrationDateLong = registrationDateLong;
-		}
-
-		public String getProductId() {
-			return this.productId;
-		}
-
-		public void setProductId(String productId) {
-			this.productId = productId;
-		}
-
 		public String getDomainStatus() {
 			return this.domainStatus;
 		}
 
 		public void setDomainStatus(String domainStatus) {
 			this.domainStatus = domainStatus;
-		}
-
-		public String getDomainType() {
-			return this.domainType;
-		}
-
-		public void setDomainType(String domainType) {
-			this.domainType = domainType;
-		}
-
-		public String getResourceGroupId() {
-			return this.resourceGroupId;
-		}
-
-		public void setResourceGroupId(String resourceGroupId) {
-			this.resourceGroupId = resourceGroupId;
 		}
 
 		public List<TagItem> getTag() {
@@ -309,17 +309,9 @@ public class ScrollDomainListResponse extends AcsResponse {
 
 		public static class TagItem {
 
-			private String key;
-
 			private String value;
 
-			public String getKey() {
-				return this.key;
-			}
-
-			public void setKey(String key) {
-				this.key = key;
-			}
+			private String key;
 
 			public String getValue() {
 				return this.value;
@@ -327,6 +319,14 @@ public class ScrollDomainListResponse extends AcsResponse {
 
 			public void setValue(String value) {
 				this.value = value;
+			}
+
+			public String getKey() {
+				return this.key;
+			}
+
+			public void setKey(String key) {
+				this.key = key;
 			}
 		}
 	}

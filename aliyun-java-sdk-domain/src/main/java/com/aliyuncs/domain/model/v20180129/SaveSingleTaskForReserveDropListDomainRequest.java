@@ -34,7 +34,7 @@ public class SaveSingleTaskForReserveDropListDomainRequest extends RpcAcsRequest
 
 	private String contactTemplateId;
 	public SaveSingleTaskForReserveDropListDomainRequest() {
-		super("Domain", "2018-01-29", "SaveSingleTaskForReserveDropListDomain", "domain");
+		super("Domain", "2018-01-29", "SaveSingleTaskForReserveDropListDomain", "Domain");
 		setProtocol(ProtocolType.HTTPS);
 		setMethod(MethodType.POST);
 		try {

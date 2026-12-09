@@ -32,8 +32,8 @@ public class SubmitEmailVerificationResponseUnmarshaller {
 		for (int i = 0; i < _ctx.lengthValue("SubmitEmailVerificationResponse.ExistList.Length"); i++) {
 			SendResult sendResult = new SendResult();
 			sendResult.setEmail(_ctx.stringValue("SubmitEmailVerificationResponse.ExistList["+ i +"].Email"));
-			sendResult.setCode(_ctx.stringValue("SubmitEmailVerificationResponse.ExistList["+ i +"].Code"));
 			sendResult.setMessage(_ctx.stringValue("SubmitEmailVerificationResponse.ExistList["+ i +"].Message"));
+			sendResult.setCode(_ctx.stringValue("SubmitEmailVerificationResponse.ExistList["+ i +"].Code"));
 
 			existList.add(sendResult);
 		}
@@ -43,8 +43,8 @@ public class SubmitEmailVerificationResponseUnmarshaller {
 		for (int i = 0; i < _ctx.lengthValue("SubmitEmailVerificationResponse.SuccessList.Length"); i++) {
 			SendResult sendResult1 = new SendResult();
 			sendResult1.setEmail(_ctx.stringValue("SubmitEmailVerificationResponse.SuccessList["+ i +"].Email"));
-			sendResult1.setCode(_ctx.stringValue("SubmitEmailVerificationResponse.SuccessList["+ i +"].Code"));
 			sendResult1.setMessage(_ctx.stringValue("SubmitEmailVerificationResponse.SuccessList["+ i +"].Message"));
+			sendResult1.setCode(_ctx.stringValue("SubmitEmailVerificationResponse.SuccessList["+ i +"].Code"));
 
 			successList.add(sendResult1);
 		}
@@ -54,8 +54,8 @@ public class SubmitEmailVerificationResponseUnmarshaller {
 		for (int i = 0; i < _ctx.lengthValue("SubmitEmailVerificationResponse.FailList.Length"); i++) {
 			SendResult sendResult2 = new SendResult();
 			sendResult2.setEmail(_ctx.stringValue("SubmitEmailVerificationResponse.FailList["+ i +"].Email"));
-			sendResult2.setCode(_ctx.stringValue("SubmitEmailVerificationResponse.FailList["+ i +"].Code"));
 			sendResult2.setMessage(_ctx.stringValue("SubmitEmailVerificationResponse.FailList["+ i +"].Message"));
+			sendResult2.setCode(_ctx.stringValue("SubmitEmailVerificationResponse.FailList["+ i +"].Code"));
 
 			failList.add(sendResult2);
 		}

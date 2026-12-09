@@ -31,8 +31,8 @@ public class QueryArtExtensionResponseUnmarshaller {
 		queryArtExtensionResponse.setDimensions(_ctx.stringValue("QueryArtExtensionResponse.Dimensions"));
 		queryArtExtensionResponse.setTitle(_ctx.stringValue("QueryArtExtensionResponse.Title"));
 		queryArtExtensionResponse.setFeatures(_ctx.stringValue("QueryArtExtensionResponse.Features"));
-		queryArtExtensionResponse.setSubject(_ctx.stringValue("QueryArtExtensionResponse.Subject"));
 		queryArtExtensionResponse.setMaker(_ctx.stringValue("QueryArtExtensionResponse.Maker"));
+		queryArtExtensionResponse.setSubject(_ctx.stringValue("QueryArtExtensionResponse.Subject"));
 	 
 	 	return queryArtExtensionResponse;
 	}

@@ -31,8 +31,8 @@ public class QueryFailReasonForRegistrantProfileRealNameVerificationResponseUnma
 		List<FailRecord> data = new ArrayList<FailRecord>();
 		for (int i = 0; i < _ctx.lengthValue("QueryFailReasonForRegistrantProfileRealNameVerificationResponse.Data.Length"); i++) {
 			FailRecord failRecord = new FailRecord();
-			failRecord.setDate(_ctx.stringValue("QueryFailReasonForRegistrantProfileRealNameVerificationResponse.Data["+ i +"].Date"));
 			failRecord.setFailReason(_ctx.stringValue("QueryFailReasonForRegistrantProfileRealNameVerificationResponse.Data["+ i +"].FailReason"));
+			failRecord.setDate(_ctx.stringValue("QueryFailReasonForRegistrantProfileRealNameVerificationResponse.Data["+ i +"].Date"));
 
 			data.add(failRecord);
 		}

@@ -29,9 +29,9 @@ public class ListServerLockResponse extends AcsResponse {
 
 	private Integer currentPageNum;
 
-	private String requestId;
-
 	private Integer pageSize;
+
+	private String requestId;
 
 	private Integer totalPageNum;
 
@@ -57,20 +57,20 @@ public class ListServerLockResponse extends AcsResponse {
 		this.currentPageNum = currentPageNum;
 	}
 
-	public String getRequestId() {
-		return this.requestId;
-	}
-
-	public void setRequestId(String requestId) {
-		this.requestId = requestId;
-	}
-
 	public Integer getPageSize() {
 		return this.pageSize;
 	}
 
 	public void setPageSize(Integer pageSize) {
 		this.pageSize = pageSize;
+	}
+
+	public String getRequestId() {
+		return this.requestId;
+	}
+
+	public void setRequestId(String requestId) {
+		this.requestId = requestId;
 	}
 
 	public Integer getTotalPageNum() {
@@ -107,48 +107,32 @@ public class ListServerLockResponse extends AcsResponse {
 
 	public static class QueryTransferInResponse {
 
-		private String serverLockStatus;
-
-		private String lockInstanceId;
-
-		private String userId;
+		private String startDate;
 
 		private String gmtCreate;
 
 		private String expireDate;
 
-		private String startDate;
+		private String domainName;
 
-		private String lockProductId;
-
-		private String domainInstanceId;
+		private String userId;
 
 		private String gmtModified;
 
-		private String domainName;
+		private String domainInstanceId;
 
-		public String getServerLockStatus() {
-			return this.serverLockStatus;
+		private String lockInstanceId;
+
+		private String serverLockStatus;
+
+		private String lockProductId;
+
+		public String getStartDate() {
+			return this.startDate;
 		}
 
-		public void setServerLockStatus(String serverLockStatus) {
-			this.serverLockStatus = serverLockStatus;
-		}
-
-		public String getLockInstanceId() {
-			return this.lockInstanceId;
-		}
-
-		public void setLockInstanceId(String lockInstanceId) {
-			this.lockInstanceId = lockInstanceId;
-		}
-
-		public String getUserId() {
-			return this.userId;
-		}
-
-		public void setUserId(String userId) {
-			this.userId = userId;
+		public void setStartDate(String startDate) {
+			this.startDate = startDate;
 		}
 
 		public String getGmtCreate() {
@@ -167,28 +151,20 @@ public class ListServerLockResponse extends AcsResponse {
 			this.expireDate = expireDate;
 		}
 
-		public String getStartDate() {
-			return this.startDate;
+		public String getDomainName() {
+			return this.domainName;
 		}
 
-		public void setStartDate(String startDate) {
-			this.startDate = startDate;
+		public void setDomainName(String domainName) {
+			this.domainName = domainName;
 		}
 
-		public String getLockProductId() {
-			return this.lockProductId;
+		public String getUserId() {
+			return this.userId;
 		}
 
-		public void setLockProductId(String lockProductId) {
-			this.lockProductId = lockProductId;
-		}
-
-		public String getDomainInstanceId() {
-			return this.domainInstanceId;
-		}
-
-		public void setDomainInstanceId(String domainInstanceId) {
-			this.domainInstanceId = domainInstanceId;
+		public void setUserId(String userId) {
+			this.userId = userId;
 		}
 
 		public String getGmtModified() {
@@ -199,12 +175,36 @@ public class ListServerLockResponse extends AcsResponse {
 			this.gmtModified = gmtModified;
 		}
 
-		public String getDomainName() {
-			return this.domainName;
+		public String getDomainInstanceId() {
+			return this.domainInstanceId;
 		}
 
-		public void setDomainName(String domainName) {
-			this.domainName = domainName;
+		public void setDomainInstanceId(String domainInstanceId) {
+			this.domainInstanceId = domainInstanceId;
+		}
+
+		public String getLockInstanceId() {
+			return this.lockInstanceId;
+		}
+
+		public void setLockInstanceId(String lockInstanceId) {
+			this.lockInstanceId = lockInstanceId;
+		}
+
+		public String getServerLockStatus() {
+			return this.serverLockStatus;
+		}
+
+		public void setServerLockStatus(String serverLockStatus) {
+			this.serverLockStatus = serverLockStatus;
+		}
+
+		public String getLockProductId() {
+			return this.lockProductId;
+		}
+
+		public void setLockProductId(String lockProductId) {
+			this.lockProductId = lockProductId;
 		}
 	}
 

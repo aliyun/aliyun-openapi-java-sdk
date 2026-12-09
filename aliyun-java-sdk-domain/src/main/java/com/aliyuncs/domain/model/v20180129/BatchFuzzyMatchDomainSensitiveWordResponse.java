@@ -47,19 +47,11 @@ public class BatchFuzzyMatchDomainSensitiveWordResponse extends AcsResponse {
 
 	public static class SensitiveWordMatchResult {
 
-		private String keyword;
-
 		private Boolean exist;
 
+		private String keyword;
+
 		private List<MatchedSensitiveWord> matchedSentiveWords;
-
-		public String getKeyword() {
-			return this.keyword;
-		}
-
-		public void setKeyword(String keyword) {
-			this.keyword = keyword;
-		}
 
 		public Boolean getExist() {
 			return this.exist;
@@ -67,6 +59,14 @@ public class BatchFuzzyMatchDomainSensitiveWordResponse extends AcsResponse {
 
 		public void setExist(Boolean exist) {
 			this.exist = exist;
+		}
+
+		public String getKeyword() {
+			return this.keyword;
+		}
+
+		public void setKeyword(String keyword) {
+			this.keyword = keyword;
 		}
 
 		public List<MatchedSensitiveWord> getMatchedSentiveWords() {

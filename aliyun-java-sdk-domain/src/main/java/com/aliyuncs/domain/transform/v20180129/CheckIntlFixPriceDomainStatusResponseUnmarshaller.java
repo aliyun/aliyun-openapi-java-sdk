@@ -26,13 +26,13 @@ public class CheckIntlFixPriceDomainStatusResponseUnmarshaller {
 		checkIntlFixPriceDomainStatusResponse.setRequestId(_ctx.stringValue("CheckIntlFixPriceDomainStatusResponse.RequestId"));
 
 		Module module = new Module();
-		module.setDomain(_ctx.stringValue("CheckIntlFixPriceDomainStatusResponse.Module.Domain"));
-		module.setPrice(_ctx.longValue("CheckIntlFixPriceDomainStatusResponse.Module.Price"));
-		module.setCurrency(_ctx.stringValue("CheckIntlFixPriceDomainStatusResponse.Module.Currency"));
-		module.setRegDate(_ctx.longValue("CheckIntlFixPriceDomainStatusResponse.Module.RegDate"));
-		module.setDeadDate(_ctx.longValue("CheckIntlFixPriceDomainStatusResponse.Module.DeadDate"));
 		module.setEndTime(_ctx.longValue("CheckIntlFixPriceDomainStatusResponse.Module.EndTime"));
+		module.setPrice(_ctx.longValue("CheckIntlFixPriceDomainStatusResponse.Module.Price"));
+		module.setRegDate(_ctx.longValue("CheckIntlFixPriceDomainStatusResponse.Module.RegDate"));
+		module.setCurrency(_ctx.stringValue("CheckIntlFixPriceDomainStatusResponse.Module.Currency"));
 		module.setPremium(_ctx.booleanValue("CheckIntlFixPriceDomainStatusResponse.Module.Premium"));
+		module.setDomain(_ctx.stringValue("CheckIntlFixPriceDomainStatusResponse.Module.Domain"));
+		module.setDeadDate(_ctx.longValue("CheckIntlFixPriceDomainStatusResponse.Module.DeadDate"));
 		checkIntlFixPriceDomainStatusResponse.setModule(module);
 	 
 	 	return checkIntlFixPriceDomainStatusResponse;

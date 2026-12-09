@@ -32,8 +32,8 @@ public class ResendEmailVerificationResponseUnmarshaller {
 		for (int i = 0; i < _ctx.lengthValue("ResendEmailVerificationResponse.SuccessList.Length"); i++) {
 			SendResult sendResult = new SendResult();
 			sendResult.setEmail(_ctx.stringValue("ResendEmailVerificationResponse.SuccessList["+ i +"].Email"));
-			sendResult.setCode(_ctx.stringValue("ResendEmailVerificationResponse.SuccessList["+ i +"].Code"));
 			sendResult.setMessage(_ctx.stringValue("ResendEmailVerificationResponse.SuccessList["+ i +"].Message"));
+			sendResult.setCode(_ctx.stringValue("ResendEmailVerificationResponse.SuccessList["+ i +"].Code"));
 
 			successList.add(sendResult);
 		}
@@ -43,8 +43,8 @@ public class ResendEmailVerificationResponseUnmarshaller {
 		for (int i = 0; i < _ctx.lengthValue("ResendEmailVerificationResponse.FailList.Length"); i++) {
 			SendResult sendResult1 = new SendResult();
 			sendResult1.setEmail(_ctx.stringValue("ResendEmailVerificationResponse.FailList["+ i +"].Email"));
-			sendResult1.setCode(_ctx.stringValue("ResendEmailVerificationResponse.FailList["+ i +"].Code"));
 			sendResult1.setMessage(_ctx.stringValue("ResendEmailVerificationResponse.FailList["+ i +"].Message"));
+			sendResult1.setCode(_ctx.stringValue("ResendEmailVerificationResponse.FailList["+ i +"].Code"));
 
 			failList.add(sendResult1);
 		}

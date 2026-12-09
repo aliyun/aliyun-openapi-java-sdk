@@ -42,9 +42,9 @@ public class QueryArtExtensionResponse extends AcsResponse {
 
 	private String features;
 
-	private String subject;
-
 	private String maker;
+
+	private String subject;
 
 	public String getObjectType() {
 		return this.objectType;
@@ -118,20 +118,20 @@ public class QueryArtExtensionResponse extends AcsResponse {
 		this.features = features;
 	}
 
-	public String getSubject() {
-		return this.subject;
-	}
-
-	public void setSubject(String subject) {
-		this.subject = subject;
-	}
-
 	public String getMaker() {
 		return this.maker;
 	}
 
 	public void setMaker(String maker) {
 		this.maker = maker;
+	}
+
+	public String getSubject() {
+		return this.subject;
+	}
+
+	public void setSubject(String subject) {
+		this.subject = subject;
 	}
 
 	@Override

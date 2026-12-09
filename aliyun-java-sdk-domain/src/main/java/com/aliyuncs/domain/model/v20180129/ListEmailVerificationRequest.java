@@ -25,39 +25,28 @@ import com.aliyuncs.domain.Endpoint;
 public class ListEmailVerificationRequest extends RpcAcsRequest<ListEmailVerificationResponse> {
 	   
 
-	private Long endCreateTime;
-
 	private Integer pageNum;
+
+	private Integer pageSize;
+
+	private String lang;
+
+	private String email;
+
+	private Long endCreateTime;
 
 	private Integer verificationStatus;
 
 	private Long beginCreateTime;
 
-	private Integer pageSize;
-
 	private String userClientIp;
-
-	private String lang;
-
-	private String email;
 	public ListEmailVerificationRequest() {
-		super("Domain", "2018-01-29", "ListEmailVerification", "domain");
+		super("Domain", "2018-01-29", "ListEmailVerification", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointRegional").set(this, Endpoint.endpointRegionalType);
 		} catch (Exception e) {}
-	}
-
-	public Long getEndCreateTime() {
-		return this.endCreateTime;
-	}
-
-	public void setEndCreateTime(Long endCreateTime) {
-		this.endCreateTime = endCreateTime;
-		if(endCreateTime != null){
-			putQueryParameter("EndCreateTime", endCreateTime.toString());
-		}
 	}
 
 	public Integer getPageNum() {
@@ -68,6 +57,50 @@ public class ListEmailVerificationRequest extends RpcAcsRequest<ListEmailVerific
 		this.pageNum = pageNum;
 		if(pageNum != null){
 			putQueryParameter("PageNum", pageNum.toString());
+		}
+	}
+
+	public Integer getPageSize() {
+		return this.pageSize;
+	}
+
+	public void setPageSize(Integer pageSize) {
+		this.pageSize = pageSize;
+		if(pageSize != null){
+			putQueryParameter("PageSize", pageSize.toString());
+		}
+	}
+
+	public String getLang() {
+		return this.lang;
+	}
+
+	public void setLang(String lang) {
+		this.lang = lang;
+		if(lang != null){
+			putQueryParameter("Lang", lang);
+		}
+	}
+
+	public String getEmail() {
+		return this.email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+		if(email != null){
+			putQueryParameter("Email", email);
+		}
+	}
+
+	public Long getEndCreateTime() {
+		return this.endCreateTime;
+	}
+
+	public void setEndCreateTime(Long endCreateTime) {
+		this.endCreateTime = endCreateTime;
+		if(endCreateTime != null){
+			putQueryParameter("EndCreateTime", endCreateTime.toString());
 		}
 	}
 
@@ -93,17 +126,6 @@ public class ListEmailVerificationRequest extends RpcAcsRequest<ListEmailVerific
 		}
 	}
 
-	public Integer getPageSize() {
-		return this.pageSize;
-	}
-
-	public void setPageSize(Integer pageSize) {
-		this.pageSize = pageSize;
-		if(pageSize != null){
-			putQueryParameter("PageSize", pageSize.toString());
-		}
-	}
-
 	public String getUserClientIp() {
 		return this.userClientIp;
 	}
@@ -112,28 +134,6 @@ public class ListEmailVerificationRequest extends RpcAcsRequest<ListEmailVerific
 		this.userClientIp = userClientIp;
 		if(userClientIp != null){
 			putQueryParameter("UserClientIp", userClientIp);
-		}
-	}
-
-	public String getLang() {
-		return this.lang;
-	}
-
-	public void setLang(String lang) {
-		this.lang = lang;
-		if(lang != null){
-			putQueryParameter("Lang", lang);
-		}
-	}
-
-	public String getEmail() {
-		return this.email;
-	}
-
-	public void setEmail(String email) {
-		this.email = email;
-		if(email != null){
-			putQueryParameter("Email", email);
 		}
 	}
 

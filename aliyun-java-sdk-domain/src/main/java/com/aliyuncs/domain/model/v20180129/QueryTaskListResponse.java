@@ -29,9 +29,9 @@ public class QueryTaskListResponse extends AcsResponse {
 
 	private Integer currentPageNum;
 
-	private String requestId;
-
 	private Integer pageSize;
+
+	private String requestId;
 
 	private Integer totalPageNum;
 
@@ -57,20 +57,20 @@ public class QueryTaskListResponse extends AcsResponse {
 		this.currentPageNum = currentPageNum;
 	}
 
-	public String getRequestId() {
-		return this.requestId;
-	}
-
-	public void setRequestId(String requestId) {
-		this.requestId = requestId;
-	}
-
 	public Integer getPageSize() {
 		return this.pageSize;
 	}
 
 	public void setPageSize(Integer pageSize) {
 		this.pageSize = pageSize;
+	}
+
+	public String getRequestId() {
+		return this.requestId;
+	}
+
+	public void setRequestId(String requestId) {
+		this.requestId = requestId;
 	}
 
 	public Integer getTotalPageNum() {
@@ -107,46 +107,46 @@ public class QueryTaskListResponse extends AcsResponse {
 
 	public static class TaskInfo {
 
-		private String taskType;
+		private Integer taskCancelStatusCode;
 
-		private String taskCancelStatus;
+		private Integer taskTypeCode;
 
 		private String taskNo;
 
-		private Integer taskCancelStatusCode;
-
 		private Integer taskStatusCode;
 
+		private String createTime;
+
+		private String taskBizType;
+
+		private String taskCancelStatus;
+
 		private String taskStatus;
+
+		private String clientip;
 
 		private String taskTypeDescription;
 
 		private Integer taskNum;
 
-		private String createTime;
-
-		private String clientip;
-
-		private String taskBizType;
+		private String taskType;
 
 		private String taskResult;
 
-		private Integer taskTypeCode;
-
-		public String getTaskType() {
-			return this.taskType;
+		public Integer getTaskCancelStatusCode() {
+			return this.taskCancelStatusCode;
 		}
 
-		public void setTaskType(String taskType) {
-			this.taskType = taskType;
+		public void setTaskCancelStatusCode(Integer taskCancelStatusCode) {
+			this.taskCancelStatusCode = taskCancelStatusCode;
 		}
 
-		public String getTaskCancelStatus() {
-			return this.taskCancelStatus;
+		public Integer getTaskTypeCode() {
+			return this.taskTypeCode;
 		}
 
-		public void setTaskCancelStatus(String taskCancelStatus) {
-			this.taskCancelStatus = taskCancelStatus;
+		public void setTaskTypeCode(Integer taskTypeCode) {
+			this.taskTypeCode = taskTypeCode;
 		}
 
 		public String getTaskNo() {
@@ -157,14 +157,6 @@ public class QueryTaskListResponse extends AcsResponse {
 			this.taskNo = taskNo;
 		}
 
-		public Integer getTaskCancelStatusCode() {
-			return this.taskCancelStatusCode;
-		}
-
-		public void setTaskCancelStatusCode(Integer taskCancelStatusCode) {
-			this.taskCancelStatusCode = taskCancelStatusCode;
-		}
-
 		public Integer getTaskStatusCode() {
 			return this.taskStatusCode;
 		}
@@ -173,12 +165,44 @@ public class QueryTaskListResponse extends AcsResponse {
 			this.taskStatusCode = taskStatusCode;
 		}
 
+		public String getCreateTime() {
+			return this.createTime;
+		}
+
+		public void setCreateTime(String createTime) {
+			this.createTime = createTime;
+		}
+
+		public String getTaskBizType() {
+			return this.taskBizType;
+		}
+
+		public void setTaskBizType(String taskBizType) {
+			this.taskBizType = taskBizType;
+		}
+
+		public String getTaskCancelStatus() {
+			return this.taskCancelStatus;
+		}
+
+		public void setTaskCancelStatus(String taskCancelStatus) {
+			this.taskCancelStatus = taskCancelStatus;
+		}
+
 		public String getTaskStatus() {
 			return this.taskStatus;
 		}
 
 		public void setTaskStatus(String taskStatus) {
 			this.taskStatus = taskStatus;
+		}
+
+		public String getClientip() {
+			return this.clientip;
+		}
+
+		public void setClientip(String clientip) {
+			this.clientip = clientip;
 		}
 
 		public String getTaskTypeDescription() {
@@ -197,28 +221,12 @@ public class QueryTaskListResponse extends AcsResponse {
 			this.taskNum = taskNum;
 		}
 
-		public String getCreateTime() {
-			return this.createTime;
+		public String getTaskType() {
+			return this.taskType;
 		}
 
-		public void setCreateTime(String createTime) {
-			this.createTime = createTime;
-		}
-
-		public String getClientip() {
-			return this.clientip;
-		}
-
-		public void setClientip(String clientip) {
-			this.clientip = clientip;
-		}
-
-		public String getTaskBizType() {
-			return this.taskBizType;
-		}
-
-		public void setTaskBizType(String taskBizType) {
-			this.taskBizType = taskBizType;
+		public void setTaskType(String taskType) {
+			this.taskType = taskType;
 		}
 
 		public String getTaskResult() {
@@ -227,14 +235,6 @@ public class QueryTaskListResponse extends AcsResponse {
 
 		public void setTaskResult(String taskResult) {
 			this.taskResult = taskResult;
-		}
-
-		public Integer getTaskTypeCode() {
-			return this.taskTypeCode;
-		}
-
-		public void setTaskTypeCode(Integer taskTypeCode) {
-			this.taskTypeCode = taskTypeCode;
 		}
 	}
 

@@ -31,15 +31,29 @@ public class QueryDomainByInstanceIdResponse extends AcsResponse {
 
 	private Long registrationDateLong;
 
+	private String resourceGroupId;
+
+	private String cnnicPrivacyServiceStatus;
+
 	private String realNameStatus;
+
+	private String privacyServiceStatus;
 
 	private Boolean premium;
 
 	private String domainNameVerificationStatus;
 
+	private String remark;
+
 	private Long expirationDateLong;
 
+	private String domainType;
+
 	private String transferOutStatus;
+
+	private String domainGroupName;
+
+	private String registrar;
 
 	private String zhRegistrantOrganization;
 
@@ -55,15 +69,23 @@ public class QueryDomainByInstanceIdResponse extends AcsResponse {
 
 	private String registrantType;
 
+	private String autoRenewEnabled;
+
 	private String registrantUpdatingStatus;
 
 	private String requestId;
+
+	private Integer expirationCurrDateDiff;
 
 	private String domainName;
 
 	private String instanceId;
 
+	private Long domainGroupId;
+
 	private String zhRegistrantName;
+
+	private String expirationDateStatus;
 
 	private String expirationDate;
 
@@ -73,25 +95,9 @@ public class QueryDomainByInstanceIdResponse extends AcsResponse {
 
 	private String updateProhibitionLock;
 
-	private Long domainGroupId;
-
-	private String remark;
-
-	private String domainGroupName;
-
-	private String expirationDateStatus;
-
-	private Integer expirationCurrDateDiff;
-
-	private String domainType;
-
-	private String domainStatus;
-
-	private String resourceGroupId;
-
 	private String domainLifecycleStatus;
 
-	private String privacyServiceStatus;
+	private String domainStatus;
 
 	private List<TagItem> tag;
 
@@ -121,12 +127,36 @@ public class QueryDomainByInstanceIdResponse extends AcsResponse {
 		this.registrationDateLong = registrationDateLong;
 	}
 
+	public String getResourceGroupId() {
+		return this.resourceGroupId;
+	}
+
+	public void setResourceGroupId(String resourceGroupId) {
+		this.resourceGroupId = resourceGroupId;
+	}
+
+	public String getCnnicPrivacyServiceStatus() {
+		return this.cnnicPrivacyServiceStatus;
+	}
+
+	public void setCnnicPrivacyServiceStatus(String cnnicPrivacyServiceStatus) {
+		this.cnnicPrivacyServiceStatus = cnnicPrivacyServiceStatus;
+	}
+
 	public String getRealNameStatus() {
 		return this.realNameStatus;
 	}
 
 	public void setRealNameStatus(String realNameStatus) {
 		this.realNameStatus = realNameStatus;
+	}
+
+	public String getPrivacyServiceStatus() {
+		return this.privacyServiceStatus;
+	}
+
+	public void setPrivacyServiceStatus(String privacyServiceStatus) {
+		this.privacyServiceStatus = privacyServiceStatus;
 	}
 
 	public Boolean getPremium() {
@@ -145,6 +175,14 @@ public class QueryDomainByInstanceIdResponse extends AcsResponse {
 		this.domainNameVerificationStatus = domainNameVerificationStatus;
 	}
 
+	public String getRemark() {
+		return this.remark;
+	}
+
+	public void setRemark(String remark) {
+		this.remark = remark;
+	}
+
 	public Long getExpirationDateLong() {
 		return this.expirationDateLong;
 	}
@@ -153,12 +191,36 @@ public class QueryDomainByInstanceIdResponse extends AcsResponse {
 		this.expirationDateLong = expirationDateLong;
 	}
 
+	public String getDomainType() {
+		return this.domainType;
+	}
+
+	public void setDomainType(String domainType) {
+		this.domainType = domainType;
+	}
+
 	public String getTransferOutStatus() {
 		return this.transferOutStatus;
 	}
 
 	public void setTransferOutStatus(String transferOutStatus) {
 		this.transferOutStatus = transferOutStatus;
+	}
+
+	public String getDomainGroupName() {
+		return this.domainGroupName;
+	}
+
+	public void setDomainGroupName(String domainGroupName) {
+		this.domainGroupName = domainGroupName;
+	}
+
+	public String getRegistrar() {
+		return this.registrar;
+	}
+
+	public void setRegistrar(String registrar) {
+		this.registrar = registrar;
 	}
 
 	public String getZhRegistrantOrganization() {
@@ -217,6 +279,14 @@ public class QueryDomainByInstanceIdResponse extends AcsResponse {
 		this.registrantType = registrantType;
 	}
 
+	public String getAutoRenewEnabled() {
+		return this.autoRenewEnabled;
+	}
+
+	public void setAutoRenewEnabled(String autoRenewEnabled) {
+		this.autoRenewEnabled = autoRenewEnabled;
+	}
+
 	public String getRegistrantUpdatingStatus() {
 		return this.registrantUpdatingStatus;
 	}
@@ -231,6 +301,14 @@ public class QueryDomainByInstanceIdResponse extends AcsResponse {
 
 	public void setRequestId(String requestId) {
 		this.requestId = requestId;
+	}
+
+	public Integer getExpirationCurrDateDiff() {
+		return this.expirationCurrDateDiff;
+	}
+
+	public void setExpirationCurrDateDiff(Integer expirationCurrDateDiff) {
+		this.expirationCurrDateDiff = expirationCurrDateDiff;
 	}
 
 	public String getDomainName() {
@@ -249,12 +327,28 @@ public class QueryDomainByInstanceIdResponse extends AcsResponse {
 		this.instanceId = instanceId;
 	}
 
+	public Long getDomainGroupId() {
+		return this.domainGroupId;
+	}
+
+	public void setDomainGroupId(Long domainGroupId) {
+		this.domainGroupId = domainGroupId;
+	}
+
 	public String getZhRegistrantName() {
 		return this.zhRegistrantName;
 	}
 
 	public void setZhRegistrantName(String zhRegistrantName) {
 		this.zhRegistrantName = zhRegistrantName;
+	}
+
+	public String getExpirationDateStatus() {
+		return this.expirationDateStatus;
+	}
+
+	public void setExpirationDateStatus(String expirationDateStatus) {
+		this.expirationDateStatus = expirationDateStatus;
 	}
 
 	public String getExpirationDate() {
@@ -289,70 +383,6 @@ public class QueryDomainByInstanceIdResponse extends AcsResponse {
 		this.updateProhibitionLock = updateProhibitionLock;
 	}
 
-	public Long getDomainGroupId() {
-		return this.domainGroupId;
-	}
-
-	public void setDomainGroupId(Long domainGroupId) {
-		this.domainGroupId = domainGroupId;
-	}
-
-	public String getRemark() {
-		return this.remark;
-	}
-
-	public void setRemark(String remark) {
-		this.remark = remark;
-	}
-
-	public String getDomainGroupName() {
-		return this.domainGroupName;
-	}
-
-	public void setDomainGroupName(String domainGroupName) {
-		this.domainGroupName = domainGroupName;
-	}
-
-	public String getExpirationDateStatus() {
-		return this.expirationDateStatus;
-	}
-
-	public void setExpirationDateStatus(String expirationDateStatus) {
-		this.expirationDateStatus = expirationDateStatus;
-	}
-
-	public Integer getExpirationCurrDateDiff() {
-		return this.expirationCurrDateDiff;
-	}
-
-	public void setExpirationCurrDateDiff(Integer expirationCurrDateDiff) {
-		this.expirationCurrDateDiff = expirationCurrDateDiff;
-	}
-
-	public String getDomainType() {
-		return this.domainType;
-	}
-
-	public void setDomainType(String domainType) {
-		this.domainType = domainType;
-	}
-
-	public String getDomainStatus() {
-		return this.domainStatus;
-	}
-
-	public void setDomainStatus(String domainStatus) {
-		this.domainStatus = domainStatus;
-	}
-
-	public String getResourceGroupId() {
-		return this.resourceGroupId;
-	}
-
-	public void setResourceGroupId(String resourceGroupId) {
-		this.resourceGroupId = resourceGroupId;
-	}
-
 	public String getDomainLifecycleStatus() {
 		return this.domainLifecycleStatus;
 	}
@@ -361,12 +391,12 @@ public class QueryDomainByInstanceIdResponse extends AcsResponse {
 		this.domainLifecycleStatus = domainLifecycleStatus;
 	}
 
-	public String getPrivacyServiceStatus() {
-		return this.privacyServiceStatus;
+	public String getDomainStatus() {
+		return this.domainStatus;
 	}
 
-	public void setPrivacyServiceStatus(String privacyServiceStatus) {
-		this.privacyServiceStatus = privacyServiceStatus;
+	public void setDomainStatus(String domainStatus) {
+		this.domainStatus = domainStatus;
 	}
 
 	public List<TagItem> getTag() {
@@ -387,17 +417,9 @@ public class QueryDomainByInstanceIdResponse extends AcsResponse {
 
 	public static class TagItem {
 
-		private String key;
-
 		private String value;
 
-		public String getKey() {
-			return this.key;
-		}
-
-		public void setKey(String key) {
-			this.key = key;
-		}
+		private String key;
 
 		public String getValue() {
 			return this.value;
@@ -405,6 +427,14 @@ public class QueryDomainByInstanceIdResponse extends AcsResponse {
 
 		public void setValue(String value) {
 			this.value = value;
+		}
+
+		public String getKey() {
+			return this.key;
+		}
+
+		public void setKey(String key) {
+			this.key = key;
 		}
 	}
 

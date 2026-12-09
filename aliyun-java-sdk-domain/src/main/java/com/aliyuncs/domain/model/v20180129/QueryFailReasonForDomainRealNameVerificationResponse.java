@@ -47,18 +47,18 @@ public class QueryFailReasonForDomainRealNameVerificationResponse extends AcsRes
 
 	public static class FailRecord {
 
-		private String date;
+		private String domainNameVerificationStatus;
 
 		private String failReason;
 
-		private String domainNameVerificationStatus;
+		private String date;
 
-		public String getDate() {
-			return this.date;
+		public String getDomainNameVerificationStatus() {
+			return this.domainNameVerificationStatus;
 		}
 
-		public void setDate(String date) {
-			this.date = date;
+		public void setDomainNameVerificationStatus(String domainNameVerificationStatus) {
+			this.domainNameVerificationStatus = domainNameVerificationStatus;
 		}
 
 		public String getFailReason() {
@@ -69,12 +69,12 @@ public class QueryFailReasonForDomainRealNameVerificationResponse extends AcsRes
 			this.failReason = failReason;
 		}
 
-		public String getDomainNameVerificationStatus() {
-			return this.domainNameVerificationStatus;
+		public String getDate() {
+			return this.date;
 		}
 
-		public void setDomainNameVerificationStatus(String domainNameVerificationStatus) {
-			this.domainNameVerificationStatus = domainNameVerificationStatus;
+		public void setDate(String date) {
+			this.date = date;
 		}
 	}
 

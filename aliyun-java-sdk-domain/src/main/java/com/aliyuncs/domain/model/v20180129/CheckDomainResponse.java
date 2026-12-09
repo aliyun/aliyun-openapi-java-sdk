@@ -107,18 +107,18 @@ public class CheckDomainResponse extends AcsResponse {
 
 	public static class PriceInfo {
 
-		private String action;
+		private Long period;
 
 		private Double money;
 
-		private Long period;
+		private String action;
 
-		public String getAction() {
-			return this.action;
+		public Long getPeriod() {
+			return this.period;
 		}
 
-		public void setAction(String action) {
-			this.action = action;
+		public void setPeriod(Long period) {
+			this.period = period;
 		}
 
 		public Double getMoney() {
@@ -129,12 +129,12 @@ public class CheckDomainResponse extends AcsResponse {
 			this.money = money;
 		}
 
-		public Long getPeriod() {
-			return this.period;
+		public String getAction() {
+			return this.action;
 		}
 
-		public void setPeriod(Long period) {
-			this.period = period;
+		public void setAction(String action) {
+			this.action = action;
 		}
 	}
 

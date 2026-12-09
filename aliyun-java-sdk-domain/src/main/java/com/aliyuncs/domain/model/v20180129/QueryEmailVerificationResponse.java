@@ -28,11 +28,11 @@ public class QueryEmailVerificationResponse extends AcsResponse {
 
 	private String gmtCreate;
 
+	private String confirmIp;
+
 	private String email;
 
 	private String emailVerificationNo;
-
-	private String confirmIp;
 
 	private String requestId;
 
@@ -62,6 +62,14 @@ public class QueryEmailVerificationResponse extends AcsResponse {
 		this.gmtCreate = gmtCreate;
 	}
 
+	public String getConfirmIp() {
+		return this.confirmIp;
+	}
+
+	public void setConfirmIp(String confirmIp) {
+		this.confirmIp = confirmIp;
+	}
+
 	public String getEmail() {
 		return this.email;
 	}
@@ -76,14 +84,6 @@ public class QueryEmailVerificationResponse extends AcsResponse {
 
 	public void setEmailVerificationNo(String emailVerificationNo) {
 		this.emailVerificationNo = emailVerificationNo;
-	}
-
-	public String getConfirmIp() {
-		return this.confirmIp;
-	}
-
-	public void setConfirmIp(String confirmIp) {
-		this.confirmIp = confirmIp;
 	}
 
 	public String getRequestId() {

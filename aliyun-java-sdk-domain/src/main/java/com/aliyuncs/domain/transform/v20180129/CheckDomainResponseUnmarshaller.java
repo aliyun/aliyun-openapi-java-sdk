@@ -37,9 +37,9 @@ public class CheckDomainResponseUnmarshaller {
 		List<PriceInfo> staticPriceInfo = new ArrayList<PriceInfo>();
 		for (int i = 0; i < _ctx.lengthValue("CheckDomainResponse.StaticPriceInfo.Length"); i++) {
 			PriceInfo priceInfo = new PriceInfo();
-			priceInfo.setAction(_ctx.stringValue("CheckDomainResponse.StaticPriceInfo["+ i +"].action"));
-			priceInfo.setMoney(_ctx.doubleValue("CheckDomainResponse.StaticPriceInfo["+ i +"].money"));
 			priceInfo.setPeriod(_ctx.longValue("CheckDomainResponse.StaticPriceInfo["+ i +"].period"));
+			priceInfo.setMoney(_ctx.doubleValue("CheckDomainResponse.StaticPriceInfo["+ i +"].money"));
+			priceInfo.setAction(_ctx.stringValue("CheckDomainResponse.StaticPriceInfo["+ i +"].action"));
 
 			staticPriceInfo.add(priceInfo);
 		}

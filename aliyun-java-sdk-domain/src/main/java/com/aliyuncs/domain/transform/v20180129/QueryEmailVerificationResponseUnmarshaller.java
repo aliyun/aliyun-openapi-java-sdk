@@ -25,9 +25,9 @@ public class QueryEmailVerificationResponseUnmarshaller {
 		queryEmailVerificationResponse.setRequestId(_ctx.stringValue("QueryEmailVerificationResponse.RequestId"));
 		queryEmailVerificationResponse.setVerificationStatus(_ctx.integerValue("QueryEmailVerificationResponse.VerificationStatus"));
 		queryEmailVerificationResponse.setGmtCreate(_ctx.stringValue("QueryEmailVerificationResponse.GmtCreate"));
+		queryEmailVerificationResponse.setConfirmIp(_ctx.stringValue("QueryEmailVerificationResponse.ConfirmIp"));
 		queryEmailVerificationResponse.setEmail(_ctx.stringValue("QueryEmailVerificationResponse.Email"));
 		queryEmailVerificationResponse.setEmailVerificationNo(_ctx.stringValue("QueryEmailVerificationResponse.EmailVerificationNo"));
-		queryEmailVerificationResponse.setConfirmIp(_ctx.stringValue("QueryEmailVerificationResponse.ConfirmIp"));
 		queryEmailVerificationResponse.setUserId(_ctx.stringValue("QueryEmailVerificationResponse.UserId"));
 		queryEmailVerificationResponse.setGmtModified(_ctx.stringValue("QueryEmailVerificationResponse.GmtModified"));
 		queryEmailVerificationResponse.setSendIp(_ctx.stringValue("QueryEmailVerificationResponse.SendIp"));

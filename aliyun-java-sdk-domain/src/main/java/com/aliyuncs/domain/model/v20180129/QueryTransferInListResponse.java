@@ -29,9 +29,9 @@ public class QueryTransferInListResponse extends AcsResponse {
 
 	private Integer currentPageNum;
 
-	private String requestId;
-
 	private Integer pageSize;
+
+	private String requestId;
 
 	private Integer totalPageNum;
 
@@ -57,20 +57,20 @@ public class QueryTransferInListResponse extends AcsResponse {
 		this.currentPageNum = currentPageNum;
 	}
 
-	public String getRequestId() {
-		return this.requestId;
-	}
-
-	public void setRequestId(String requestId) {
-		this.requestId = requestId;
-	}
-
 	public Integer getPageSize() {
 		return this.pageSize;
 	}
 
 	public void setPageSize(Integer pageSize) {
 		this.pageSize = pageSize;
+	}
+
+	public String getRequestId() {
+		return this.requestId;
+	}
+
+	public void setRequestId(String requestId) {
+		this.requestId = requestId;
 	}
 
 	public Integer getTotalPageNum() {
@@ -109,43 +109,43 @@ public class QueryTransferInListResponse extends AcsResponse {
 
 		private Integer status;
 
-		private String userId;
-
-		private String modificationDate;
-
-		private Long transferAuthorizationCodeSubmissionDateLong;
-
-		private Long submissionDateLong;
-
-		private String resultCode;
-
-		private Boolean needMailCheck;
-
-		private Long modificationDateLong;
-
-		private String instanceId;
-
-		private String domainName;
-
-		private Integer progressBarType;
-
-		private String resultMsg;
-
-		private Long resultDateLong;
-
-		private String expirationDate;
+		private String transferAuthorizationCodeSubmissionDate;
 
 		private String email;
 
-		private Boolean whoisMailStatus;
+		private Integer progressBarType;
 
-		private String transferAuthorizationCodeSubmissionDate;
+		private String domainName;
+
+		private String instanceId;
+
+		private Long submissionDateLong;
 
 		private String submissionDate;
 
+		private String simpleTransferInStatus;
+
+		private Long transferAuthorizationCodeSubmissionDateLong;
+
 		private Long expirationDateLong;
 
-		private String simpleTransferInStatus;
+		private String expirationDate;
+
+		private Boolean needMailCheck;
+
+		private String modificationDate;
+
+		private String userId;
+
+		private Long resultDateLong;
+
+		private String resultMsg;
+
+		private Boolean whoisMailStatus;
+
+		private Long modificationDateLong;
+
+		private String resultCode;
 
 		private String resultDate;
 
@@ -157,108 +157,12 @@ public class QueryTransferInListResponse extends AcsResponse {
 			this.status = status;
 		}
 
-		public String getUserId() {
-			return this.userId;
+		public String getTransferAuthorizationCodeSubmissionDate() {
+			return this.transferAuthorizationCodeSubmissionDate;
 		}
 
-		public void setUserId(String userId) {
-			this.userId = userId;
-		}
-
-		public String getModificationDate() {
-			return this.modificationDate;
-		}
-
-		public void setModificationDate(String modificationDate) {
-			this.modificationDate = modificationDate;
-		}
-
-		public Long getTransferAuthorizationCodeSubmissionDateLong() {
-			return this.transferAuthorizationCodeSubmissionDateLong;
-		}
-
-		public void setTransferAuthorizationCodeSubmissionDateLong(Long transferAuthorizationCodeSubmissionDateLong) {
-			this.transferAuthorizationCodeSubmissionDateLong = transferAuthorizationCodeSubmissionDateLong;
-		}
-
-		public Long getSubmissionDateLong() {
-			return this.submissionDateLong;
-		}
-
-		public void setSubmissionDateLong(Long submissionDateLong) {
-			this.submissionDateLong = submissionDateLong;
-		}
-
-		public String getResultCode() {
-			return this.resultCode;
-		}
-
-		public void setResultCode(String resultCode) {
-			this.resultCode = resultCode;
-		}
-
-		public Boolean getNeedMailCheck() {
-			return this.needMailCheck;
-		}
-
-		public void setNeedMailCheck(Boolean needMailCheck) {
-			this.needMailCheck = needMailCheck;
-		}
-
-		public Long getModificationDateLong() {
-			return this.modificationDateLong;
-		}
-
-		public void setModificationDateLong(Long modificationDateLong) {
-			this.modificationDateLong = modificationDateLong;
-		}
-
-		public String getInstanceId() {
-			return this.instanceId;
-		}
-
-		public void setInstanceId(String instanceId) {
-			this.instanceId = instanceId;
-		}
-
-		public String getDomainName() {
-			return this.domainName;
-		}
-
-		public void setDomainName(String domainName) {
-			this.domainName = domainName;
-		}
-
-		public Integer getProgressBarType() {
-			return this.progressBarType;
-		}
-
-		public void setProgressBarType(Integer progressBarType) {
-			this.progressBarType = progressBarType;
-		}
-
-		public String getResultMsg() {
-			return this.resultMsg;
-		}
-
-		public void setResultMsg(String resultMsg) {
-			this.resultMsg = resultMsg;
-		}
-
-		public Long getResultDateLong() {
-			return this.resultDateLong;
-		}
-
-		public void setResultDateLong(Long resultDateLong) {
-			this.resultDateLong = resultDateLong;
-		}
-
-		public String getExpirationDate() {
-			return this.expirationDate;
-		}
-
-		public void setExpirationDate(String expirationDate) {
-			this.expirationDate = expirationDate;
+		public void setTransferAuthorizationCodeSubmissionDate(String transferAuthorizationCodeSubmissionDate) {
+			this.transferAuthorizationCodeSubmissionDate = transferAuthorizationCodeSubmissionDate;
 		}
 
 		public String getEmail() {
@@ -269,20 +173,36 @@ public class QueryTransferInListResponse extends AcsResponse {
 			this.email = email;
 		}
 
-		public Boolean getWhoisMailStatus() {
-			return this.whoisMailStatus;
+		public Integer getProgressBarType() {
+			return this.progressBarType;
 		}
 
-		public void setWhoisMailStatus(Boolean whoisMailStatus) {
-			this.whoisMailStatus = whoisMailStatus;
+		public void setProgressBarType(Integer progressBarType) {
+			this.progressBarType = progressBarType;
 		}
 
-		public String getTransferAuthorizationCodeSubmissionDate() {
-			return this.transferAuthorizationCodeSubmissionDate;
+		public String getDomainName() {
+			return this.domainName;
 		}
 
-		public void setTransferAuthorizationCodeSubmissionDate(String transferAuthorizationCodeSubmissionDate) {
-			this.transferAuthorizationCodeSubmissionDate = transferAuthorizationCodeSubmissionDate;
+		public void setDomainName(String domainName) {
+			this.domainName = domainName;
+		}
+
+		public String getInstanceId() {
+			return this.instanceId;
+		}
+
+		public void setInstanceId(String instanceId) {
+			this.instanceId = instanceId;
+		}
+
+		public Long getSubmissionDateLong() {
+			return this.submissionDateLong;
+		}
+
+		public void setSubmissionDateLong(Long submissionDateLong) {
+			this.submissionDateLong = submissionDateLong;
 		}
 
 		public String getSubmissionDate() {
@@ -293,6 +213,22 @@ public class QueryTransferInListResponse extends AcsResponse {
 			this.submissionDate = submissionDate;
 		}
 
+		public String getSimpleTransferInStatus() {
+			return this.simpleTransferInStatus;
+		}
+
+		public void setSimpleTransferInStatus(String simpleTransferInStatus) {
+			this.simpleTransferInStatus = simpleTransferInStatus;
+		}
+
+		public Long getTransferAuthorizationCodeSubmissionDateLong() {
+			return this.transferAuthorizationCodeSubmissionDateLong;
+		}
+
+		public void setTransferAuthorizationCodeSubmissionDateLong(Long transferAuthorizationCodeSubmissionDateLong) {
+			this.transferAuthorizationCodeSubmissionDateLong = transferAuthorizationCodeSubmissionDateLong;
+		}
+
 		public Long getExpirationDateLong() {
 			return this.expirationDateLong;
 		}
@@ -301,12 +237,76 @@ public class QueryTransferInListResponse extends AcsResponse {
 			this.expirationDateLong = expirationDateLong;
 		}
 
-		public String getSimpleTransferInStatus() {
-			return this.simpleTransferInStatus;
+		public String getExpirationDate() {
+			return this.expirationDate;
 		}
 
-		public void setSimpleTransferInStatus(String simpleTransferInStatus) {
-			this.simpleTransferInStatus = simpleTransferInStatus;
+		public void setExpirationDate(String expirationDate) {
+			this.expirationDate = expirationDate;
+		}
+
+		public Boolean getNeedMailCheck() {
+			return this.needMailCheck;
+		}
+
+		public void setNeedMailCheck(Boolean needMailCheck) {
+			this.needMailCheck = needMailCheck;
+		}
+
+		public String getModificationDate() {
+			return this.modificationDate;
+		}
+
+		public void setModificationDate(String modificationDate) {
+			this.modificationDate = modificationDate;
+		}
+
+		public String getUserId() {
+			return this.userId;
+		}
+
+		public void setUserId(String userId) {
+			this.userId = userId;
+		}
+
+		public Long getResultDateLong() {
+			return this.resultDateLong;
+		}
+
+		public void setResultDateLong(Long resultDateLong) {
+			this.resultDateLong = resultDateLong;
+		}
+
+		public String getResultMsg() {
+			return this.resultMsg;
+		}
+
+		public void setResultMsg(String resultMsg) {
+			this.resultMsg = resultMsg;
+		}
+
+		public Boolean getWhoisMailStatus() {
+			return this.whoisMailStatus;
+		}
+
+		public void setWhoisMailStatus(Boolean whoisMailStatus) {
+			this.whoisMailStatus = whoisMailStatus;
+		}
+
+		public Long getModificationDateLong() {
+			return this.modificationDateLong;
+		}
+
+		public void setModificationDateLong(Long modificationDateLong) {
+			this.modificationDateLong = modificationDateLong;
+		}
+
+		public String getResultCode() {
+			return this.resultCode;
+		}
+
+		public void setResultCode(String resultCode) {
+			this.resultCode = resultCode;
 		}
 
 		public String getResultDate() {

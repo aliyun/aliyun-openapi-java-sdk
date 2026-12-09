@@ -87,31 +87,23 @@ public class QueryTaskInfoHistoryResponse extends AcsResponse {
 
 	public static class TaskInfoHistory {
 
-		private String taskType;
-
 		private String taskNo;
-
-		private Integer taskStatusCode;
-
-		private String taskStatus;
-
-		private String taskTypeDescription;
 
 		private Integer taskNum;
 
+		private Integer taskStatusCode;
+
 		private String createTime;
+
+		private String taskType;
 
 		private Long createTimeLong;
 
+		private String taskStatus;
+
 		private String clientip;
 
-		public String getTaskType() {
-			return this.taskType;
-		}
-
-		public void setTaskType(String taskType) {
-			this.taskType = taskType;
-		}
+		private String taskTypeDescription;
 
 		public String getTaskNo() {
 			return this.taskNo;
@@ -119,30 +111,6 @@ public class QueryTaskInfoHistoryResponse extends AcsResponse {
 
 		public void setTaskNo(String taskNo) {
 			this.taskNo = taskNo;
-		}
-
-		public Integer getTaskStatusCode() {
-			return this.taskStatusCode;
-		}
-
-		public void setTaskStatusCode(Integer taskStatusCode) {
-			this.taskStatusCode = taskStatusCode;
-		}
-
-		public String getTaskStatus() {
-			return this.taskStatus;
-		}
-
-		public void setTaskStatus(String taskStatus) {
-			this.taskStatus = taskStatus;
-		}
-
-		public String getTaskTypeDescription() {
-			return this.taskTypeDescription;
-		}
-
-		public void setTaskTypeDescription(String taskTypeDescription) {
-			this.taskTypeDescription = taskTypeDescription;
 		}
 
 		public Integer getTaskNum() {
@@ -153,12 +121,28 @@ public class QueryTaskInfoHistoryResponse extends AcsResponse {
 			this.taskNum = taskNum;
 		}
 
+		public Integer getTaskStatusCode() {
+			return this.taskStatusCode;
+		}
+
+		public void setTaskStatusCode(Integer taskStatusCode) {
+			this.taskStatusCode = taskStatusCode;
+		}
+
 		public String getCreateTime() {
 			return this.createTime;
 		}
 
 		public void setCreateTime(String createTime) {
 			this.createTime = createTime;
+		}
+
+		public String getTaskType() {
+			return this.taskType;
+		}
+
+		public void setTaskType(String taskType) {
+			this.taskType = taskType;
 		}
 
 		public Long getCreateTimeLong() {
@@ -169,42 +153,50 @@ public class QueryTaskInfoHistoryResponse extends AcsResponse {
 			this.createTimeLong = createTimeLong;
 		}
 
+		public String getTaskStatus() {
+			return this.taskStatus;
+		}
+
+		public void setTaskStatus(String taskStatus) {
+			this.taskStatus = taskStatus;
+		}
+
 		public String getClientip() {
 			return this.clientip;
 		}
 
 		public void setClientip(String clientip) {
 			this.clientip = clientip;
+		}
+
+		public String getTaskTypeDescription() {
+			return this.taskTypeDescription;
+		}
+
+		public void setTaskTypeDescription(String taskTypeDescription) {
+			this.taskTypeDescription = taskTypeDescription;
 		}
 	}
 
 	public static class CurrentPageCursor {
 
-		private String taskType;
-
 		private String taskNo;
-
-		private Integer taskStatusCode;
-
-		private String taskStatus;
-
-		private String taskTypeDescription;
 
 		private Integer taskNum;
 
+		private Integer taskStatusCode;
+
 		private String createTime;
+
+		private String taskType;
 
 		private Long createTimeLong;
 
+		private String taskStatus;
+
 		private String clientip;
 
-		public String getTaskType() {
-			return this.taskType;
-		}
-
-		public void setTaskType(String taskType) {
-			this.taskType = taskType;
-		}
+		private String taskTypeDescription;
 
 		public String getTaskNo() {
 			return this.taskNo;
@@ -212,30 +204,6 @@ public class QueryTaskInfoHistoryResponse extends AcsResponse {
 
 		public void setTaskNo(String taskNo) {
 			this.taskNo = taskNo;
-		}
-
-		public Integer getTaskStatusCode() {
-			return this.taskStatusCode;
-		}
-
-		public void setTaskStatusCode(Integer taskStatusCode) {
-			this.taskStatusCode = taskStatusCode;
-		}
-
-		public String getTaskStatus() {
-			return this.taskStatus;
-		}
-
-		public void setTaskStatus(String taskStatus) {
-			this.taskStatus = taskStatus;
-		}
-
-		public String getTaskTypeDescription() {
-			return this.taskTypeDescription;
-		}
-
-		public void setTaskTypeDescription(String taskTypeDescription) {
-			this.taskTypeDescription = taskTypeDescription;
 		}
 
 		public Integer getTaskNum() {
@@ -246,12 +214,28 @@ public class QueryTaskInfoHistoryResponse extends AcsResponse {
 			this.taskNum = taskNum;
 		}
 
+		public Integer getTaskStatusCode() {
+			return this.taskStatusCode;
+		}
+
+		public void setTaskStatusCode(Integer taskStatusCode) {
+			this.taskStatusCode = taskStatusCode;
+		}
+
 		public String getCreateTime() {
 			return this.createTime;
 		}
 
 		public void setCreateTime(String createTime) {
 			this.createTime = createTime;
+		}
+
+		public String getTaskType() {
+			return this.taskType;
+		}
+
+		public void setTaskType(String taskType) {
+			this.taskType = taskType;
 		}
 
 		public Long getCreateTimeLong() {
@@ -262,42 +246,50 @@ public class QueryTaskInfoHistoryResponse extends AcsResponse {
 			this.createTimeLong = createTimeLong;
 		}
 
+		public String getTaskStatus() {
+			return this.taskStatus;
+		}
+
+		public void setTaskStatus(String taskStatus) {
+			this.taskStatus = taskStatus;
+		}
+
 		public String getClientip() {
 			return this.clientip;
 		}
 
 		public void setClientip(String clientip) {
 			this.clientip = clientip;
+		}
+
+		public String getTaskTypeDescription() {
+			return this.taskTypeDescription;
+		}
+
+		public void setTaskTypeDescription(String taskTypeDescription) {
+			this.taskTypeDescription = taskTypeDescription;
 		}
 	}
 
 	public static class PrePageCursor {
 
-		private String taskType;
-
 		private String taskNo;
-
-		private Integer taskStatusCode;
-
-		private String taskStatus;
-
-		private String taskTypeDescription;
 
 		private Integer taskNum;
 
+		private Integer taskStatusCode;
+
 		private String createTime;
+
+		private String taskType;
 
 		private Long createTimeLong;
 
+		private String taskStatus;
+
 		private String clientip;
 
-		public String getTaskType() {
-			return this.taskType;
-		}
-
-		public void setTaskType(String taskType) {
-			this.taskType = taskType;
-		}
+		private String taskTypeDescription;
 
 		public String getTaskNo() {
 			return this.taskNo;
@@ -305,30 +297,6 @@ public class QueryTaskInfoHistoryResponse extends AcsResponse {
 
 		public void setTaskNo(String taskNo) {
 			this.taskNo = taskNo;
-		}
-
-		public Integer getTaskStatusCode() {
-			return this.taskStatusCode;
-		}
-
-		public void setTaskStatusCode(Integer taskStatusCode) {
-			this.taskStatusCode = taskStatusCode;
-		}
-
-		public String getTaskStatus() {
-			return this.taskStatus;
-		}
-
-		public void setTaskStatus(String taskStatus) {
-			this.taskStatus = taskStatus;
-		}
-
-		public String getTaskTypeDescription() {
-			return this.taskTypeDescription;
-		}
-
-		public void setTaskTypeDescription(String taskTypeDescription) {
-			this.taskTypeDescription = taskTypeDescription;
 		}
 
 		public Integer getTaskNum() {
@@ -339,12 +307,28 @@ public class QueryTaskInfoHistoryResponse extends AcsResponse {
 			this.taskNum = taskNum;
 		}
 
+		public Integer getTaskStatusCode() {
+			return this.taskStatusCode;
+		}
+
+		public void setTaskStatusCode(Integer taskStatusCode) {
+			this.taskStatusCode = taskStatusCode;
+		}
+
 		public String getCreateTime() {
 			return this.createTime;
 		}
 
 		public void setCreateTime(String createTime) {
 			this.createTime = createTime;
+		}
+
+		public String getTaskType() {
+			return this.taskType;
+		}
+
+		public void setTaskType(String taskType) {
+			this.taskType = taskType;
 		}
 
 		public Long getCreateTimeLong() {
@@ -355,42 +339,50 @@ public class QueryTaskInfoHistoryResponse extends AcsResponse {
 			this.createTimeLong = createTimeLong;
 		}
 
+		public String getTaskStatus() {
+			return this.taskStatus;
+		}
+
+		public void setTaskStatus(String taskStatus) {
+			this.taskStatus = taskStatus;
+		}
+
 		public String getClientip() {
 			return this.clientip;
 		}
 
 		public void setClientip(String clientip) {
 			this.clientip = clientip;
+		}
+
+		public String getTaskTypeDescription() {
+			return this.taskTypeDescription;
+		}
+
+		public void setTaskTypeDescription(String taskTypeDescription) {
+			this.taskTypeDescription = taskTypeDescription;
 		}
 	}
 
 	public static class NextPageCursor {
 
-		private String taskType;
-
 		private String taskNo;
-
-		private Integer taskStatusCode;
-
-		private String taskStatus;
-
-		private String taskTypeDescription;
 
 		private Integer taskNum;
 
+		private Integer taskStatusCode;
+
 		private String createTime;
+
+		private String taskType;
 
 		private Long createTimeLong;
 
+		private String taskStatus;
+
 		private String clientip;
 
-		public String getTaskType() {
-			return this.taskType;
-		}
-
-		public void setTaskType(String taskType) {
-			this.taskType = taskType;
-		}
+		private String taskTypeDescription;
 
 		public String getTaskNo() {
 			return this.taskNo;
@@ -398,30 +390,6 @@ public class QueryTaskInfoHistoryResponse extends AcsResponse {
 
 		public void setTaskNo(String taskNo) {
 			this.taskNo = taskNo;
-		}
-
-		public Integer getTaskStatusCode() {
-			return this.taskStatusCode;
-		}
-
-		public void setTaskStatusCode(Integer taskStatusCode) {
-			this.taskStatusCode = taskStatusCode;
-		}
-
-		public String getTaskStatus() {
-			return this.taskStatus;
-		}
-
-		public void setTaskStatus(String taskStatus) {
-			this.taskStatus = taskStatus;
-		}
-
-		public String getTaskTypeDescription() {
-			return this.taskTypeDescription;
-		}
-
-		public void setTaskTypeDescription(String taskTypeDescription) {
-			this.taskTypeDescription = taskTypeDescription;
 		}
 
 		public Integer getTaskNum() {
@@ -432,12 +400,28 @@ public class QueryTaskInfoHistoryResponse extends AcsResponse {
 			this.taskNum = taskNum;
 		}
 
+		public Integer getTaskStatusCode() {
+			return this.taskStatusCode;
+		}
+
+		public void setTaskStatusCode(Integer taskStatusCode) {
+			this.taskStatusCode = taskStatusCode;
+		}
+
 		public String getCreateTime() {
 			return this.createTime;
 		}
 
 		public void setCreateTime(String createTime) {
 			this.createTime = createTime;
+		}
+
+		public String getTaskType() {
+			return this.taskType;
+		}
+
+		public void setTaskType(String taskType) {
+			this.taskType = taskType;
 		}
 
 		public Long getCreateTimeLong() {
@@ -448,12 +432,28 @@ public class QueryTaskInfoHistoryResponse extends AcsResponse {
 			this.createTimeLong = createTimeLong;
 		}
 
+		public String getTaskStatus() {
+			return this.taskStatus;
+		}
+
+		public void setTaskStatus(String taskStatus) {
+			this.taskStatus = taskStatus;
+		}
+
 		public String getClientip() {
 			return this.clientip;
 		}
 
 		public void setClientip(String clientip) {
 			this.clientip = clientip;
+		}
+
+		public String getTaskTypeDescription() {
+			return this.taskTypeDescription;
+		}
+
+		public void setTaskTypeDescription(String taskTypeDescription) {
+			this.taskTypeDescription = taskTypeDescription;
 		}
 	}
 

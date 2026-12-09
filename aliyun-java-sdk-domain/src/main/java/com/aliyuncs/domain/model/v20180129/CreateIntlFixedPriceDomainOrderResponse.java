@@ -46,29 +46,13 @@ public class CreateIntlFixedPriceDomainOrderResponse extends AcsResponse {
 
 	public static class Module {
 
-		private String domain;
-
-		private String orderNo;
-
 		private Long payPrice;
 
 		private String payUrl;
 
-		public String getDomain() {
-			return this.domain;
-		}
+		private String orderNo;
 
-		public void setDomain(String domain) {
-			this.domain = domain;
-		}
-
-		public String getOrderNo() {
-			return this.orderNo;
-		}
-
-		public void setOrderNo(String orderNo) {
-			this.orderNo = orderNo;
-		}
+		private String domain;
 
 		public Long getPayPrice() {
 			return this.payPrice;
@@ -84,6 +68,22 @@ public class CreateIntlFixedPriceDomainOrderResponse extends AcsResponse {
 
 		public void setPayUrl(String payUrl) {
 			this.payUrl = payUrl;
+		}
+
+		public String getOrderNo() {
+			return this.orderNo;
+		}
+
+		public void setOrderNo(String orderNo) {
+			this.orderNo = orderNo;
+		}
+
+		public String getDomain() {
+			return this.domain;
+		}
+
+		public void setDomain(String domain) {
+			this.domain = domain;
 		}
 	}
 

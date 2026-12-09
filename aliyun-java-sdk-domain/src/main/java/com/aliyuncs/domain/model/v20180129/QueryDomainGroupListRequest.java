@@ -25,7 +25,11 @@ import com.aliyuncs.domain.Endpoint;
 public class QueryDomainGroupListRequest extends RpcAcsRequest<QueryDomainGroupListResponse> {
 	   
 
+	private String orderKeyType;
+
 	private Boolean showDeletingGroup;
+
+	private String orderByType;
 
 	private String userClientIp;
 
@@ -33,12 +37,23 @@ public class QueryDomainGroupListRequest extends RpcAcsRequest<QueryDomainGroupL
 
 	private String lang;
 	public QueryDomainGroupListRequest() {
-		super("Domain", "2018-01-29", "QueryDomainGroupList", "domain");
+		super("Domain", "2018-01-29", "QueryDomainGroupList", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointRegional").set(this, Endpoint.endpointRegionalType);
 		} catch (Exception e) {}
+	}
+
+	public String getOrderKeyType() {
+		return this.orderKeyType;
+	}
+
+	public void setOrderKeyType(String orderKeyType) {
+		this.orderKeyType = orderKeyType;
+		if(orderKeyType != null){
+			putQueryParameter("OrderKeyType", orderKeyType);
+		}
 	}
 
 	public Boolean getShowDeletingGroup() {
@@ -49,6 +64,17 @@ public class QueryDomainGroupListRequest extends RpcAcsRequest<QueryDomainGroupL
 		this.showDeletingGroup = showDeletingGroup;
 		if(showDeletingGroup != null){
 			putQueryParameter("ShowDeletingGroup", showDeletingGroup.toString());
+		}
+	}
+
+	public String getOrderByType() {
+		return this.orderByType;
+	}
+
+	public void setOrderByType(String orderByType) {
+		this.orderByType = orderByType;
+		if(orderByType != null){
+			putQueryParameter("OrderByType", orderByType);
 		}
 	}
 

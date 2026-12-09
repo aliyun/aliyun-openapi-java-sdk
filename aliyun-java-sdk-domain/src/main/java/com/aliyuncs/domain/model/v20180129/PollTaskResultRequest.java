@@ -25,39 +25,28 @@ import com.aliyuncs.domain.Endpoint;
 public class PollTaskResultRequest extends RpcAcsRequest<PollTaskResultResponse> {
 	   
 
-	private String domainName;
-
 	private Integer pageNum;
 
 	private Integer taskResultStatus;
+
+	private Integer pageSize;
+
+	private String lang;
+
+	private String domainName;
 
 	private String instanceId;
 
 	private String userClientIp;
 
 	private String taskNo;
-
-	private Integer pageSize;
-
-	private String lang;
 	public PollTaskResultRequest() {
-		super("Domain", "2018-01-29", "PollTaskResult", "domain");
+		super("Domain", "2018-01-29", "PollTaskResult", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointRegional").set(this, Endpoint.endpointRegionalType);
 		} catch (Exception e) {}
-	}
-
-	public String getDomainName() {
-		return this.domainName;
-	}
-
-	public void setDomainName(String domainName) {
-		this.domainName = domainName;
-		if(domainName != null){
-			putQueryParameter("DomainName", domainName);
-		}
 	}
 
 	public Integer getPageNum() {
@@ -79,6 +68,39 @@ public class PollTaskResultRequest extends RpcAcsRequest<PollTaskResultResponse>
 		this.taskResultStatus = taskResultStatus;
 		if(taskResultStatus != null){
 			putQueryParameter("TaskResultStatus", taskResultStatus.toString());
+		}
+	}
+
+	public Integer getPageSize() {
+		return this.pageSize;
+	}
+
+	public void setPageSize(Integer pageSize) {
+		this.pageSize = pageSize;
+		if(pageSize != null){
+			putQueryParameter("PageSize", pageSize.toString());
+		}
+	}
+
+	public String getLang() {
+		return this.lang;
+	}
+
+	public void setLang(String lang) {
+		this.lang = lang;
+		if(lang != null){
+			putQueryParameter("Lang", lang);
+		}
+	}
+
+	public String getDomainName() {
+		return this.domainName;
+	}
+
+	public void setDomainName(String domainName) {
+		this.domainName = domainName;
+		if(domainName != null){
+			putQueryParameter("DomainName", domainName);
 		}
 	}
 
@@ -112,28 +134,6 @@ public class PollTaskResultRequest extends RpcAcsRequest<PollTaskResultResponse>
 		this.taskNo = taskNo;
 		if(taskNo != null){
 			putQueryParameter("TaskNo", taskNo);
-		}
-	}
-
-	public Integer getPageSize() {
-		return this.pageSize;
-	}
-
-	public void setPageSize(Integer pageSize) {
-		this.pageSize = pageSize;
-		if(pageSize != null){
-			putQueryParameter("PageSize", pageSize.toString());
-		}
-	}
-
-	public String getLang() {
-		return this.lang;
-	}
-
-	public void setLang(String lang) {
-		this.lang = lang;
-		if(lang != null){
-			putQueryParameter("Lang", lang);
 		}
 	}
 

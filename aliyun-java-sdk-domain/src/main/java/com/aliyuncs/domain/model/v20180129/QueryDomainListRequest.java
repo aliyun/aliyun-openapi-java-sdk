@@ -52,6 +52,8 @@ public class QueryDomainListRequest extends RpcAcsRequest<QueryDomainListRespons
 
 	private String domainName;
 
+	private String dns;
+
 	private Long startExpirationDate;
 
 	private String domainGroupId;
@@ -60,9 +62,11 @@ public class QueryDomainListRequest extends RpcAcsRequest<QueryDomainListRespons
 
 	private String userClientIp;
 
+	private Boolean autoRenewEnabled;
+
 	private Long startRegistrationDate;
 	public QueryDomainListRequest() {
-		super("Domain", "2018-01-29", "QueryDomainList", "domain");
+		super("Domain", "2018-01-29", "QueryDomainList", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
@@ -216,6 +220,17 @@ public class QueryDomainListRequest extends RpcAcsRequest<QueryDomainListRespons
 		}
 	}
 
+	public String getDns() {
+		return this.dns;
+	}
+
+	public void setDns(String dns) {
+		this.dns = dns;
+		if(dns != null){
+			putQueryParameter("Dns", dns);
+		}
+	}
+
 	public Long getStartExpirationDate() {
 		return this.startExpirationDate;
 	}
@@ -257,6 +272,17 @@ public class QueryDomainListRequest extends RpcAcsRequest<QueryDomainListRespons
 		this.userClientIp = userClientIp;
 		if(userClientIp != null){
 			putQueryParameter("UserClientIp", userClientIp);
+		}
+	}
+
+	public Boolean getAutoRenewEnabled() {
+		return this.autoRenewEnabled;
+	}
+
+	public void setAutoRenewEnabled(Boolean autoRenewEnabled) {
+		this.autoRenewEnabled = autoRenewEnabled;
+		if(autoRenewEnabled != null){
+			putQueryParameter("AutoRenewEnabled", autoRenewEnabled.toString());
 		}
 	}
 

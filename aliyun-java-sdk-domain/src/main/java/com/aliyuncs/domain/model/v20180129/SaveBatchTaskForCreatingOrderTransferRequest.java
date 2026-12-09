@@ -26,9 +26,11 @@ import com.aliyuncs.domain.Endpoint;
 public class SaveBatchTaskForCreatingOrderTransferRequest extends RpcAcsRequest<SaveBatchTaskForCreatingOrderTransferResponse> {
 	   
 
-	private List<OrderTransferParam> orderTransferParams;
-
 	private String couponNo;
+
+	private String lang;
+
+	private List<OrderTransferParam> orderTransferParams;
 
 	private Boolean useCoupon;
 
@@ -36,16 +38,36 @@ public class SaveBatchTaskForCreatingOrderTransferRequest extends RpcAcsRequest<
 
 	private String userClientIp;
 
-	private String lang;
-
 	private Boolean usePromotion;
 	public SaveBatchTaskForCreatingOrderTransferRequest() {
-		super("Domain", "2018-01-29", "SaveBatchTaskForCreatingOrderTransfer", "domain");
+		super("Domain", "2018-01-29", "SaveBatchTaskForCreatingOrderTransfer", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointRegional").set(this, Endpoint.endpointRegionalType);
 		} catch (Exception e) {}
+	}
+
+	public String getCouponNo() {
+		return this.couponNo;
+	}
+
+	public void setCouponNo(String couponNo) {
+		this.couponNo = couponNo;
+		if(couponNo != null){
+			putQueryParameter("CouponNo", couponNo);
+		}
+	}
+
+	public String getLang() {
+		return this.lang;
+	}
+
+	public void setLang(String lang) {
+		this.lang = lang;
+		if(lang != null){
+			putQueryParameter("Lang", lang);
+		}
 	}
 
 	public List<OrderTransferParam> getOrderTransferParams() {
@@ -58,21 +80,10 @@ public class SaveBatchTaskForCreatingOrderTransferRequest extends RpcAcsRequest<
 			for (int depth1 = 0; depth1 < orderTransferParams.size(); depth1++) {
 				putQueryParameter("OrderTransferParam." + (depth1 + 1) + ".PermitPremiumTransfer" , orderTransferParams.get(depth1).getPermitPremiumTransfer());
 				putQueryParameter("OrderTransferParam." + (depth1 + 1) + ".AuthorizationCode" , orderTransferParams.get(depth1).getAuthorizationCode());
-				putQueryParameter("OrderTransferParam." + (depth1 + 1) + ".RegistrantProfileId" , orderTransferParams.get(depth1).getRegistrantProfileId());
 				putQueryParameter("OrderTransferParam." + (depth1 + 1) + ".DomainName" , orderTransferParams.get(depth1).getDomainName());
+				putQueryParameter("OrderTransferParam." + (depth1 + 1) + ".RegistrantProfileId" , orderTransferParams.get(depth1).getRegistrantProfileId());
 			}
 		}	
-	}
-
-	public String getCouponNo() {
-		return this.couponNo;
-	}
-
-	public void setCouponNo(String couponNo) {
-		this.couponNo = couponNo;
-		if(couponNo != null){
-			putQueryParameter("CouponNo", couponNo);
-		}
 	}
 
 	public Boolean getUseCoupon() {
@@ -108,17 +119,6 @@ public class SaveBatchTaskForCreatingOrderTransferRequest extends RpcAcsRequest<
 		}
 	}
 
-	public String getLang() {
-		return this.lang;
-	}
-
-	public void setLang(String lang) {
-		this.lang = lang;
-		if(lang != null){
-			putQueryParameter("Lang", lang);
-		}
-	}
-
 	public Boolean getUsePromotion() {
 		return this.usePromotion;
 	}
@@ -136,9 +136,9 @@ public class SaveBatchTaskForCreatingOrderTransferRequest extends RpcAcsRequest<
 
 		private String authorizationCode;
 
-		private Long registrantProfileId;
-
 		private String domainName;
+
+		private Long registrantProfileId;
 
 		public Boolean getPermitPremiumTransfer() {
 			return this.permitPremiumTransfer;
@@ -156,20 +156,20 @@ public class SaveBatchTaskForCreatingOrderTransferRequest extends RpcAcsRequest<
 			this.authorizationCode = authorizationCode;
 		}
 
-		public Long getRegistrantProfileId() {
-			return this.registrantProfileId;
-		}
-
-		public void setRegistrantProfileId(Long registrantProfileId) {
-			this.registrantProfileId = registrantProfileId;
-		}
-
 		public String getDomainName() {
 			return this.domainName;
 		}
 
 		public void setDomainName(String domainName) {
 			this.domainName = domainName;
+		}
+
+		public Long getRegistrantProfileId() {
+			return this.registrantProfileId;
+		}
+
+		public void setRegistrantProfileId(Long registrantProfileId) {
+			this.registrantProfileId = registrantProfileId;
 		}
 	}
 

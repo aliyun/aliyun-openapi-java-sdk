@@ -28,9 +28,9 @@ public class QueryServerLockResponse extends AcsResponse {
 
 	private String gmtCreate;
 
-	private String requestId;
-
 	private String expireDate;
+
+	private String requestId;
 
 	private String domainName;
 
@@ -62,20 +62,20 @@ public class QueryServerLockResponse extends AcsResponse {
 		this.gmtCreate = gmtCreate;
 	}
 
-	public String getRequestId() {
-		return this.requestId;
-	}
-
-	public void setRequestId(String requestId) {
-		this.requestId = requestId;
-	}
-
 	public String getExpireDate() {
 		return this.expireDate;
 	}
 
 	public void setExpireDate(String expireDate) {
 		this.expireDate = expireDate;
+	}
+
+	public String getRequestId() {
+		return this.requestId;
+	}
+
+	public void setRequestId(String requestId) {
+		this.requestId = requestId;
 	}
 
 	public String getDomainName() {

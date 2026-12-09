@@ -34,7 +34,7 @@ public class QueryDomainRealTimePriceRequest extends RpcAcsRequest<QueryDomainRe
 
 	private String currency;
 	public QueryDomainRealTimePriceRequest() {
-		super("Domain", "2018-01-29", "QueryDomainRealTimePrice", "domain");
+		super("Domain", "2018-01-29", "QueryDomainRealTimePrice", "Domain");
 		setProtocol(ProtocolType.HTTPS);
 		setMethod(MethodType.POST);
 		try {

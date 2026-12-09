@@ -28,13 +28,15 @@ public class SaveBatchTaskForDomainNameProxyServiceRequest extends RpcAcsRequest
 
 	private List<String> domainNames;
 
+	private String serviceType;
+
 	private String userClientIp;
 
 	private String lang;
 
 	private Boolean status;
 	public SaveBatchTaskForDomainNameProxyServiceRequest() {
-		super("Domain", "2018-01-29", "SaveBatchTaskForDomainNameProxyService", "domain");
+		super("Domain", "2018-01-29", "SaveBatchTaskForDomainNameProxyService", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
@@ -53,6 +55,17 @@ public class SaveBatchTaskForDomainNameProxyServiceRequest extends RpcAcsRequest
 				putQueryParameter("DomainName." + (i + 1) , domainNames.get(i));
 			}
 		}	
+	}
+
+	public String getServiceType() {
+		return this.serviceType;
+	}
+
+	public void setServiceType(String serviceType) {
+		this.serviceType = serviceType;
+		if(serviceType != null){
+			putQueryParameter("ServiceType", serviceType);
+		}
 	}
 
 	public String getUserClientIp() {

@@ -23,22 +23,22 @@ public class QueryContactInfoResponseUnmarshaller {
 	public static QueryContactInfoResponse unmarshall(QueryContactInfoResponse queryContactInfoResponse, UnmarshallerContext _ctx) {
 		
 		queryContactInfoResponse.setRequestId(_ctx.stringValue("QueryContactInfoResponse.RequestId"));
-		queryContactInfoResponse.setZhProvince(_ctx.stringValue("QueryContactInfoResponse.ZhProvince"));
 		queryContactInfoResponse.setEmail(_ctx.stringValue("QueryContactInfoResponse.Email"));
-		queryContactInfoResponse.setTelephone(_ctx.stringValue("QueryContactInfoResponse.Telephone"));
+		queryContactInfoResponse.setZhProvince(_ctx.stringValue("QueryContactInfoResponse.ZhProvince"));
 		queryContactInfoResponse.setAddress(_ctx.stringValue("QueryContactInfoResponse.Address"));
+		queryContactInfoResponse.setTelephone(_ctx.stringValue("QueryContactInfoResponse.Telephone"));
 		queryContactInfoResponse.setPostalCode(_ctx.stringValue("QueryContactInfoResponse.PostalCode"));
 		queryContactInfoResponse.setZhRegistrantName(_ctx.stringValue("QueryContactInfoResponse.ZhRegistrantName"));
 		queryContactInfoResponse.setCity(_ctx.stringValue("QueryContactInfoResponse.City"));
 		queryContactInfoResponse.setCreateDate(_ctx.stringValue("QueryContactInfoResponse.CreateDate"));
 		queryContactInfoResponse.setProvince(_ctx.stringValue("QueryContactInfoResponse.Province"));
-		queryContactInfoResponse.setZhCity(_ctx.stringValue("QueryContactInfoResponse.ZhCity"));
 		queryContactInfoResponse.setRegistrantName(_ctx.stringValue("QueryContactInfoResponse.RegistrantName"));
-		queryContactInfoResponse.setZhRegistrantOrganization(_ctx.stringValue("QueryContactInfoResponse.ZhRegistrantOrganization"));
+		queryContactInfoResponse.setZhCity(_ctx.stringValue("QueryContactInfoResponse.ZhCity"));
 		queryContactInfoResponse.setCountry(_ctx.stringValue("QueryContactInfoResponse.Country"));
+		queryContactInfoResponse.setZhRegistrantOrganization(_ctx.stringValue("QueryContactInfoResponse.ZhRegistrantOrganization"));
 		queryContactInfoResponse.setRegistrantOrganization(_ctx.stringValue("QueryContactInfoResponse.RegistrantOrganization"));
-		queryContactInfoResponse.setTelExt(_ctx.stringValue("QueryContactInfoResponse.TelExt"));
 		queryContactInfoResponse.setTelArea(_ctx.stringValue("QueryContactInfoResponse.TelArea"));
+		queryContactInfoResponse.setTelExt(_ctx.stringValue("QueryContactInfoResponse.TelExt"));
 		queryContactInfoResponse.setZhAddress(_ctx.stringValue("QueryContactInfoResponse.ZhAddress"));
 	 
 	 	return queryContactInfoResponse;

@@ -32,8 +32,8 @@ public class BatchFuzzyMatchDomainSensitiveWordResponseUnmarshaller {
 		List<SensitiveWordMatchResult> sensitiveWordMatchResultList = new ArrayList<SensitiveWordMatchResult>();
 		for (int i = 0; i < _ctx.lengthValue("BatchFuzzyMatchDomainSensitiveWordResponse.SensitiveWordMatchResultList.Length"); i++) {
 			SensitiveWordMatchResult sensitiveWordMatchResult = new SensitiveWordMatchResult();
-			sensitiveWordMatchResult.setKeyword(_ctx.stringValue("BatchFuzzyMatchDomainSensitiveWordResponse.SensitiveWordMatchResultList["+ i +"].Keyword"));
 			sensitiveWordMatchResult.setExist(_ctx.booleanValue("BatchFuzzyMatchDomainSensitiveWordResponse.SensitiveWordMatchResultList["+ i +"].Exist"));
+			sensitiveWordMatchResult.setKeyword(_ctx.stringValue("BatchFuzzyMatchDomainSensitiveWordResponse.SensitiveWordMatchResultList["+ i +"].Keyword"));
 
 			List<MatchedSensitiveWord> matchedSentiveWords = new ArrayList<MatchedSensitiveWord>();
 			for (int j = 0; j < _ctx.lengthValue("BatchFuzzyMatchDomainSensitiveWordResponse.SensitiveWordMatchResultList["+ i +"].MatchedSentiveWords.Length"); j++) {

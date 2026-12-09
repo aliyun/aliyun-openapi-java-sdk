@@ -28,7 +28,7 @@ public class GetIntlFixPriceDomainListUrlRequest extends RpcAcsRequest<GetIntlFi
 
 	private String listDate;
 	public GetIntlFixPriceDomainListUrlRequest() {
-		super("Domain", "2018-01-29", "GetIntlFixPriceDomainListUrl", "domain");
+		super("Domain", "2018-01-29", "GetIntlFixPriceDomainListUrl", "Domain");
 		setProtocol(ProtocolType.HTTPS);
 		setMethod(MethodType.POST);
 		try {

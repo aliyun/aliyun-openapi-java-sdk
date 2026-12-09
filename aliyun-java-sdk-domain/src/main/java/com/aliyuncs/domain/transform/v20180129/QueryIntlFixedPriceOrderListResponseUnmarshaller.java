@@ -30,22 +30,22 @@ public class QueryIntlFixedPriceOrderListResponseUnmarshaller {
 		queryIntlFixedPriceOrderListResponse.setRequestId(_ctx.stringValue("QueryIntlFixedPriceOrderListResponse.RequestId"));
 
 		Module module = new Module();
-		module.setTotalItemNum(_ctx.integerValue("QueryIntlFixedPriceOrderListResponse.Module.TotalItemNum"));
 		module.setCurrentPageNum(_ctx.integerValue("QueryIntlFixedPriceOrderListResponse.Module.CurrentPageNum"));
 		module.setPageSize(_ctx.integerValue("QueryIntlFixedPriceOrderListResponse.Module.PageSize"));
 		module.setTotalPageNum(_ctx.integerValue("QueryIntlFixedPriceOrderListResponse.Module.TotalPageNum"));
+		module.setTotalItemNum(_ctx.integerValue("QueryIntlFixedPriceOrderListResponse.Module.TotalItemNum"));
 
 		List<OrderList> data = new ArrayList<OrderList>();
 		for (int i = 0; i < _ctx.lengthValue("QueryIntlFixedPriceOrderListResponse.Module.Data.Length"); i++) {
 			OrderList orderList = new OrderList();
-			orderList.setOrderType(_ctx.integerValue("QueryIntlFixedPriceOrderListResponse.Module.Data["+ i +"].OrderType"));
-			orderList.setBizId(_ctx.stringValue("QueryIntlFixedPriceOrderListResponse.Module.Data["+ i +"].BizId"));
-			orderList.setUserId(_ctx.stringValue("QueryIntlFixedPriceOrderListResponse.Module.Data["+ i +"].UserId"));
 			orderList.setStatus(_ctx.integerValue("QueryIntlFixedPriceOrderListResponse.Module.Data["+ i +"].Status"));
+			orderList.setOrderType(_ctx.integerValue("QueryIntlFixedPriceOrderListResponse.Module.Data["+ i +"].OrderType"));
 			orderList.setPrice(_ctx.longValue("QueryIntlFixedPriceOrderListResponse.Module.Data["+ i +"].Price"));
-			orderList.setDomain(_ctx.stringValue("QueryIntlFixedPriceOrderListResponse.Module.Data["+ i +"].Domain"));
+			orderList.setUserId(_ctx.stringValue("QueryIntlFixedPriceOrderListResponse.Module.Data["+ i +"].UserId"));
 			orderList.setCreateTime(_ctx.longValue("QueryIntlFixedPriceOrderListResponse.Module.Data["+ i +"].CreateTime"));
 			orderList.setUpdateTime(_ctx.longValue("QueryIntlFixedPriceOrderListResponse.Module.Data["+ i +"].UpdateTime"));
+			orderList.setDomain(_ctx.stringValue("QueryIntlFixedPriceOrderListResponse.Module.Data["+ i +"].Domain"));
+			orderList.setBizId(_ctx.stringValue("QueryIntlFixedPriceOrderListResponse.Module.Data["+ i +"].BizId"));
 
 			data.add(orderList);
 		}

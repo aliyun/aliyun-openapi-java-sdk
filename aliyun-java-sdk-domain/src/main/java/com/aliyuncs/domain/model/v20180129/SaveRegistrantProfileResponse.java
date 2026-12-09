@@ -24,17 +24,9 @@ import com.aliyuncs.transform.UnmarshallerContext;
  */
 public class SaveRegistrantProfileResponse extends AcsResponse {
 
-	private Long registrantProfileId;
-
 	private String requestId;
 
-	public Long getRegistrantProfileId() {
-		return this.registrantProfileId;
-	}
-
-	public void setRegistrantProfileId(Long registrantProfileId) {
-		this.registrantProfileId = registrantProfileId;
-	}
+	private Long registrantProfileId;
 
 	public String getRequestId() {
 		return this.requestId;
@@ -42,6 +34,14 @@ public class SaveRegistrantProfileResponse extends AcsResponse {
 
 	public void setRequestId(String requestId) {
 		this.requestId = requestId;
+	}
+
+	public Long getRegistrantProfileId() {
+		return this.registrantProfileId;
+	}
+
+	public void setRegistrantProfileId(Long registrantProfileId) {
+		this.registrantProfileId = registrantProfileId;
 	}
 
 	@Override

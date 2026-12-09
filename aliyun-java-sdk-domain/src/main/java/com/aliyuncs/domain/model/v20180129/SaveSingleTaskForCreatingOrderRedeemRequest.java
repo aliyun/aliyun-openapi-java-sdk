@@ -25,39 +25,28 @@ import com.aliyuncs.domain.Endpoint;
 public class SaveSingleTaskForCreatingOrderRedeemRequest extends RpcAcsRequest<SaveSingleTaskForCreatingOrderRedeemResponse> {
 	   
 
-	private String domainName;
-
 	private String couponNo;
+
+	private Long currentExpirationDate;
+
+	private String lang;
+
+	private String domainName;
 
 	private Boolean useCoupon;
 
 	private String promotionNo;
 
-	private Long currentExpirationDate;
-
 	private String userClientIp;
-
-	private String lang;
 
 	private Boolean usePromotion;
 	public SaveSingleTaskForCreatingOrderRedeemRequest() {
-		super("Domain", "2018-01-29", "SaveSingleTaskForCreatingOrderRedeem", "domain");
+		super("Domain", "2018-01-29", "SaveSingleTaskForCreatingOrderRedeem", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointRegional").set(this, Endpoint.endpointRegionalType);
 		} catch (Exception e) {}
-	}
-
-	public String getDomainName() {
-		return this.domainName;
-	}
-
-	public void setDomainName(String domainName) {
-		this.domainName = domainName;
-		if(domainName != null){
-			putQueryParameter("DomainName", domainName);
-		}
 	}
 
 	public String getCouponNo() {
@@ -68,6 +57,39 @@ public class SaveSingleTaskForCreatingOrderRedeemRequest extends RpcAcsRequest<S
 		this.couponNo = couponNo;
 		if(couponNo != null){
 			putQueryParameter("CouponNo", couponNo);
+		}
+	}
+
+	public Long getCurrentExpirationDate() {
+		return this.currentExpirationDate;
+	}
+
+	public void setCurrentExpirationDate(Long currentExpirationDate) {
+		this.currentExpirationDate = currentExpirationDate;
+		if(currentExpirationDate != null){
+			putQueryParameter("CurrentExpirationDate", currentExpirationDate.toString());
+		}
+	}
+
+	public String getLang() {
+		return this.lang;
+	}
+
+	public void setLang(String lang) {
+		this.lang = lang;
+		if(lang != null){
+			putQueryParameter("Lang", lang);
+		}
+	}
+
+	public String getDomainName() {
+		return this.domainName;
+	}
+
+	public void setDomainName(String domainName) {
+		this.domainName = domainName;
+		if(domainName != null){
+			putQueryParameter("DomainName", domainName);
 		}
 	}
 
@@ -93,17 +115,6 @@ public class SaveSingleTaskForCreatingOrderRedeemRequest extends RpcAcsRequest<S
 		}
 	}
 
-	public Long getCurrentExpirationDate() {
-		return this.currentExpirationDate;
-	}
-
-	public void setCurrentExpirationDate(Long currentExpirationDate) {
-		this.currentExpirationDate = currentExpirationDate;
-		if(currentExpirationDate != null){
-			putQueryParameter("CurrentExpirationDate", currentExpirationDate.toString());
-		}
-	}
-
 	public String getUserClientIp() {
 		return this.userClientIp;
 	}
@@ -112,17 +123,6 @@ public class SaveSingleTaskForCreatingOrderRedeemRequest extends RpcAcsRequest<S
 		this.userClientIp = userClientIp;
 		if(userClientIp != null){
 			putQueryParameter("UserClientIp", userClientIp);
-		}
-	}
-
-	public String getLang() {
-		return this.lang;
-	}
-
-	public void setLang(String lang) {
-		this.lang = lang;
-		if(lang != null){
-			putQueryParameter("Lang", lang);
 		}
 	}
 

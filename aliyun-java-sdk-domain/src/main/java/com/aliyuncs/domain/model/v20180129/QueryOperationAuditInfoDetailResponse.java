@@ -28,9 +28,9 @@ public class QueryOperationAuditInfoDetailResponse extends AcsResponse {
 
 	private Integer auditStatus;
 
-	private String requestId;
-
 	private String businessName;
+
+	private String requestId;
 
 	private Integer auditType;
 
@@ -60,20 +60,20 @@ public class QueryOperationAuditInfoDetailResponse extends AcsResponse {
 		this.auditStatus = auditStatus;
 	}
 
-	public String getRequestId() {
-		return this.requestId;
-	}
-
-	public void setRequestId(String requestId) {
-		this.requestId = requestId;
-	}
-
 	public String getBusinessName() {
 		return this.businessName;
 	}
 
 	public void setBusinessName(String businessName) {
 		this.businessName = businessName;
+	}
+
+	public String getRequestId() {
+		return this.requestId;
+	}
+
+	public void setRequestId(String requestId) {
+		this.requestId = requestId;
 	}
 
 	public Integer getAuditType() {

@@ -26,10 +26,10 @@ public class CreateIntlFixedPriceDomainOrderResponseUnmarshaller {
 		createIntlFixedPriceDomainOrderResponse.setRequestId(_ctx.stringValue("CreateIntlFixedPriceDomainOrderResponse.RequestId"));
 
 		Module module = new Module();
-		module.setDomain(_ctx.stringValue("CreateIntlFixedPriceDomainOrderResponse.Module.Domain"));
-		module.setOrderNo(_ctx.stringValue("CreateIntlFixedPriceDomainOrderResponse.Module.OrderNo"));
 		module.setPayPrice(_ctx.longValue("CreateIntlFixedPriceDomainOrderResponse.Module.PayPrice"));
 		module.setPayUrl(_ctx.stringValue("CreateIntlFixedPriceDomainOrderResponse.Module.PayUrl"));
+		module.setOrderNo(_ctx.stringValue("CreateIntlFixedPriceDomainOrderResponse.Module.OrderNo"));
+		module.setDomain(_ctx.stringValue("CreateIntlFixedPriceDomainOrderResponse.Module.Domain"));
 		createIntlFixedPriceDomainOrderResponse.setModule(module);
 	 
 	 	return createIntlFixedPriceDomainOrderResponse;

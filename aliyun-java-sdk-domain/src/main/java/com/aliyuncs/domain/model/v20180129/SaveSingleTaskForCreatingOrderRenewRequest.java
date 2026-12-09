@@ -39,11 +39,13 @@ public class SaveSingleTaskForCreatingOrderRenewRequest extends RpcAcsRequest<Sa
 
 	private String promotionNo;
 
+	private Boolean permitPremiumRenew;
+
 	private String userClientIp;
 
 	private Boolean usePromotion;
 	public SaveSingleTaskForCreatingOrderRenewRequest() {
-		super("Domain", "2018-01-29", "SaveSingleTaskForCreatingOrderRenew", "domain");
+		super("Domain", "2018-01-29", "SaveSingleTaskForCreatingOrderRenew", "Domain");
 		setMethod(MethodType.POST);
 		try {
 			com.aliyuncs.AcsRequest.class.getDeclaredField("productEndpointMap").set(this, Endpoint.endpointMap);
@@ -125,6 +127,17 @@ public class SaveSingleTaskForCreatingOrderRenewRequest extends RpcAcsRequest<Sa
 		this.promotionNo = promotionNo;
 		if(promotionNo != null){
 			putQueryParameter("PromotionNo", promotionNo);
+		}
+	}
+
+	public Boolean getPermitPremiumRenew() {
+		return this.permitPremiumRenew;
+	}
+
+	public void setPermitPremiumRenew(Boolean permitPremiumRenew) {
+		this.permitPremiumRenew = permitPremiumRenew;
+		if(permitPremiumRenew != null){
+			putQueryParameter("PermitPremiumRenew", permitPremiumRenew.toString());
 		}
 	}
 

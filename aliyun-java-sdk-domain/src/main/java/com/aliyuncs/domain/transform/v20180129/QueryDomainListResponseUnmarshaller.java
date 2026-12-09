@@ -38,33 +38,40 @@ public class QueryDomainListResponseUnmarshaller {
 		List<Domain> data = new ArrayList<Domain>();
 		for (int i = 0; i < _ctx.lengthValue("QueryDomainListResponse.Data.Length"); i++) {
 			Domain domain = new Domain();
-			domain.setDomainAuditStatus(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainAuditStatus"));
-			domain.setDomainGroupId(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainGroupId"));
-			domain.setRemark(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].Remark"));
-			domain.setDomainGroupName(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainGroupName"));
-			domain.setRegistrationDate(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].RegistrationDate"));
-			domain.setInstanceId(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].InstanceId"));
-			domain.setDomainName(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainName"));
-			domain.setExpirationDateStatus(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].ExpirationDateStatus"));
-			domain.setExpirationDate(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].ExpirationDate"));
+			domain.setAutoRenewEnabled(_ctx.booleanValue("QueryDomainListResponse.Data["+ i +"].AutoRenewEnabled"));
 			domain.setRegistrantType(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].RegistrantType"));
-			domain.setExpirationDateLong(_ctx.longValue("QueryDomainListResponse.Data["+ i +"].ExpirationDateLong"));
 			domain.setExpirationCurrDateDiff(_ctx.integerValue("QueryDomainListResponse.Data["+ i +"].ExpirationCurrDateDiff"));
-			domain.setPremium(_ctx.booleanValue("QueryDomainListResponse.Data["+ i +"].Premium"));
+			domain.setRegistrationDate(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].RegistrationDate"));
 			domain.setRegistrationDateLong(_ctx.longValue("QueryDomainListResponse.Data["+ i +"].RegistrationDateLong"));
-			domain.setProductId(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].ProductId"));
-			domain.setDomainStatus(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainStatus"));
-			domain.setDomainType(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainType"));
 			domain.setResourceGroupId(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].ResourceGroupId"));
+			domain.setDomainName(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainName"));
+			domain.setInstanceId(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].InstanceId"));
+			domain.setDomainGroupId(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainGroupId"));
+			domain.setPremium(_ctx.booleanValue("QueryDomainListResponse.Data["+ i +"].Premium"));
+			domain.setProductId(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].ProductId"));
+			domain.setDomainAuditStatus(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainAuditStatus"));
 			domain.setCcompany(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].Ccompany"));
-			domain.setChgholderStatus(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].ChgholderStatus"));
+			domain.setRemark(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].Remark"));
+			domain.setExpirationDateLong(_ctx.longValue("QueryDomainListResponse.Data["+ i +"].ExpirationDateLong"));
+			domain.setDomainType(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainType"));
+			domain.setExpirationDateStatus(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].ExpirationDateStatus"));
+			domain.setDomainGroupName(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainGroupName"));
+			domain.setExpirationDate(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].ExpirationDate"));
 			domain.setRegistrar(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].Registrar"));
+			domain.setChgholderStatus(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].ChgholderStatus"));
+			domain.setDomainStatus(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DomainStatus"));
+
+			List<String> dnsList = new ArrayList<String>();
+			for (int j = 0; j < _ctx.lengthValue("QueryDomainListResponse.Data["+ i +"].DnsList.Length"); j++) {
+				dnsList.add(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].DnsList["+ j +"]"));
+			}
+			domain.setDnsList(dnsList);
 
 			List<TagItem> tag = new ArrayList<TagItem>();
 			for (int j = 0; j < _ctx.lengthValue("QueryDomainListResponse.Data["+ i +"].Tag.Length"); j++) {
 				TagItem tagItem = new TagItem();
-				tagItem.setKey(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].Tag["+ j +"].Key"));
 				tagItem.setValue(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].Tag["+ j +"].Value"));
+				tagItem.setKey(_ctx.stringValue("QueryDomainListResponse.Data["+ i +"].Tag["+ j +"].Key"));
 
 				tag.add(tagItem);
 			}
