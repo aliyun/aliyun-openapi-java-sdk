@@ -43,13 +43,14 @@ public class CoreTest extends BaseTest {
     @Test
     public void basicRpcStsTokenConnectionsTest() throws ClientException {
         DefaultAcsClient client = this.createDefaultAcsClient();
-        GetCallerIdentityResponse identity = client.getAcsResponse(new GetCallerIdentityRequest());
+        GetCallerIdentityRequest request = new GetCallerIdentityRequest();
+        request.setSysProtocol(ProtocolType.HTTPS);
+        GetCallerIdentityResponse identity = client.getAcsResponse(request);
+        // Exercise RPC authentication with the STS triplet without requiring product-resource permissions.
+        Assert.assertNotNull(identity);
         Assert.assertEquals("AssumedRoleUser", identity.getIdentityType());
         Assert.assertTrue(identity.getArn().endsWith("/alice_test"));
-        DescribeInstancesRequest request = new DescribeInstancesRequest();
-        DescribeInstancesResponse response = client.getAcsResponse(request);
-        Assert.assertNotNull(response);
-        Assert.assertTrue(0 <= response.getTotalCount());
+        Assert.assertNotNull(identity.getRequestId());
     }
 
     @Test
