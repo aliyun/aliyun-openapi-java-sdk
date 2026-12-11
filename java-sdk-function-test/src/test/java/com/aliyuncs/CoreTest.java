@@ -6,6 +6,8 @@ import com.aliyuncs.exceptions.ClientException;
 import com.aliyuncs.http.MethodType;
 import com.aliyuncs.http.ProtocolType;
 import com.aliyuncs.http.clients.ApacheHttpClient;
+import com.aliyuncs.sts.model.v20150401.GetCallerIdentityRequest;
+import com.aliyuncs.sts.model.v20150401.GetCallerIdentityResponse;
 import org.junit.Assert;
 import org.junit.Ignore;
 import org.junit.Test;
@@ -41,10 +43,14 @@ public class CoreTest extends BaseTest {
     @Test
     public void basicRpcStsTokenConnectionsTest() throws ClientException {
         DefaultAcsClient client = this.createDefaultAcsClient();
-        DescribeInstancesRequest request = new DescribeInstancesRequest();
-        DescribeInstancesResponse response = client.getAcsResponse(request);
-        Assert.assertNotNull(response);
-        Assert.assertTrue(0 <= response.getTotalCount());
+        GetCallerIdentityRequest request = new GetCallerIdentityRequest();
+        request.setSysProtocol(ProtocolType.HTTPS);
+        GetCallerIdentityResponse identity = client.getAcsResponse(request);
+        // Exercise RPC authentication with the STS triplet without requiring product-resource permissions.
+        Assert.assertNotNull(identity);
+        Assert.assertEquals("AssumedRoleUser", identity.getIdentityType());
+        Assert.assertTrue(identity.getArn().endsWith("/alice_test"));
+        Assert.assertNotNull(identity.getRequestId());
     }
 
     @Test

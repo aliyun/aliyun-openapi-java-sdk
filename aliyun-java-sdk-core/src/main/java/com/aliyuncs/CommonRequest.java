@@ -38,6 +38,7 @@ public class CommonRequest {
 
     private SignatureVersion signatureVersion;
     private SignatureAlgorithm signatureAlgorithm;
+    private String endpointSuffix;
     private RetryPolicy retryPolicy = null;
 
     @SuppressWarnings("rawtypes")
@@ -66,6 +67,7 @@ public class CommonRequest {
     @SuppressWarnings("rawtypes")
     private void fillParams(AcsRequest request) {
         request.putHeaderParameter("x-sdk-invoke-type", "common");
+        request.setSysEndpointSuffix(endpointSuffix);
 
         if (version != null) {
             request.setSysVersion(version);
@@ -531,6 +533,14 @@ public class CommonRequest {
 
     public void setSysSignatureAlgorithm(SignatureAlgorithm signatureAlgorithm) {
         this.signatureAlgorithm = signatureAlgorithm;
+    }
+
+    public String getSysEndpointSuffix() {
+        return endpointSuffix;
+    }
+
+    public void setSysEndpointSuffix(String endpointSuffix) {
+        this.endpointSuffix = endpointSuffix;
     }
 
     public RetryPolicy getSysRetryPolicy() {
