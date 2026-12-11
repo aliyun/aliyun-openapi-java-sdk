@@ -113,6 +113,70 @@ public class V4RequestTest {
     }
 
     @Test
+    public void invalidProductOrSignerIsRejectedBeforeSigning() throws Exception {
+        CommonRequest missingProduct = request(false, MethodType.GET);
+        missingProduct.setSysProduct(null);
+        try {
+            sign(missingProduct.buildRequest(), CREDENTIALS);
+            Assert.fail("V4 requires a product code");
+        } catch (IllegalArgumentException expected) {
+            Assert.assertTrue(expected.getMessage().contains("requires the request product code"));
+        }
+        AcsRequest<?> request = request(false, MethodType.GET).buildRequest();
+        try {
+            request.signRequest(Signer.getSigner(CREDENTIALS, SignatureVersion.V3, SignatureAlgorithm.ACS3_HMAC_SHA256),
+                    CREDENTIALS, FormatType.JSON, request.getSysProductDomain());
+            Assert.fail("V3 signer must not be accepted for V4");
+        } catch (IllegalArgumentException expected) {
+            Assert.assertTrue(expected.getMessage().contains("requires a V4 HMAC signer"));
+        }
+    }
+
+    @Test
+    public void absentSignerOrCredentialsDoesNotEmitAuthorization() throws Exception {
+        for (boolean noSigner : new boolean[]{false, true}) {
+            AcsRequest<?> request = request(false, MethodType.GET).buildRequest();
+            HttpRequest signed = request.signRequest(noSigner ? null : Signer.getSigner(CREDENTIALS, SignatureVersion.V4, null),
+                    noSigner ? CREDENTIALS : null, null, request.getSysProductDomain());
+            Assert.assertNull(signed.getHeaderValue("Authorization"));
+            Assert.assertNull(signed.getSysStrToSign());
+            Assert.assertEquals("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                    signed.getHeaderValue("x-acs-content-sha256"));
+        }
+    }
+
+    @Test
+    public void businessRegionParametersKeepTheirLocationAndSigningRegionIsIndependent() throws Exception {
+        CommonRequest queryRegion = request(false, MethodType.GET);
+        queryRegion.setSysRegionId("signing-region");
+        queryRegion.putQueryParameter("RegionId", "business-region");
+        HttpRequest querySigned = sign(queryRegion.buildRequest(), CREDENTIALS);
+        Assert.assertTrue(querySigned.getSysUrl().contains("RegionId=business-region"));
+        Assert.assertTrue(querySigned.getHeaderValue("Authorization").contains("/signing-region/Ecs/"));
+
+        CommonRequest bodyRegion = request(false, MethodType.POST);
+        bodyRegion.setSysRegionId("signing-region");
+        bodyRegion.putBodyParameter("RegionId", "business-region");
+        HttpRequest bodySigned = sign(bodyRegion.buildRequest(), CREDENTIALS);
+        Assert.assertFalse(bodySigned.getSysUrl().contains("RegionId="));
+        Assert.assertEquals("RegionId=business-region", bodySigned.getHttpContentString());
+        Assert.assertTrue(bodySigned.getHeaderValue("Authorization").contains("/signing-region/Ecs/"));
+    }
+
+    @Test
+    public void callerHeaderOverridesSurviveCredentialRotationAndNullTokenIsOmitted() throws Exception {
+        AcsRequest<?> request = request(false, MethodType.GET).buildRequest();
+        sign(request, new BasicSessionCredentials("session-key", "session-secret", "old-token"));
+        request.putHeaderParameter("x-acs-security-token", "caller-token");
+        HttpRequest basic = sign(request, CREDENTIALS);
+        Assert.assertEquals("caller-token", basic.getHeaderValue("x-acs-security-token"));
+        Assert.assertNull(basic.getHeaderValue("x-acs-accesskey-id"));
+        HttpRequest noToken = sign(request, new BasicSessionCredentials("new-session-key", "session-secret", null));
+        Assert.assertNull(noToken.getHeaderValue("x-acs-security-token"));
+        Assert.assertEquals("new-session-key", noToken.getHeaderValue("x-acs-accesskey-id"));
+    }
+
+    @Test
     public void sessionTokenRotationUsesCurrentCredentialAndPayload() throws Exception {
         CommonRequest common = request(false, MethodType.POST);
         common.setSysSignatureAlgorithm(SignatureAlgorithm.ACS4_HMAC_SHA256);
@@ -155,6 +219,7 @@ public class V4RequestTest {
         CommonRequest common = request(false, MethodType.GET);
         common.setSysRegionId(null);
         common.setSysEndpointSuffix("example.test");
+        Assert.assertEquals("example.test", common.getSysEndpointSuffix());
         common.setSysDomain("ecs-vpc.test-region-1.example.test:443");
         Assert.assertEquals("example.test", common.buildRequest().getSysEndpointSuffix());
         HttpRequest signed = sign(common.buildRequest(), CREDENTIALS);
@@ -214,6 +279,18 @@ public class V4RequestTest {
             common.setSysSignatureAlgorithm(SignatureAlgorithm.ACS4_HMAC_SHA256);
             client.getCommonResponse(common);
             verify(transport).syncInvoke(captor.capture());
+            Assert.assertTrue(captor.getValue().getHeaderValue("Authorization").startsWith("ACS4-HMAC-SHA256 "));
+
+            reset(transport);
+            when(transport.syncInvoke(any(HttpRequest.class))).thenReturn(response);
+            client.setSignatureVersion(SignatureVersion.V4);
+            client.setSignatureAlgorithm(SignatureAlgorithm.ACS4_HMAC_SHA256);
+            Assert.assertEquals(SignatureAlgorithm.ACS4_HMAC_SHA256, client.getSignatureAlgorithm());
+            common = request(false, MethodType.GET);
+            common.setSysEndpointSuffix("request.example.test");
+            client.getCommonResponse(common);
+            verify(transport).syncInvoke(captor.capture());
+            Assert.assertEquals("request.example.test", ((AcsRequest<?>) captor.getValue()).getSysEndpointSuffix());
             Assert.assertTrue(captor.getValue().getHeaderValue("Authorization").startsWith("ACS4-HMAC-SHA256 "));
         } finally {
             client.shutdown();

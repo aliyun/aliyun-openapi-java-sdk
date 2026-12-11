@@ -102,6 +102,22 @@ public class V4SignatureComposerTest {
     }
 
     @Test
+    public void nullQueryAndRepeatedHostFollowCanonicalizationRules() throws Exception {
+        Map<String, String> headers = new LinkedHashMap<String, String>();
+        headers.put("Host", "old.example.test");
+        headers.put("host", "request.example.test");
+        headers.put("x-acs-date", "2024-01-02T03:04:05Z");
+        String canonical = V4SignatureComposer.composeStringToSign(MethodType.GET, "/", null, headers, "payload");
+        Assert.assertEquals("GET\n/\n\nhost:request.example.test\nx-acs-date:2024-01-02T03:04:05Z\n\nhost;x-acs-date\npayload", canonical);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void hostWithoutSigningDateIsRejected() throws Exception {
+        V4SignatureComposer.composeStringToSign(MethodType.GET, "/", null,
+                Collections.singletonMap("host", "request.example.test"), "payload");
+    }
+
+    @Test
     public void factoryUsesV4DefaultAndRejectsUnsupportedAlgorithms() {
         BasicCredentials credentials = new BasicCredentials("test-key-id", "test-secret");
         Assert.assertEquals("ACS4-HMAC-SHA256", Signer.getSigner(credentials, SignatureVersion.V4, null).getSignerName());
