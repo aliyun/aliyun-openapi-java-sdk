@@ -1,0 +1,37 @@
+{
+  "provenance": "Independent Python hashlib/hmac + RFC3986 urllib.parse.quote vectors; also checked against V2 POP Gateway by the external differential probe. All credentials are fictitious.",
+  "body": "{\"name\":\"测试 +\",\"roles\":[{\"name\":\"missing-role\"}]}",
+  "path": "/api/v1/test%2Fresource",
+  "query": {
+    "a-b": "1",
+    "a/b": "2",
+    "空 格": "a +/~*",
+    "empty": null,
+    "Signature": "keep"
+  },
+  "accessKeyId": "test-key-id",
+  "accessKeySecret": "test-secret",
+  "date": "20240102",
+  "region": "cn-hangzhou",
+  "product": "ecs",
+  "vectors": [
+    {
+      "algorithm": "ACS4-HMAC-SHA256",
+      "headers": {
+        "host": "ecs.cn-hangzhou.aliyuncs.com",
+        "Content-Type": "application/json; charset=utf-8",
+        "x-acs-date": "2024-01-02T03:04:05Z",
+        "x-acs-signature-nonce": "fixed-nonce",
+        "x-acs-version": "2014-05-26",
+        "x-acs-action": "DescribeInstances",
+        "x-acs-security-token": "test-token",
+        "x-acs-content-sha256": "611ebcc8647cc4efc3e0b0892656a4628c8bfb62f057b7299b1e3864f2707486"
+      },
+      "payloadHash": "611ebcc8647cc4efc3e0b0892656a4628c8bfb62f057b7299b1e3864f2707486",
+      "canonicalRequest": "POST\n/api/v1/test%2Fresource\n%E7%A9%BA%20%E6%A0%BC=a%20%2B%2F~%2A&Signature=keep&a%2Fb=2&a-b=1&empty=\ncontent-type:application/json; charset=utf-8\nhost:ecs.cn-hangzhou.aliyuncs.com\nx-acs-action:DescribeInstances\nx-acs-content-sha256:611ebcc8647cc4efc3e0b0892656a4628c8bfb62f057b7299b1e3864f2707486\nx-acs-date:2024-01-02T03:04:05Z\nx-acs-security-token:test-token\nx-acs-signature-nonce:fixed-nonce\nx-acs-version:2014-05-26\n\ncontent-type;host;x-acs-action;x-acs-content-sha256;x-acs-date;x-acs-security-token;x-acs-signature-nonce;x-acs-version\n611ebcc8647cc4efc3e0b0892656a4628c8bfb62f057b7299b1e3864f2707486",
+      "signedHeaders": "content-type;host;x-acs-action;x-acs-content-sha256;x-acs-date;x-acs-security-token;x-acs-signature-nonce;x-acs-version",
+      "signingKey": "55bda0dc338db367d0c520e055be5c1a5fcc192cee44e7b5b15e06a57ab966a2",
+      "authorization": "ACS4-HMAC-SHA256 Credential=test-key-id/20240102/cn-hangzhou/ecs/aliyun_v4_request,SignedHeaders=content-type;host;x-acs-action;x-acs-content-sha256;x-acs-date;x-acs-security-token;x-acs-signature-nonce;x-acs-version,Signature=7dd9b37c2015781a2a896904cc970cfc3fe6364c36d0652ef60fbd94dc248a3b"
+    }
+  ]
+}

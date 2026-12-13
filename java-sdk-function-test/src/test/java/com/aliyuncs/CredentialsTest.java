@@ -3,8 +3,7 @@ package com.aliyuncs;
 import com.aliyuncs.auth.BasicCredentials;
 import com.aliyuncs.auth.OIDCCredentialsProvider;
 import com.aliyuncs.auth.STSAssumeRoleSessionCredentialsProvider;
-import com.aliyuncs.ecs.model.v20140526.DescribeInstancesRequest;
-import com.aliyuncs.ecs.model.v20140526.DescribeInstancesResponse;
+import com.aliyuncs.http.ProtocolType;
 import com.aliyuncs.sts.model.v20150401.*;
 import com.aliyuncs.exceptions.ClientException;
 import com.aliyuncs.profile.DefaultProfile;
@@ -23,10 +22,13 @@ public class CredentialsTest extends BaseTest {
             profile
         );
         DefaultAcsClient client = new DefaultAcsClient(profile, provider);
-        DescribeInstancesRequest request = new DescribeInstancesRequest();
-        DescribeInstancesResponse response = client.getAcsResponse(request);
+        GetCallerIdentityRequest request = new GetCallerIdentityRequest();
+        request.setSysProtocol(ProtocolType.HTTPS);
+        GetCallerIdentityResponse response = client.getAcsResponse(request);
         Assert.assertNotNull(response);
-        Assert.assertTrue(0 <= response.getTotalCount());
+        Assert.assertEquals("AssumedRoleUser", response.getIdentityType());
+        Assert.assertTrue(response.getArn().contains(":assumed-role/"));
+        Assert.assertNotNull(response.getRequestId());
     }
 
     @Test

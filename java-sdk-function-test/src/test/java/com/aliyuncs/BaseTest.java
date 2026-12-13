@@ -122,7 +122,7 @@ public class BaseTest {
         dailyEnvCredentail = new Credential(accesskeyId, accesskeySecret);
     }
 
-    protected String getToken() throws ClientException {
+    protected BasicSessionCredentials getStsCredentials() throws ClientException {
         DefaultProfile profile = DefaultProfile.getProfile(this.regionId, this.tokenAccesskeyId,
                 this.tokenAccesskeySecret);
         IAcsClient client = new DefaultAcsClient(profile);
@@ -130,12 +130,13 @@ public class BaseTest {
         assumeRoleRequest.setRoleArn(this.roleArn);
         assumeRoleRequest.setRoleSessionName("alice_test");
         AssumeRoleResponse assumeRoleResponse = client.getAcsResponse(assumeRoleRequest);
-        return assumeRoleResponse.getCredentials().getSecurityToken();
+        AssumeRoleResponse.Credentials credentials = assumeRoleResponse.getCredentials();
+        return new BasicSessionCredentials(credentials.getAccessKeyId(), credentials.getAccessKeySecret(),
+                credentials.getSecurityToken());
     }
 
     protected DefaultAcsClient createDefaultAcsClient() throws ClientException {
-        BasicSessionCredentials credentials = new BasicSessionCredentials(this.tokenAccesskeyId,
-                this.tokenAccesskeySecret, getToken());
+        BasicSessionCredentials credentials = getStsCredentials();
         DefaultProfile profile = DefaultProfile.getProfile(this.regionId);
         return new DefaultAcsClient(profile, credentials);
     }

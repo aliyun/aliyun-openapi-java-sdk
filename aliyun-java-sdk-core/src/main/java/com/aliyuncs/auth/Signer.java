@@ -32,6 +32,7 @@ public abstract class Signer {
     private final static Signer RSA_SHA256 = new NewSHA256withRSASigner();
     private final static Signer HMAC_SM3 = new HmacSM3Signer();
     private final static Signer HMAC_SHA256 = new HmacSHA256Signer();
+    private final static Signer V4_HMAC_SHA256 = new HmacV4Signer();
 
     public static Signer getSigner(AlibabaCloudCredentials credentials) {
         if (credentials instanceof KeyPairCredentials) {
@@ -44,7 +45,18 @@ public abstract class Signer {
     }
 
     public static Signer getSigner(AlibabaCloudCredentials credentials, SignatureVersion signatureVersion, SignatureAlgorithm signatureAlgorithm) {
+        if (signatureVersion != SignatureVersion.V4 && signatureAlgorithm == SignatureAlgorithm.ACS4_HMAC_SHA256) {
+            throw new IllegalArgumentException("ACS4 algorithms require signature V4");
+        }
         switch (signatureVersion) {
+            case V4:
+                if (credentials instanceof KeyPairCredentials) {
+                    throw new IllegalArgumentException("Signature V4 requires AccessKey credentials, not RSA key pairs");
+                }
+                if (signatureAlgorithm == null || signatureAlgorithm == SignatureAlgorithm.ACS4_HMAC_SHA256) {
+                    return V4_HMAC_SHA256;
+                }
+                throw new IllegalArgumentException("Unsupported signature V4 algorithm: " + signatureAlgorithm);
             case V3:
                 switch (signatureAlgorithm) {
                     case ACS3_RSA_SHA256:

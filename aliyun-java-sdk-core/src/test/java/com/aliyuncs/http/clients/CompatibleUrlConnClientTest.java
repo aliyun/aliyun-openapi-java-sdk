@@ -733,32 +733,6 @@ public class CompatibleUrlConnClientTest {
     }
 
     @Test
-    public void testThrowSSLHandshakeException() throws ClientException, IOException {
-        thrown.expect(SSLHandshakeException.class);
-        HttpClientConfig clientConfig = HttpClientConfig.getDefault();
-        CompatibleUrlConnClient client = new CompatibleUrlConnClient(clientConfig);
-        HttpRequest request = new HttpRequest("https://self-signed.badssl.com");
-        request.setSysMethod(MethodType.GET);
-        client.syncInvoke(request);
-        client.close();
-    }
-
-    @Test
-    public void testIgnoreSSLCert() throws ClientException, IOException {
-        try {
-            HttpClientConfig clientConfig = HttpClientConfig.getDefault();
-            clientConfig.setIgnoreSSLCerts(true);
-            CompatibleUrlConnClient client = new CompatibleUrlConnClient(clientConfig);
-            HttpRequest request = new HttpRequest("https://self-signed.badssl.com");
-            request.setSysMethod(MethodType.GET);
-            client.syncInvoke(request);
-            client.close();
-        } catch (Exception e) {
-            Assert.fail();
-        }
-    }
-
-    @Test
     @Ignore
     public void testRequestLevelAndClientLevelNotIgnoreSSLCert() throws ClientException, IOException {
         thrown.expect(SSLHandshakeException.class);

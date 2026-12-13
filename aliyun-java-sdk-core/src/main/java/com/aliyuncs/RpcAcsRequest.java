@@ -145,6 +145,9 @@ public abstract class RpcAcsRequest<T extends AcsResponse> extends AcsRequest<T>
     public HttpRequest signRequest(Signer signer, AlibabaCloudCredentials credentials, FormatType format,
                                    ProductDomain domain) throws InvalidKeyException, IllegalStateException,
             UnsupportedEncodingException, NoSuchAlgorithmException {
+        if (getSysSignatureVersion() == SignatureVersion.V4) {
+            return signRequestV4(signer, credentials, format, domain, "/", true);
+        }
         this.resolveSignatureComposer();
         Map<String, String> headerMap = new HashMap<String, String>();
         Map<String, String> bodyParams = this.getSysBodyParameters();

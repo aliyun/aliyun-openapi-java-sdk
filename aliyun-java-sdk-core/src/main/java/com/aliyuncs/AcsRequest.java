@@ -2,6 +2,7 @@ package com.aliyuncs;
 
 import com.aliyuncs.auth.*;
 import com.aliyuncs.auth.signers.SignatureAlgorithm;
+import com.aliyuncs.auth.signers.HmacV4Signer;
 import com.aliyuncs.http.FormatType;
 import com.aliyuncs.http.HttpRequest;
 import com.aliyuncs.http.ProtocolType;
@@ -40,6 +41,8 @@ public abstract class AcsRequest<T extends AcsResponse> extends HttpRequest {
     public String productSuffix = "";
     private SignatureVersion signatureVersion;
     private SignatureAlgorithm signatureAlgorithm;
+    private String endpointSuffix;
+    private final Map<String, String> v4CredentialHeaders = new HashMap<String, String>();
 
     public AcsRequest(String product) {
         super(null);
@@ -51,6 +54,112 @@ public abstract class AcsRequest<T extends AcsResponse> extends HttpRequest {
     public void resolveSignatureComposer() {
         if (signatureVersion == SignatureVersion.V3) {
             this.composer = V3SignatureComposer.getComposer();
+        }
+    }
+
+    protected HttpRequest signRequestV4(Signer signer, AlibabaCloudCredentials credentials, FormatType format,
+                                         ProductDomain domain, String path, boolean rpc)
+            throws UnsupportedEncodingException, NoSuchAlgorithmException {
+        if (StringUtils.isEmpty(product)) {
+            throw new IllegalArgumentException("Signature V4 requires the request product code");
+        }
+        HmacV4Signer v4Signer;
+        if (signer == null) {
+            v4Signer = (HmacV4Signer) Signer.getSigner(credentials, SignatureVersion.V4, signatureAlgorithm);
+        } else if (signer instanceof HmacV4Signer) {
+            v4Signer = (HmacV4Signer) signer;
+        } else {
+            throw new IllegalArgumentException("Signature V4 requires a V4 HMAC signer");
+        }
+
+        if (!bodyParameters.isEmpty()) {
+            byte[] data;
+            if (FormatType.JSON == getHttpContentType()) {
+                data = ParameterHelper.getJsonData(bodyParameters);
+            } else if (FormatType.XML == getHttpContentType()) {
+                data = ParameterHelper.getXmlData(bodyParameters);
+            } else {
+                data = ParameterHelper.getFormData(bodyParameters);
+            }
+            setHttpContent(data, "UTF-8", null);
+        } else if (getSysMethod().hasContent() && getHttpContent() == null) {
+            // Keep URLConnection from moving the signed query into a POST body.
+            setHttpContent(new byte[0], "UTF-8", null);
+        }
+        byte[] payload = getSysMethod().hasContent() ? getHttpContent() : null;
+        String payloadHash = AcsURLEncoder.hexEncode(v4Signer.hash(payload == null ? new byte[0] : payload));
+        Map<String, String> query = new HashMap<String, String>(queryParameters);
+        if (rpc && !query.containsKey("RegionId") && !bodyParameters.containsKey("RegionId")
+                && !StringUtils.isEmpty(regionId)) {
+            query.put("RegionId", regionId);
+        }
+        Map<String, String> signedHeaders = new LinkedHashMap<String, String>(headers);
+        for (Map.Entry<String, String> previous : v4CredentialHeaders.entrySet()) {
+            if (previous.getValue().equals(signedHeaders.get(previous.getKey()))) {
+                putV4Header(signedHeaders, previous.getKey(), null);
+            }
+        }
+        v4CredentialHeaders.clear();
+        putV4Header(signedHeaders, "host", domain.getDomainName());
+        putV4Header(signedHeaders, "x-acs-date", ParameterHelper.getISO8601Time(new Date()));
+        putV4Header(signedHeaders, "x-acs-signature-nonce", ParameterHelper.getUniqueNonce());
+        putV4Header(signedHeaders, "x-acs-version", version);
+        putV4Header(signedHeaders, "x-acs-action", actionName);
+        putV4Header(signedHeaders, "Authorization", null);
+        putV4Header(signedHeaders, "x-acs-content-sha256", null);
+        putV4Header(signedHeaders, "x-acs-content-sm3", null);
+        putV4Header(signedHeaders, v4Signer.getContent(), payloadHash);
+        if (format != null) {
+            putV4Header(signedHeaders, "Accept", FormatType.mapFormatToAccept(format));
+        }
+        if (signer != null && credentials != null && !(credentials instanceof AnonymousCredentials)) {
+            if (credentials instanceof BearerTokenCredentials) {
+                String token = ((BearerTokenCredentials) credentials).getBearerToken();
+                putV4CredentialHeader(signedHeaders, "x-acs-bearer-token", token);
+                putV4CredentialHeader(signedHeaders, "x-acs-signature-type", "BEARERTOKEN");
+                putV4Header(signedHeaders, "Authorization", "Bearer " + token);
+            } else if (credentials instanceof IDTokenCredentials) {
+                putV4CredentialHeader(signedHeaders, "x-acs-zero-trust-idtoken", ((IDTokenCredentials) credentials).getIDToken());
+            } else if (credentials instanceof BasicSessionCredentials) {
+                putV4CredentialHeader(signedHeaders, "x-acs-accesskey-id", credentials.getAccessKeyId());
+                putV4CredentialHeader(signedHeaders, "x-acs-security-token", ((BasicSessionCredentials) credentials).getSessionToken());
+            }
+        }
+        // Send the same comma-joined values that are canonicalized, including with URLConnection.
+        Map<String, String> canonicalHeaders = V4SignatureComposer.canonicalizeHeaders(signedHeaders);
+        for (String key : canonicalHeaders.keySet()) {
+            putV4Header(signedHeaders, "content-type".equals(key) ? CONTENT_TYPE : key, canonicalHeaders.get(key));
+        }
+        if (signer != null && credentials != null && !(credentials instanceof AnonymousCredentials)
+                && !(credentials instanceof BearerTokenCredentials) && !(credentials instanceof IDTokenCredentials)) {
+            String canonicalRequest = V4SignatureComposer.composeStringToSign(getSysMethod(), path, query, signedHeaders, payloadHash);
+            this.strToSign = canonicalRequest;
+            String date = signedHeaders.get("x-acs-date").substring(0, 10).replace("-", "");
+            String region = V4SignatureComposer.getRegion(domain.getDomainName(), regionId, endpointSuffix);
+            signedHeaders.put("Authorization", V4SignatureComposer.getAuthorization(v4Signer, credentials, date,
+                    region, product, signedHeaders, canonicalRequest));
+        }
+        setSysUrl(composeUrl(domain.getDomainName(), query));
+        this.headers = signedHeaders;
+        return this;
+    }
+
+    private void putV4CredentialHeader(Map<String, String> headers, String key, String value) {
+        putV4Header(headers, key, value);
+        if (value != null) {
+            v4CredentialHeaders.put(key, value);
+        }
+    }
+
+    private static void putV4Header(Map<String, String> headers, String key, String value) {
+        Iterator<String> names = headers.keySet().iterator();
+        while (names.hasNext()) {
+            if (key.equalsIgnoreCase(names.next())) {
+                names.remove();
+            }
+        }
+        if (value != null) {
+            headers.put(key, value);
         }
     }
 
@@ -441,6 +550,15 @@ public abstract class AcsRequest<T extends AcsResponse> extends HttpRequest {
 
     public void setSysSignatureAlgorithm(SignatureAlgorithm signatureAlgorithm) {
         this.signatureAlgorithm = signatureAlgorithm;
+    }
+
+    public String getSysEndpointSuffix() {
+        return endpointSuffix;
+    }
+
+    /** Domain suffix used to infer the V4 signing region when RegionId is unset. */
+    public void setSysEndpointSuffix(String endpointSuffix) {
+        this.endpointSuffix = endpointSuffix;
     }
 
     @Override
