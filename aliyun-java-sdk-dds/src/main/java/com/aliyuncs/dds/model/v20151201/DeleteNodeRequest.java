@@ -33,6 +33,8 @@ public class DeleteNodeRequest extends RpcAcsRequest<DeleteNodeResponse> {
 
 	private String nodeId;
 
+	private Boolean dryRun;
+
 	private String resourceOwnerAccount;
 
 	private String ownerAccount;
@@ -88,6 +90,17 @@ public class DeleteNodeRequest extends RpcAcsRequest<DeleteNodeResponse> {
 		this.nodeId = nodeId;
 		if(nodeId != null){
 			putQueryParameter("NodeId", nodeId);
+		}
+	}
+
+	public Boolean getDryRun() {
+		return this.dryRun;
+	}
+
+	public void setDryRun(Boolean dryRun) {
+		this.dryRun = dryRun;
+		if(dryRun != null){
+			putQueryParameter("DryRun", dryRun.toString());
 		}
 	}
 

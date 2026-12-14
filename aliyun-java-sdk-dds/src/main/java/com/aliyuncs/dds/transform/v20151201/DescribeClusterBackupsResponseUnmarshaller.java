@@ -37,6 +37,7 @@ public class DescribeClusterBackupsResponseUnmarshaller {
 		List<ClusterBackup> clusterBackups = new ArrayList<ClusterBackup>();
 		for (int i = 0; i < _ctx.lengthValue("DescribeClusterBackupsResponse.ClusterBackups.Length"); i++) {
 			ClusterBackup clusterBackup = new ClusterBackup();
+			clusterBackup.setComment(_ctx.stringValue("DescribeClusterBackupsResponse.ClusterBackups["+ i +"].Comment"));
 			clusterBackup.setClusterBackupId(_ctx.stringValue("DescribeClusterBackupsResponse.ClusterBackups["+ i +"].ClusterBackupId"));
 			clusterBackup.setClusterBackupStartTime(_ctx.stringValue("DescribeClusterBackupsResponse.ClusterBackups["+ i +"].ClusterBackupStartTime"));
 			clusterBackup.setProgress(_ctx.stringValue("DescribeClusterBackupsResponse.ClusterBackups["+ i +"].Progress"));
@@ -63,6 +64,7 @@ public class DescribeClusterBackupsResponseUnmarshaller {
 				backup.setBackupSize(_ctx.stringValue("DescribeClusterBackupsResponse.ClusterBackups["+ i +"].Backups["+ j +"].BackupSize"));
 				backup.setBackupStartTime(_ctx.stringValue("DescribeClusterBackupsResponse.ClusterBackups["+ i +"].Backups["+ j +"].BackupStartTime"));
 				backup.setBackupId(_ctx.stringValue("DescribeClusterBackupsResponse.ClusterBackups["+ i +"].Backups["+ j +"].BackupId"));
+				backup.setHasSearchBackup(_ctx.booleanValue("DescribeClusterBackupsResponse.ClusterBackups["+ i +"].Backups["+ j +"].HasSearchBackup"));
 				backup.setIsAvail(_ctx.stringValue("DescribeClusterBackupsResponse.ClusterBackups["+ i +"].Backups["+ j +"].IsAvail"));
 				backup.setBackupStatus(_ctx.stringValue("DescribeClusterBackupsResponse.ClusterBackups["+ i +"].Backups["+ j +"].BackupStatus"));
 				backup.setBackupName(_ctx.stringValue("DescribeClusterBackupsResponse.ClusterBackups["+ i +"].Backups["+ j +"].BackupName"));

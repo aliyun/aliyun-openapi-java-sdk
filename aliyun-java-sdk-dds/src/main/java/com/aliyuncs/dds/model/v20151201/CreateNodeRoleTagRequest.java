@@ -27,9 +27,13 @@ public class CreateNodeRoleTagRequest extends RpcAcsRequest<CreateNodeRoleTagRes
 
 	private Long resourceOwnerId;
 
+	private String clientToken;
+
 	private String shardList;
 
 	private String dBInstanceId;
+
+	private Boolean dryRun;
 
 	private String resourceOwnerAccount;
 
@@ -56,6 +60,17 @@ public class CreateNodeRoleTagRequest extends RpcAcsRequest<CreateNodeRoleTagRes
 		}
 	}
 
+	public String getClientToken() {
+		return this.clientToken;
+	}
+
+	public void setClientToken(String clientToken) {
+		this.clientToken = clientToken;
+		if(clientToken != null){
+			putQueryParameter("ClientToken", clientToken);
+		}
+	}
+
 	public String getShardList() {
 		return this.shardList;
 	}
@@ -75,6 +90,17 @@ public class CreateNodeRoleTagRequest extends RpcAcsRequest<CreateNodeRoleTagRes
 		this.dBInstanceId = dBInstanceId;
 		if(dBInstanceId != null){
 			putQueryParameter("DBInstanceId", dBInstanceId);
+		}
+	}
+
+	public Boolean getDryRun() {
+		return this.dryRun;
+	}
+
+	public void setDryRun(Boolean dryRun) {
+		this.dryRun = dryRun;
+		if(dryRun != null){
+			putQueryParameter("DryRun", dryRun.toString());
 		}
 	}
 

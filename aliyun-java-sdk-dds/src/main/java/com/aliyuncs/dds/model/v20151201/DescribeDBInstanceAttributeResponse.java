@@ -125,6 +125,8 @@ public class DescribeDBInstanceAttributeResponse extends AcsResponse {
 
 		private String paymentType;
 
+		private String originalEngineVersion;
+
 		private String maintainStartTime;
 
 		private Boolean burstingEnabled;
@@ -491,6 +493,14 @@ public class DescribeDBInstanceAttributeResponse extends AcsResponse {
 
 		public void setPaymentType(String paymentType) {
 			this.paymentType = paymentType;
+		}
+
+		public String getOriginalEngineVersion() {
+			return this.originalEngineVersion;
+		}
+
+		public void setOriginalEngineVersion(String originalEngineVersion) {
+			this.originalEngineVersion = originalEngineVersion;
 		}
 
 		public String getMaintainStartTime() {
@@ -1257,6 +1267,8 @@ public class DescribeDBInstanceAttributeResponse extends AcsResponse {
 
 			private String currentKernelVersion;
 
+			private String drainStatus;
+
 			private String nodeId;
 
 			private Integer nodeStorage;
@@ -1381,6 +1393,14 @@ public class DescribeDBInstanceAttributeResponse extends AcsResponse {
 
 			public void setCurrentKernelVersion(String currentKernelVersion) {
 				this.currentKernelVersion = currentKernelVersion;
+			}
+
+			public String getDrainStatus() {
+				return this.drainStatus;
+			}
+
+			public void setDrainStatus(String drainStatus) {
+				this.drainStatus = drainStatus;
 			}
 
 			public String getNodeId() {

@@ -29,11 +29,15 @@ public class RestartDBInstanceRequest extends RpcAcsRequest<RestartDBInstanceRes
 
 	private String nodeType;
 
+	private String clientToken;
+
 	private String switchMode;
 
 	private String dBInstanceId;
 
 	private String nodeId;
+
+	private Boolean dryRun;
 
 	private String resourceOwnerAccount;
 
@@ -73,6 +77,17 @@ public class RestartDBInstanceRequest extends RpcAcsRequest<RestartDBInstanceRes
 		}
 	}
 
+	public String getClientToken() {
+		return this.clientToken;
+	}
+
+	public void setClientToken(String clientToken) {
+		this.clientToken = clientToken;
+		if(clientToken != null){
+			putQueryParameter("ClientToken", clientToken);
+		}
+	}
+
 	public String getSwitchMode() {
 		return this.switchMode;
 	}
@@ -103,6 +118,17 @@ public class RestartDBInstanceRequest extends RpcAcsRequest<RestartDBInstanceRes
 		this.nodeId = nodeId;
 		if(nodeId != null){
 			putQueryParameter("NodeId", nodeId);
+		}
+	}
+
+	public Boolean getDryRun() {
+		return this.dryRun;
+	}
+
+	public void setDryRun(Boolean dryRun) {
+		this.dryRun = dryRun;
+		if(dryRun != null){
+			putQueryParameter("DryRun", dryRun.toString());
 		}
 	}
 

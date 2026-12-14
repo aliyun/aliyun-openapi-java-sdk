@@ -77,6 +77,8 @@ public class DescribeClusterBackupsResponse extends AcsResponse {
 
 	public static class ClusterBackup {
 
+		private String comment;
+
 		private String clusterBackupId;
 
 		private String clusterBackupStartTime;
@@ -102,6 +104,14 @@ public class DescribeClusterBackupsResponse extends AcsResponse {
 		private List<Backup> backups;
 
 		private ExtraInfo extraInfo;
+
+		public String getComment() {
+			return this.comment;
+		}
+
+		public void setComment(String comment) {
+			this.comment = comment;
+		}
 
 		public String getClusterBackupId() {
 			return this.clusterBackupId;
@@ -223,6 +233,8 @@ public class DescribeClusterBackupsResponse extends AcsResponse {
 
 			private String backupId;
 
+			private Boolean hasSearchBackup;
+
 			private String isAvail;
 
 			private String backupStatus;
@@ -285,6 +297,14 @@ public class DescribeClusterBackupsResponse extends AcsResponse {
 
 			public void setBackupId(String backupId) {
 				this.backupId = backupId;
+			}
+
+			public Boolean getHasSearchBackup() {
+				return this.hasSearchBackup;
+			}
+
+			public void setHasSearchBackup(Boolean hasSearchBackup) {
+				this.hasSearchBackup = hasSearchBackup;
 			}
 
 			public String getIsAvail() {

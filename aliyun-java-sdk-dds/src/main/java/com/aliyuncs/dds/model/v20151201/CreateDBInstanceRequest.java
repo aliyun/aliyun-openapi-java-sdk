@@ -80,6 +80,10 @@ public class CreateDBInstanceRequest extends RpcAcsRequest<CreateDBInstanceRespo
 
 	private String zoneId;
 
+	private Integer searchStorage;
+
+	private String searchClass;
+
 	private String clientToken;
 
 	private String readonlyReplicas;
@@ -109,6 +113,10 @@ public class CreateDBInstanceRequest extends RpcAcsRequest<CreateDBInstanceRespo
 	private String accountPassword;
 
 	private Boolean encrypted;
+
+	private Boolean openSearch;
+
+	private Integer searchCount;
 
 	private String vpcId;
 
@@ -422,6 +430,28 @@ public class CreateDBInstanceRequest extends RpcAcsRequest<CreateDBInstanceRespo
 		}
 	}
 
+	public Integer getSearchStorage() {
+		return this.searchStorage;
+	}
+
+	public void setSearchStorage(Integer searchStorage) {
+		this.searchStorage = searchStorage;
+		if(searchStorage != null){
+			putQueryParameter("SearchStorage", searchStorage.toString());
+		}
+	}
+
+	public String getSearchClass() {
+		return this.searchClass;
+	}
+
+	public void setSearchClass(String searchClass) {
+		this.searchClass = searchClass;
+		if(searchClass != null){
+			putQueryParameter("SearchClass", searchClass);
+		}
+	}
+
 	public String getClientToken() {
 		return this.clientToken;
 	}
@@ -584,6 +614,28 @@ public class CreateDBInstanceRequest extends RpcAcsRequest<CreateDBInstanceRespo
 		this.encrypted = encrypted;
 		if(encrypted != null){
 			putQueryParameter("Encrypted", encrypted.toString());
+		}
+	}
+
+	public Boolean getOpenSearch() {
+		return this.openSearch;
+	}
+
+	public void setOpenSearch(Boolean openSearch) {
+		this.openSearch = openSearch;
+		if(openSearch != null){
+			putQueryParameter("OpenSearch", openSearch.toString());
+		}
+	}
+
+	public Integer getSearchCount() {
+		return this.searchCount;
+	}
+
+	public void setSearchCount(Integer searchCount) {
+		this.searchCount = searchCount;
+		if(searchCount != null){
+			putQueryParameter("SearchCount", searchCount.toString());
 		}
 	}
 

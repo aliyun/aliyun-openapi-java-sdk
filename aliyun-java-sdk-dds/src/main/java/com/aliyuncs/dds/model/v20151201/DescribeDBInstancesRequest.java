@@ -32,33 +32,15 @@ public class DescribeDBInstancesRequest extends RpcAcsRequest<DescribeDBInstance
 
 	private String networkType;
 
-	private Integer pageNumber;
-
-	private String replicationFactor;
-
 	private String resourceGroupId;
 
-	private String expired;
-
-	private String engine;
-
-	private Integer pageSize;
-
-	private String dBNodeType;
-
-	private String dBInstanceId;
-
 	private String dBInstanceDescription;
-
-	private String dBInstanceStatus;
 
 	private List<Tag> tags;
 
 	private String expireTime;
 
-	private String resourceOwnerAccount;
-
-	private String ownerAccount;
+	private String keyId;
 
 	private String connectionDomain;
 
@@ -70,9 +52,29 @@ public class DescribeDBInstancesRequest extends RpcAcsRequest<DescribeDBInstance
 
 	private String vSwitchId;
 
-	private String vpcId;
-
 	private String zoneId;
+
+	private Integer pageNumber;
+
+	private String replicationFactor;
+
+	private String expired;
+
+	private String engine;
+
+	private Integer pageSize;
+
+	private String dBNodeType;
+
+	private String dBInstanceId;
+
+	private String dBInstanceStatus;
+
+	private String resourceOwnerAccount;
+
+	private String ownerAccount;
+
+	private String vpcId;
 
 	private String chargeType;
 	public DescribeDBInstancesRequest() {
@@ -117,28 +119,6 @@ public class DescribeDBInstancesRequest extends RpcAcsRequest<DescribeDBInstance
 		}
 	}
 
-	public Integer getPageNumber() {
-		return this.pageNumber;
-	}
-
-	public void setPageNumber(Integer pageNumber) {
-		this.pageNumber = pageNumber;
-		if(pageNumber != null){
-			putQueryParameter("PageNumber", pageNumber.toString());
-		}
-	}
-
-	public String getReplicationFactor() {
-		return this.replicationFactor;
-	}
-
-	public void setReplicationFactor(String replicationFactor) {
-		this.replicationFactor = replicationFactor;
-		if(replicationFactor != null){
-			putQueryParameter("ReplicationFactor", replicationFactor);
-		}
-	}
-
 	public String getResourceGroupId() {
 		return this.resourceGroupId;
 	}
@@ -150,61 +130,6 @@ public class DescribeDBInstancesRequest extends RpcAcsRequest<DescribeDBInstance
 		}
 	}
 
-	public String getExpired() {
-		return this.expired;
-	}
-
-	public void setExpired(String expired) {
-		this.expired = expired;
-		if(expired != null){
-			putQueryParameter("Expired", expired);
-		}
-	}
-
-	public String getEngine() {
-		return this.engine;
-	}
-
-	public void setEngine(String engine) {
-		this.engine = engine;
-		if(engine != null){
-			putQueryParameter("Engine", engine);
-		}
-	}
-
-	public Integer getPageSize() {
-		return this.pageSize;
-	}
-
-	public void setPageSize(Integer pageSize) {
-		this.pageSize = pageSize;
-		if(pageSize != null){
-			putQueryParameter("PageSize", pageSize.toString());
-		}
-	}
-
-	public String getDBNodeType() {
-		return this.dBNodeType;
-	}
-
-	public void setDBNodeType(String dBNodeType) {
-		this.dBNodeType = dBNodeType;
-		if(dBNodeType != null){
-			putQueryParameter("DBNodeType", dBNodeType);
-		}
-	}
-
-	public String getDBInstanceId() {
-		return this.dBInstanceId;
-	}
-
-	public void setDBInstanceId(String dBInstanceId) {
-		this.dBInstanceId = dBInstanceId;
-		if(dBInstanceId != null){
-			putQueryParameter("DBInstanceId", dBInstanceId);
-		}
-	}
-
 	public String getDBInstanceDescription() {
 		return this.dBInstanceDescription;
 	}
@@ -213,17 +138,6 @@ public class DescribeDBInstancesRequest extends RpcAcsRequest<DescribeDBInstance
 		this.dBInstanceDescription = dBInstanceDescription;
 		if(dBInstanceDescription != null){
 			putQueryParameter("DBInstanceDescription", dBInstanceDescription);
-		}
-	}
-
-	public String getDBInstanceStatus() {
-		return this.dBInstanceStatus;
-	}
-
-	public void setDBInstanceStatus(String dBInstanceStatus) {
-		this.dBInstanceStatus = dBInstanceStatus;
-		if(dBInstanceStatus != null){
-			putQueryParameter("DBInstanceStatus", dBInstanceStatus);
 		}
 	}
 
@@ -252,25 +166,14 @@ public class DescribeDBInstancesRequest extends RpcAcsRequest<DescribeDBInstance
 		}
 	}
 
-	public String getResourceOwnerAccount() {
-		return this.resourceOwnerAccount;
+	public String getKeyId() {
+		return this.keyId;
 	}
 
-	public void setResourceOwnerAccount(String resourceOwnerAccount) {
-		this.resourceOwnerAccount = resourceOwnerAccount;
-		if(resourceOwnerAccount != null){
-			putQueryParameter("ResourceOwnerAccount", resourceOwnerAccount);
-		}
-	}
-
-	public String getOwnerAccount() {
-		return this.ownerAccount;
-	}
-
-	public void setOwnerAccount(String ownerAccount) {
-		this.ownerAccount = ownerAccount;
-		if(ownerAccount != null){
-			putQueryParameter("OwnerAccount", ownerAccount);
+	public void setKeyId(String keyId) {
+		this.keyId = keyId;
+		if(keyId != null){
+			putQueryParameter("KeyId", keyId);
 		}
 	}
 
@@ -329,17 +232,6 @@ public class DescribeDBInstancesRequest extends RpcAcsRequest<DescribeDBInstance
 		}
 	}
 
-	public String getVpcId() {
-		return this.vpcId;
-	}
-
-	public void setVpcId(String vpcId) {
-		this.vpcId = vpcId;
-		if(vpcId != null){
-			putQueryParameter("VpcId", vpcId);
-		}
-	}
-
 	public String getZoneId() {
 		return this.zoneId;
 	}
@@ -348,6 +240,127 @@ public class DescribeDBInstancesRequest extends RpcAcsRequest<DescribeDBInstance
 		this.zoneId = zoneId;
 		if(zoneId != null){
 			putQueryParameter("ZoneId", zoneId);
+		}
+	}
+
+	public Integer getPageNumber() {
+		return this.pageNumber;
+	}
+
+	public void setPageNumber(Integer pageNumber) {
+		this.pageNumber = pageNumber;
+		if(pageNumber != null){
+			putQueryParameter("PageNumber", pageNumber.toString());
+		}
+	}
+
+	public String getReplicationFactor() {
+		return this.replicationFactor;
+	}
+
+	public void setReplicationFactor(String replicationFactor) {
+		this.replicationFactor = replicationFactor;
+		if(replicationFactor != null){
+			putQueryParameter("ReplicationFactor", replicationFactor);
+		}
+	}
+
+	public String getExpired() {
+		return this.expired;
+	}
+
+	public void setExpired(String expired) {
+		this.expired = expired;
+		if(expired != null){
+			putQueryParameter("Expired", expired);
+		}
+	}
+
+	public String getEngine() {
+		return this.engine;
+	}
+
+	public void setEngine(String engine) {
+		this.engine = engine;
+		if(engine != null){
+			putQueryParameter("Engine", engine);
+		}
+	}
+
+	public Integer getPageSize() {
+		return this.pageSize;
+	}
+
+	public void setPageSize(Integer pageSize) {
+		this.pageSize = pageSize;
+		if(pageSize != null){
+			putQueryParameter("PageSize", pageSize.toString());
+		}
+	}
+
+	public String getDBNodeType() {
+		return this.dBNodeType;
+	}
+
+	public void setDBNodeType(String dBNodeType) {
+		this.dBNodeType = dBNodeType;
+		if(dBNodeType != null){
+			putQueryParameter("DBNodeType", dBNodeType);
+		}
+	}
+
+	public String getDBInstanceId() {
+		return this.dBInstanceId;
+	}
+
+	public void setDBInstanceId(String dBInstanceId) {
+		this.dBInstanceId = dBInstanceId;
+		if(dBInstanceId != null){
+			putQueryParameter("DBInstanceId", dBInstanceId);
+		}
+	}
+
+	public String getDBInstanceStatus() {
+		return this.dBInstanceStatus;
+	}
+
+	public void setDBInstanceStatus(String dBInstanceStatus) {
+		this.dBInstanceStatus = dBInstanceStatus;
+		if(dBInstanceStatus != null){
+			putQueryParameter("DBInstanceStatus", dBInstanceStatus);
+		}
+	}
+
+	public String getResourceOwnerAccount() {
+		return this.resourceOwnerAccount;
+	}
+
+	public void setResourceOwnerAccount(String resourceOwnerAccount) {
+		this.resourceOwnerAccount = resourceOwnerAccount;
+		if(resourceOwnerAccount != null){
+			putQueryParameter("ResourceOwnerAccount", resourceOwnerAccount);
+		}
+	}
+
+	public String getOwnerAccount() {
+		return this.ownerAccount;
+	}
+
+	public void setOwnerAccount(String ownerAccount) {
+		this.ownerAccount = ownerAccount;
+		if(ownerAccount != null){
+			putQueryParameter("OwnerAccount", ownerAccount);
+		}
+	}
+
+	public String getVpcId() {
+		return this.vpcId;
+	}
+
+	public void setVpcId(String vpcId) {
+		this.vpcId = vpcId;
+		if(vpcId != null){
+			putQueryParameter("VpcId", vpcId);
 		}
 	}
 

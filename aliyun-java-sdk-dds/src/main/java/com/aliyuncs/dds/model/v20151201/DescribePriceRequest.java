@@ -45,6 +45,8 @@ public class DescribePriceRequest extends RpcAcsRequest<DescribePriceResponse> {
 
 	private Long ownerId;
 
+	private Boolean ignoreExistingNodes;
+
 	private String dBInstances;
 
 	private String orderType;
@@ -164,6 +166,17 @@ public class DescribePriceRequest extends RpcAcsRequest<DescribePriceResponse> {
 		this.ownerId = ownerId;
 		if(ownerId != null){
 			putQueryParameter("OwnerId", ownerId.toString());
+		}
+	}
+
+	public Boolean getIgnoreExistingNodes() {
+		return this.ignoreExistingNodes;
+	}
+
+	public void setIgnoreExistingNodes(Boolean ignoreExistingNodes) {
+		this.ignoreExistingNodes = ignoreExistingNodes;
+		if(ignoreExistingNodes != null){
+			putQueryParameter("IgnoreExistingNodes", ignoreExistingNodes.toString());
 		}
 	}
 

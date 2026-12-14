@@ -28,9 +28,13 @@ public class ModifyDBInstanceConfigRequest extends RpcAcsRequest<ModifyDBInstanc
 
 	private Long resourceOwnerId;
 
+	private String clientToken;
+
 	private String configName;
 
 	private String dBInstanceId;
+
+	private Boolean dryRun;
 
 	private String resourceOwnerAccount;
 
@@ -60,6 +64,17 @@ public class ModifyDBInstanceConfigRequest extends RpcAcsRequest<ModifyDBInstanc
 		}
 	}
 
+	public String getClientToken() {
+		return this.clientToken;
+	}
+
+	public void setClientToken(String clientToken) {
+		this.clientToken = clientToken;
+		if(clientToken != null){
+			putQueryParameter("ClientToken", clientToken);
+		}
+	}
+
 	public String getConfigName() {
 		return this.configName;
 	}
@@ -79,6 +94,17 @@ public class ModifyDBInstanceConfigRequest extends RpcAcsRequest<ModifyDBInstanc
 		this.dBInstanceId = dBInstanceId;
 		if(dBInstanceId != null){
 			putQueryParameter("DBInstanceId", dBInstanceId);
+		}
+	}
+
+	public Boolean getDryRun() {
+		return this.dryRun;
+	}
+
+	public void setDryRun(Boolean dryRun) {
+		this.dryRun = dryRun;
+		if(dryRun != null){
+			putQueryParameter("DryRun", dryRun.toString());
 		}
 	}
 

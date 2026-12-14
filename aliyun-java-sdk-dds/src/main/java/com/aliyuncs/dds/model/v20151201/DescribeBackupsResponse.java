@@ -79,6 +79,8 @@ public class DescribeBackupsResponse extends AcsResponse {
 
 		private String backupMethod;
 
+		private String comment;
+
 		private String engineVersion;
 
 		private String backupIntranetDownloadURL;
@@ -107,6 +109,8 @@ public class DescribeBackupsResponse extends AcsResponse {
 
 		private String backupType;
 
+		private Boolean hasSearchBackup;
+
 		private String backupScale;
 
 		private String backupStatus;
@@ -117,6 +121,14 @@ public class DescribeBackupsResponse extends AcsResponse {
 
 		public void setBackupMethod(String backupMethod) {
 			this.backupMethod = backupMethod;
+		}
+
+		public String getComment() {
+			return this.comment;
+		}
+
+		public void setComment(String comment) {
+			this.comment = comment;
 		}
 
 		public String getEngineVersion() {
@@ -229,6 +241,14 @@ public class DescribeBackupsResponse extends AcsResponse {
 
 		public void setBackupType(String backupType) {
 			this.backupType = backupType;
+		}
+
+		public Boolean getHasSearchBackup() {
+			return this.hasSearchBackup;
+		}
+
+		public void setHasSearchBackup(Boolean hasSearchBackup) {
+			this.hasSearchBackup = hasSearchBackup;
 		}
 
 		public String getBackupScale() {

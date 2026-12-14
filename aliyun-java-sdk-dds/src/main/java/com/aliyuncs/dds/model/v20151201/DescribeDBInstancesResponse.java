@@ -95,6 +95,8 @@ public class DescribeDBInstancesResponse extends AcsResponse {
 
 		private Integer dBInstanceStorage;
 
+		private String originalEngineVersion;
+
 		private String dBInstanceDescription;
 
 		private String engine;
@@ -211,6 +213,14 @@ public class DescribeDBInstancesResponse extends AcsResponse {
 
 		public void setDBInstanceStorage(Integer dBInstanceStorage) {
 			this.dBInstanceStorage = dBInstanceStorage;
+		}
+
+		public String getOriginalEngineVersion() {
+			return this.originalEngineVersion;
+		}
+
+		public void setOriginalEngineVersion(String originalEngineVersion) {
+			this.originalEngineVersion = originalEngineVersion;
 		}
 
 		public String getDBInstanceDescription() {

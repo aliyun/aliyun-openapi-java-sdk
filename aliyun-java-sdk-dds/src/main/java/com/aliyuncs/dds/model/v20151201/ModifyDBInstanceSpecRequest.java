@@ -61,6 +61,8 @@ public class ModifyDBInstanceSpecRequest extends RpcAcsRequest<ModifyDBInstanceS
 
 	private String replicationFactor;
 
+	private String deleteRoleIds;
+
 	private String effectiveTime;
 
 	private String dBInstanceId;
@@ -278,6 +280,17 @@ public class ModifyDBInstanceSpecRequest extends RpcAcsRequest<ModifyDBInstanceS
 		this.replicationFactor = replicationFactor;
 		if(replicationFactor != null){
 			putQueryParameter("ReplicationFactor", replicationFactor);
+		}
+	}
+
+	public String getDeleteRoleIds() {
+		return this.deleteRoleIds;
+	}
+
+	public void setDeleteRoleIds(String deleteRoleIds) {
+		this.deleteRoleIds = deleteRoleIds;
+		if(deleteRoleIds != null){
+			putQueryParameter("DeleteRoleIds", deleteRoleIds);
 		}
 	}
 

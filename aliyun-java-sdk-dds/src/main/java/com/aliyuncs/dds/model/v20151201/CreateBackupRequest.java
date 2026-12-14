@@ -38,6 +38,8 @@ public class CreateBackupRequest extends RpcAcsRequest<CreateBackupResponse> {
 	private String backupMethod;
 
 	private Long backupRetentionPeriod;
+
+	private String comment;
 	public CreateBackupRequest() {
 		super("Dds", "2015-12-01", "CreateBackup", "dds");
 		setMethod(MethodType.POST);
@@ -121,6 +123,17 @@ public class CreateBackupRequest extends RpcAcsRequest<CreateBackupResponse> {
 		this.backupRetentionPeriod = backupRetentionPeriod;
 		if(backupRetentionPeriod != null){
 			putQueryParameter("BackupRetentionPeriod", backupRetentionPeriod.toString());
+		}
+	}
+
+	public String getComment() {
+		return this.comment;
+	}
+
+	public void setComment(String comment) {
+		this.comment = comment;
+		if(comment != null){
+			putQueryParameter("Comment", comment);
 		}
 	}
 

@@ -34,6 +34,8 @@ public class DescribeKernelReleaseNotesRequest extends RpcAcsRequest<DescribeKer
 	private String ownerAccount;
 
 	private Long ownerId;
+
+	private String characterType;
 	public DescribeKernelReleaseNotesRequest() {
 		super("Dds", "2015-12-01", "DescribeKernelReleaseNotes", "dds");
 		setMethod(MethodType.POST);
@@ -95,6 +97,17 @@ public class DescribeKernelReleaseNotesRequest extends RpcAcsRequest<DescribeKer
 		this.ownerId = ownerId;
 		if(ownerId != null){
 			putQueryParameter("OwnerId", ownerId.toString());
+		}
+	}
+
+	public String getCharacterType() {
+		return this.characterType;
+	}
+
+	public void setCharacterType(String characterType) {
+		this.characterType = characterType;
+		if(characterType != null){
+			putQueryParameter("CharacterType", characterType);
 		}
 	}
 
