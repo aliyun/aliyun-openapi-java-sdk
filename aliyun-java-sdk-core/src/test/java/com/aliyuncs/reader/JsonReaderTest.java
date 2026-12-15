@@ -303,4 +303,97 @@ public class JsonReaderTest {
         Assert.assertEquals("e-", result);
     }
 
+    @Test
+    public void unicodeEscapeAmpersandTest() {
+        // Reproduces KMS SecretData corruption: "a\u0026b" must become a&b, not au0026b
+        String json = "{\"SecretData\":\"a\\u0026b\"}";
+        Map<String, String> result = new JsonReader().read(json, "GetSecretValueResponse");
+        Assert.assertEquals("a&b", result.get("GetSecretValueResponse.SecretData"));
+    }
+
+    @Test
+    public void unicodeEscapeChineseAndEmojiTest() {
+        // 中文 = \u4e2d\u6587; grinning face emoji via UTF-16 surrogate pair \uD83D\uDE00
+        String json = "{\"SecretData\":\"\\u4e2d\\u6587\\uD83D\\uDE00\"}";
+        Map<String, String> result = new JsonReader().read(json, "GetSecretValueResponse");
+        Assert.assertEquals("中文\uD83D\uDE00", result.get("GetSecretValueResponse.SecretData"));
+    }
+
+    @Test
+    public void unicodeEscapeUppercaseHexTest() {
+        String json = "{\"SecretData\":\"\\u0026\\u4E2D\"}";
+        Map<String, String> result = new JsonReader().read(json, "GetSecretValueResponse");
+        Assert.assertEquals("&中", result.get("GetSecretValueResponse.SecretData"));
+    }
+
+    @Test
+    public void unescapedPlainTextPreservedTest() {
+        String json = "{\"SecretData\":\"a&b中文\"}";
+        Map<String, String> result = new JsonReader().read(json, "GetSecretValueResponse");
+        Assert.assertEquals("a&b中文", result.get("GetSecretValueResponse.SecretData"));
+    }
+
+    @Test
+    public void existingEscapesStillWorkTest() {
+        String json = "{\"v\":\"quote=\\\" bs=\\\\ slash=\\/ tab=\\t nl=\\n cr=\\r bs=\\b ff=\\f\"}";
+        Map<String, String> result = new JsonReader().read(json, "Resp");
+        Assert.assertEquals("quote=\" bs=\\ slash=/ tab=\t nl=\n cr=\r bs=\b ff=\f", result.get("Resp.v"));
+    }
+
+    @Test
+    public void unknownEscapeDropsBackslashTest() {
+        // Legacy behavior for non-unicode unknown escapes: drop backslash, keep the char
+        String json = "{\"v\":\"a\\xb\"}";
+        Map<String, String> result = new JsonReader().read(json, "Resp");
+        Assert.assertEquals("axb", result.get("Resp.v"));
+    }
+
+    @Test
+    public void kmsGetSecretValueSecretDataRoundTripTest() {
+        // Simulated KMS GetSecretValue JSON body through the old JsonReader path
+        String body = "{"
+                + "\"RequestId\":\"req-1\","
+                + "\"SecretName\":\"demo\","
+                + "\"SecretData\":\"pass\\u0026word\\u4e2d\\uD83D\\uDE00\","
+                + "\"SecretDataType\":\"text\""
+                + "}";
+        Map<String, String> map = new JsonReader().read(body, "GetSecretValueResponse");
+        Assert.assertEquals("pass&word中\uD83D\uDE00", map.get("GetSecretValueResponse.SecretData"));
+        Assert.assertEquals("demo", map.get("GetSecretValueResponse.SecretName"));
+        Assert.assertEquals("req-1", map.get("GetSecretValueResponse.RequestId"));
+    }
+
+    @Test
+    public void errorMessageUnicodeEscapeTest() {
+        String body = "{\"RequestId\":\"r1\",\"Code\":\"InvalidParameter\","
+                + "\"Message\":\"bad value a\\u0026b \\u4e2d\\u6587\"}";
+        Map<String, String> map = new JsonReader().read(body, "Error");
+        Assert.assertEquals("bad value a&b 中文", map.get("Error.Message"));
+        Assert.assertEquals("InvalidParameter", map.get("Error.Code"));
+    }
+
+    @Test
+    public void invalidUnicodeEscapeThrowsTest() throws Exception {
+        JsonReader reader = new JsonReader();
+        Method processString = JsonReader.class.getDeclaredMethod("processString");
+        Field c = JsonReader.class.getDeclaredField("c");
+        Field ct = JsonReader.class.getDeclaredField("ct");
+        Field stringBuffer = JsonReader.class.getDeclaredField("stringBuffer");
+        processString.setAccessible(true);
+        c.setAccessible(true);
+        ct.setAccessible(true);
+        stringBuffer.setAccessible(true);
+        stringBuffer.set(reader, new StringBuffer());
+        // After opening quote: backslash-u + non-hex digits — invalid escape
+        ct.set(reader, new StringCharacterIterator("\\uXXGG\""));
+        c.set(reader, '\\');
+        try {
+            processString.invoke(reader);
+            Assert.fail("expected IllegalArgumentException");
+        } catch (InvocationTargetException e) {
+            Assert.assertTrue(e.getCause() instanceof IllegalArgumentException);
+            Assert.assertTrue(e.getCause().getMessage().contains("unicode escape"));
+        }
+    }
+
 }

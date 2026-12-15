@@ -348,9 +348,13 @@ public class JsonReader implements Reader {
         while (c != '"') {
             if (c == '\\') {
                 nextChar();
-                Object value = escapes.get(Character.valueOf(c));
-                if (value != null) {
-                    addChar(((Character) value).charValue());
+                if (c == 'u') {
+                    appendUnicodeEscape();
+                } else {
+                    Object value = escapes.get(Character.valueOf(c));
+                    if (value != null) {
+                        addChar(((Character) value).charValue());
+                    }
                 }
             } else {
                 addChar();
@@ -358,6 +362,24 @@ public class JsonReader implements Reader {
         }
         nextChar();
         return stringBuffer.toString();
+    }
+
+    /**
+     * Decode a JSON unicode escape (backslash-u + 4 hex digits), including UTF-16 surrogate halves for emoji.
+     * Caller has already consumed the backslash and left {@code c} on {@code 'u'}.
+     */
+    private void appendUnicodeEscape() {
+        int value = 0;
+        for (int i = 0; i < 4; i++) {
+            nextChar();
+            int digit = Character.digit(c, 16);
+            if (digit < 0) {
+                throw new IllegalArgumentException("Invalid JSON unicode escape");
+            }
+            value = (value << 4) + digit;
+        }
+        stringBuffer.append((char) value);
+        nextChar();
     }
 
     private void addChar(char ch) {
