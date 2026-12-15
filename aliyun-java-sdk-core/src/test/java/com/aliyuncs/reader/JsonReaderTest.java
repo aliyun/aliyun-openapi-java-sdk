@@ -312,6 +312,13 @@ public class JsonReaderTest {
     }
 
     @Test
+    public void escapedBackslashPreservesLiteralUnicodeSequence() {
+        String json = "{\"SecretData\":\"a\\\\u0026b\"}";
+        Map<String, String> result = new JsonReader().read(json, "GetSecretValueResponse");
+        Assert.assertEquals("a\\u0026b", result.get("GetSecretValueResponse.SecretData"));
+    }
+
+    @Test
     public void unicodeEscapeChineseAndEmojiTest() {
         // 中文 = \u4e2d\u6587; grinning face emoji via UTF-16 surrogate pair \uD83D\uDE00
         String json = "{\"SecretData\":\"\\u4e2d\\u6587\\uD83D\\uDE00\"}";
