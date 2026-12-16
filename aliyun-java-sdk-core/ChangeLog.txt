@@ -1,4 +1,13 @@
-﻿2026-06-26 Version:4.7.10
+﻿2026-12-16 Version:4.8.0
+1.Add opt-in Signature V4 (ACS4-HMAC-SHA256) for RPC, ROA, and CommonRequest with AccessKey and STS credentials (#996, 3c543d54a9).
+  Enable V4 per client or per request. Use an explicit region for signing, or infer it from the endpoint when a region is absent. An optional endpoint suffix is available for region inference.
+2.Fix Unicode escape decoding in legacy JSON responses, including KMS GetSecretValue SecretData and JSON API errors (#997, b0c407168a).
+  Decode valid Unicode escapes and surrogate pairs. Keep literal backslash sequences and retain legacy handling of malformed escapes, unpaired surrogates, and escaped path separators in object keys.
+  Check exact Code and Message matches used for error handling, retries, and alerts. For example, a JSON Message of "a\u0026b" now yields a&b.
+  For HTTP 400 signature errors, decoding Message can activate the existing SDK.InvalidAccessKeySecret mapping when the server and local strings to sign match. If either string is missing, the SDK returns the service error as ClientException.
+  Cover the legacy parser, HTTP 200/400/500 responses, and signature error mapping with regression tests.
+
+2026-06-26 Version:4.7.10
 1.Support env to disable location request.
 
 2026-06-24 Version:4.7.9
