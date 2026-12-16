@@ -380,27 +380,11 @@ public class JsonReaderTest {
     }
 
     @Test
-    public void invalidUnicodeEscapeThrowsTest() throws Exception {
-        JsonReader reader = new JsonReader();
-        Method processString = JsonReader.class.getDeclaredMethod("processString");
-        Field c = JsonReader.class.getDeclaredField("c");
-        Field ct = JsonReader.class.getDeclaredField("ct");
-        Field stringBuffer = JsonReader.class.getDeclaredField("stringBuffer");
-        processString.setAccessible(true);
-        c.setAccessible(true);
-        ct.setAccessible(true);
-        stringBuffer.setAccessible(true);
-        stringBuffer.set(reader, new StringBuffer());
-        // After opening quote: backslash-u + non-hex digits — invalid escape
-        ct.set(reader, new StringCharacterIterator("\\uXXGG\""));
-        c.set(reader, '\\');
-        try {
-            processString.invoke(reader);
-            Assert.fail("expected IllegalArgumentException");
-        } catch (InvocationTargetException e) {
-            Assert.assertTrue(e.getCause() instanceof IllegalArgumentException);
-            Assert.assertTrue(e.getCause().getMessage().contains("unicode escape"));
-        }
+    public void invalidUnicodeEscapesPreserveLegacyText() {
+        String body = "{\"v\":\"\\u00\\n\\u００２６\\u12\",\"RequestId\":\"r1\"}";
+        Map<String, String> result = new JsonReader().read(body, "Resp");
+        Assert.assertEquals("u00\nu００２６u12", result.get("Resp.v"));
+        Assert.assertEquals("r1", result.get("Resp.RequestId"));
     }
 
 }

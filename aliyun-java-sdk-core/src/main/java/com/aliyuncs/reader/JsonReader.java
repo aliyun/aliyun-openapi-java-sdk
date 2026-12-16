@@ -369,12 +369,15 @@ public class JsonReader implements Reader {
      * Caller has already consumed the backslash and left {@code c} on {@code 'u'}.
      */
     private void appendUnicodeEscape() {
+        int escapeStart = ct.getIndex();
         int value = 0;
         for (int i = 0; i < 4; i++) {
             nextChar();
             int digit = Character.digit(c, 16);
-            if (digit < 0) {
-                throw new IllegalArgumentException("Invalid JSON unicode escape");
+            if (digit < 0 || c > 0x7f) {
+                // JSON uses ASCII hex digits. Resume at 'u' to retain the legacy text after the backslash.
+                c = ct.setIndex(escapeStart);
+                return;
             }
             value = (value << 4) + digit;
         }
