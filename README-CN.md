@@ -38,6 +38,15 @@
 
 需要启用签名 V4 时，请参见 [Java V1 SDK 签名 V4 配置与示例](./aliyun-java-sdk-core/README-V4.md)。
 
+## Core 4.8.0 起的 JSON 响应兼容性说明
+
+从 `com.aliyun:aliyun-java-sdk-core` **4.8.0** 起，Java V1 SDK 的旧版 JSON 解析器会解码响应字符串中的合法 Unicode 转义。影响范围包括使用该解析器填充的响应模型（例如 KMS `GetSecretValue` 的 `SecretData`）和 JSON 错误响应。
+
+- **字符串值**。响应 JSON 中的 `"a\u0026b"` 解析为 `a&b`，`"a\\u0026b"` 则解析为字面文本 `a\u0026b`。
+- **错误匹配**。响应 JSON 中的 `Code` 若写成 `"\u0046orbidden"`，`getErrCode()` 会从旧版的 `u0046orbidden` 变为 `Forbidden`。`Message` 解码也可能改变 `getErrMsg()` 和 `getMessage()` 的返回值。升级前请检查异常处理、重试和告警中写死的字符串匹配。
+- **HTTP 400 签名错误**。如果 `Message` 解码后，服务端待签名串与本地一致，SDK 可能将 `SignatureDoesNotMatch` 或 `IncompleteSignature` 映射为 `SDK.InvalidAccessKeySecret`，即使服务端的 `Code` 中没有转义。如果缺少任一待签名串，SDK 会通过 `ClientException` 返回服务端错误。
+- **旧版解析兼容**。非法转义（例如 `\u00zz`）和孤立 UTF-16 代理码元（例如 `\uD800`）沿用旧版文本结果，分别为 `u00zz` 和 `uD800`。对象键中转义的路径分隔符（`.`、`[`、`]`）在扁平化字段路径中沿用旧版表示。
+
 ## 环境要求
 
 1. 要使用 Alibaba Cloud SDK for Java ，您需要一个云账号以及一对`Access Key ID`和`Access Key Secret`。 请在阿里云控制台中的[RAM管理页面](https://ram.console.aliyun.com)上创建和查看您的Access Key，或者联系您的系统管理员。
