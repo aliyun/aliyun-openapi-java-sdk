@@ -225,7 +225,8 @@ public class DefaultAcsClient implements IAcsClient {
             if (500 <= baseResponse.getStatus()) {
                 throw new ServerException(error.getErrorCode(), error.getErrorMessage(), error.getRequestId());
             } else if (400 == baseResponse.getStatus() && ("IncompleteSignature".equals(error.getErrorCode())
-                    || "SignatureDoesNotMatch".equals(error.getErrorCode()))) {
+                    || "SignatureDoesNotMatch".equals(error.getErrorCode()))
+                    && error.getErrorMessage() != null && request.strToSign != null) {
                 String errorMessage = error.getErrorMessage();
                 Pattern startPattern = Pattern.compile(SIGNATURE_BEGIN);
                 Matcher startMatcher = startPattern.matcher(errorMessage);

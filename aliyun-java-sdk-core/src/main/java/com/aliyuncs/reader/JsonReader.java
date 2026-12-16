@@ -113,7 +113,7 @@ public class JsonReader implements Reader {
                 token = ARRAY_END_TOKEN;
                 break;
             case '"':
-                token = processString();
+                token = processString(false);
                 break;
             case ',':
                 token = COMMA_TOKEN;
@@ -172,7 +172,7 @@ public class JsonReader implements Reader {
                 token = ARRAY_END_TOKEN;
                 break;
             case '"':
-                token = processString();
+                token = processString(false);
                 break;
             case ',':
                 token = COMMA_TOKEN;
@@ -208,8 +208,18 @@ public class JsonReader implements Reader {
         return token;
     }
 
+    private Object readObjectKey(String baseKey, boolean hideArrayItemName) {
+        skipWhiteSpace();
+        if (c == '"') {
+            nextChar();
+            token = processString(true);
+            return token;
+        }
+        return hideArrayItemName ? readJsonForHideItem(baseKey) : readJson(baseKey);
+    }
+
     private void processObject(String baseKey) {
-        String key = baseKey + "." + readJson(baseKey);
+        String key = baseKey + "." + readObjectKey(baseKey, false);
         while (!token.equals(OBJECT_END_TOKEN)) {
             readJson(key);
             if (!token.equals(OBJECT_END_TOKEN)) {
@@ -219,7 +229,7 @@ public class JsonReader implements Reader {
                 }
 
                 if (readJson(key) == COMMA_TOKEN) {
-                    key = String.valueOf(readJson(key));
+                    key = String.valueOf(readObjectKey(key, false));
                     key = baseKey + "." + key;
                 }
             }
@@ -227,7 +237,7 @@ public class JsonReader implements Reader {
     }
 
     private void processObjectForHideItemName(String baseKey) {
-        String key = baseKey + "." + readJsonForHideItem(baseKey);
+        String key = baseKey + "." + readObjectKey(baseKey, true);
         while (!token.equals(OBJECT_END_TOKEN)) {
             readJsonForHideItem(key);
             if (!token.equals(OBJECT_END_TOKEN)) {
@@ -237,7 +247,7 @@ public class JsonReader implements Reader {
                 }
 
                 if (readJson(key) == COMMA_TOKEN) {
-                    key = String.valueOf(readJson(key));
+                    key = String.valueOf(readObjectKey(key, false));
                     key = baseKey + "." + key;
                 }
             }
@@ -343,13 +353,17 @@ public class JsonReader implements Reader {
         return c;
     }
 
-    private Object processString() {
+    private Object processString(boolean objectKey) {
         stringBuffer.setLength(0);
         while (c != '"') {
             if (c == '\\') {
                 nextChar();
                 if (c == 'u') {
-                    appendUnicodeEscape();
+                    int escapeStart = ct.getIndex();
+                    if (!appendUnicodeEscape(objectKey)) {
+                        // Resume at 'u' to keep the legacy text after the backslash.
+                        c = ct.setIndex(escapeStart);
+                    }
                 } else {
                     Object value = escapes.get(Character.valueOf(c));
                     if (value != null) {
@@ -364,25 +378,45 @@ public class JsonReader implements Reader {
         return stringBuffer.toString();
     }
 
-    /**
-     * Decode a JSON unicode escape (backslash-u + 4 hex digits), including UTF-16 surrogate halves for emoji.
-     * Caller has already consumed the backslash and left {@code c} on {@code 'u'}.
-     */
-    private void appendUnicodeEscape() {
-        int escapeStart = ct.getIndex();
+    private boolean appendUnicodeEscape(boolean objectKey) {
+        int value = readUnicodeCodeUnit();
+        if (value < 0) {
+            return false;
+        }
+
+        char first = (char) value;
+        // Keep escaped path separators in object keys compatible with the flattened map format.
+        if (objectKey && (first == '.' || first == '[' || first == ']')) {
+            return false;
+        }
+        if (Character.isLowSurrogate(first)) {
+            return false;
+        }
+        if (Character.isHighSurrogate(first)) {
+            int second = c == '\\' && nextChar() == 'u' ? readUnicodeCodeUnit() : -1;
+            if (second < 0 || !Character.isLowSurrogate((char) second)) {
+                return false;
+            }
+            stringBuffer.append(first).append((char) second);
+        } else {
+            stringBuffer.append(first);
+        }
+        return true;
+    }
+
+    // Read the four ASCII hex digits after 'u' and advance to the next character.
+    private int readUnicodeCodeUnit() {
         int value = 0;
         for (int i = 0; i < 4; i++) {
             nextChar();
             int digit = Character.digit(c, 16);
             if (digit < 0 || c > 0x7f) {
-                // JSON uses ASCII hex digits. Resume at 'u' to retain the legacy text after the backslash.
-                c = ct.setIndex(escapeStart);
-                return;
+                return -1;
             }
             value = (value << 4) + digit;
         }
-        stringBuffer.append((char) value);
         nextChar();
+        return value;
     }
 
     private void addChar(char ch) {

@@ -64,20 +64,64 @@ public class JsonReaderKmsSecretDataTest {
         assertErrorResponse(500, body, ServerException.class, "Serviceu12", "failed: au00zzb");
     }
 
-    private static void assertErrorResponse(int status, String body, Class<? extends ClientException> exceptionType,
-                                            String code, String message) {
+    @Test
+    public void signatureErrorWithoutMessageKeepsTheServiceCode() {
+        String body = "{\"Code\":\"\\u0053ignatureDoesNotMatch\",\"RequestId\":\"err-1\"}";
+
+        assertErrorResponse(400, body, ClientException.class, "SignatureDoesNotMatch", null, "GET&%2F");
+    }
+
+    @Test
+    public void signatureErrorWithoutLocalSignatureKeepsTheServiceCode() {
+        String body = "{\"Code\":\"IncompleteSignature\",\"Message\":\"string to sign is:GET\\u0026%2F\","
+                + "\"RequestId\":\"err-1\"}";
+
+        assertErrorResponse(400, body, ClientException.class, "IncompleteSignature", "string to sign is:GET&%2F");
+    }
+
+    @Test
+    public void decodedSignatureMessageCanMatchTheLocalSignature() {
+        String body = "{\"Code\":\"SignatureDoesNotMatch\",\"Message\":\"string to sign is:GET\\u0026%2F\","
+                + "\"RequestId\":\"err-1\"}";
+
+        assertErrorResponse(400, body, ClientException.class, "SDK.InvalidAccessKeySecret",
+                "Specified Access Key Secret is not valid.", "GET&%2F");
+    }
+
+    @Test
+    public void escapedBracketsInAccessDeniedDetailPreserveTheError() {
+        String body = "{\"Code\":\"Forbidden\",\"Message\":\"denied\",\"RequestId\":\"err-1\","
+                + "\"AccessDeniedDetail\":{\"k\\u005Bx\\u005D\":\"detail\"}}";
+
+        ClientException error = assertErrorResponse(400, body, ClientException.class, "Forbidden", "denied");
+        Assert.assertEquals("detail", error.getAccessDeniedDetail().get("ku005Bxu005D"));
+    }
+
+    private static ClientException assertErrorResponse(int status, String body,
+            Class<? extends ClientException> exceptionType, String code, String message) {
+        return assertErrorResponse(status, body, exceptionType, code, message, null);
+    }
+
+    private static ClientException assertErrorResponse(int status, String body,
+            Class<? extends ClientException> exceptionType, String code, String message, String signature) {
         try {
-            getAcsResponse(status, body);
-            Assert.fail("Expected " + exceptionType.getSimpleName());
+            getAcsResponse(status, body, signature);
+            throw new AssertionError("Expected " + exceptionType.getSimpleName());
         } catch (ClientException exception) {
             Assert.assertEquals(exceptionType, exception.getClass());
             Assert.assertEquals(code, exception.getErrCode());
             Assert.assertEquals(message, exception.getErrMsg());
             Assert.assertEquals("err-1", exception.getRequestId());
+            return exception;
         }
     }
 
-    private static GetSecretValueResponseFixture getAcsResponse(final int status, final String body) throws ClientException {
+    private static GetSecretValueResponseFixture getAcsResponse(int status, String body) throws ClientException {
+        return getAcsResponse(status, body, null);
+    }
+
+    private static GetSecretValueResponseFixture getAcsResponse(final int status, final String body,
+            final String signature) throws ClientException {
         DefaultAcsClient client = new DefaultAcsClient(DefaultProfile.getProfile("cn-hangzhou"),
                 new BasicCredentials("example-ak", "example-sk")) {
             @Override
@@ -91,6 +135,10 @@ public class JsonReaderKmsSecretDataTest {
         try {
             return client.getAcsResponse(new RpcAcsRequest<GetSecretValueResponseFixture>(
                     "Kms", "2016-01-20", "GetSecretValue") {
+                {
+                    strToSign = signature;
+                }
+
                 @Override
                 public Class<GetSecretValueResponseFixture> getResponseClass() {
                     return GetSecretValueResponseFixture.class;

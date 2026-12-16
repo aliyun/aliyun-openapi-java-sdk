@@ -380,6 +380,26 @@ public class JsonReaderTest {
     }
 
     @Test
+    public void escapedPathSeparatorsInKeysKeepLegacyFieldPaths() {
+        String body = "{\"\\u0041\\u002eB\":\"literal\",\"A\":{\"B\":\"nested\"},\"A\\u005b0\\u005d\":\"brackets\","
+                + "\"Value\":\"a\\u002eb\\u005b0\\u005d\"}";
+        Map<String, String> fields = new JsonReader().read(body, "Resp");
+        Assert.assertEquals("literal", fields.get("Resp.Au002eB"));
+        Assert.assertEquals("nested", fields.get("Resp.A.B"));
+        Assert.assertEquals("brackets", fields.get("Resp.Au005b0u005d"));
+        Assert.assertEquals("a.b[0]", fields.get("Resp.Value"));
+
+        Assert.assertEquals(fields, new JsonReader().readForHideArrayItem(body, "Resp"));
+    }
+
+    @Test
+    public void unpairedSurrogatesPreserveLegacyText() {
+        String body = "{\"v\":\"a\\uD800b\\uDC00\\uD800\\u0026\\uD83D\\uDE00\\uD801\"}";
+        Map<String, String> fields = new JsonReader().read(body, "Resp");
+        Assert.assertEquals("auD800buDC00uD800&\uD83D\uDE00uD801", fields.get("Resp.v"));
+    }
+
+    @Test
     public void invalidUnicodeEscapesPreserveLegacyText() {
         String body = "{\"v\":\"\\u00\\n\\u００２６\\u12\",\"RequestId\":\"r1\"}";
         Map<String, String> result = new JsonReader().read(body, "Resp");
