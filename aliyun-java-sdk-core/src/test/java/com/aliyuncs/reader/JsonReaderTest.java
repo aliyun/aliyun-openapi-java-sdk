@@ -303,4 +303,108 @@ public class JsonReaderTest {
         Assert.assertEquals("e-", result);
     }
 
+    @Test
+    public void unicodeEscapeAmpersandTest() {
+        // Reproduces KMS SecretData corruption: "a\u0026b" must become a&b, not au0026b
+        String json = "{\"SecretData\":\"a\\u0026b\"}";
+        Map<String, String> result = new JsonReader().read(json, "GetSecretValueResponse");
+        Assert.assertEquals("a&b", result.get("GetSecretValueResponse.SecretData"));
+    }
+
+    @Test
+    public void escapedBackslashPreservesLiteralUnicodeSequence() {
+        String json = "{\"SecretData\":\"a\\\\u0026b\"}";
+        Map<String, String> result = new JsonReader().read(json, "GetSecretValueResponse");
+        Assert.assertEquals("a\\u0026b", result.get("GetSecretValueResponse.SecretData"));
+    }
+
+    @Test
+    public void unicodeEscapeChineseAndEmojiTest() {
+        // 中文 = \u4e2d\u6587; grinning face emoji via UTF-16 surrogate pair \uD83D\uDE00
+        String json = "{\"SecretData\":\"\\u4e2d\\u6587\\uD83D\\uDE00\"}";
+        Map<String, String> result = new JsonReader().read(json, "GetSecretValueResponse");
+        Assert.assertEquals("中文\uD83D\uDE00", result.get("GetSecretValueResponse.SecretData"));
+    }
+
+    @Test
+    public void unicodeEscapeUppercaseHexTest() {
+        String json = "{\"SecretData\":\"\\u0026\\u4E2D\"}";
+        Map<String, String> result = new JsonReader().read(json, "GetSecretValueResponse");
+        Assert.assertEquals("&中", result.get("GetSecretValueResponse.SecretData"));
+    }
+
+    @Test
+    public void unescapedPlainTextPreservedTest() {
+        String json = "{\"SecretData\":\"a&b中文\"}";
+        Map<String, String> result = new JsonReader().read(json, "GetSecretValueResponse");
+        Assert.assertEquals("a&b中文", result.get("GetSecretValueResponse.SecretData"));
+    }
+
+    @Test
+    public void existingEscapesStillWorkTest() {
+        String json = "{\"v\":\"quote=\\\" bs=\\\\ slash=\\/ tab=\\t nl=\\n cr=\\r bs=\\b ff=\\f\"}";
+        Map<String, String> result = new JsonReader().read(json, "Resp");
+        Assert.assertEquals("quote=\" bs=\\ slash=/ tab=\t nl=\n cr=\r bs=\b ff=\f", result.get("Resp.v"));
+    }
+
+    @Test
+    public void unknownEscapeDropsBackslashTest() {
+        // Legacy behavior for non-unicode unknown escapes: drop backslash, keep the char
+        String json = "{\"v\":\"a\\xb\"}";
+        Map<String, String> result = new JsonReader().read(json, "Resp");
+        Assert.assertEquals("axb", result.get("Resp.v"));
+    }
+
+    @Test
+    public void kmsGetSecretValueSecretDataRoundTripTest() {
+        // Simulated KMS GetSecretValue JSON body through the old JsonReader path
+        String body = "{"
+                + "\"RequestId\":\"req-1\","
+                + "\"SecretName\":\"demo\","
+                + "\"SecretData\":\"pass\\u0026word\\u4e2d\\uD83D\\uDE00\","
+                + "\"SecretDataType\":\"text\""
+                + "}";
+        Map<String, String> map = new JsonReader().read(body, "GetSecretValueResponse");
+        Assert.assertEquals("pass&word中\uD83D\uDE00", map.get("GetSecretValueResponse.SecretData"));
+        Assert.assertEquals("demo", map.get("GetSecretValueResponse.SecretName"));
+        Assert.assertEquals("req-1", map.get("GetSecretValueResponse.RequestId"));
+    }
+
+    @Test
+    public void errorMessageUnicodeEscapeTest() {
+        String body = "{\"RequestId\":\"r1\",\"Code\":\"InvalidParameter\","
+                + "\"Message\":\"bad value a\\u0026b \\u4e2d\\u6587\"}";
+        Map<String, String> map = new JsonReader().read(body, "Error");
+        Assert.assertEquals("bad value a&b 中文", map.get("Error.Message"));
+        Assert.assertEquals("InvalidParameter", map.get("Error.Code"));
+    }
+
+    @Test
+    public void escapedPathSeparatorsInKeysKeepLegacyFieldPaths() {
+        String body = "{\"\\u0041\\u002eB\":\"literal\",\"A\":{\"B\":\"nested\"},\"A\\u005b0\\u005d\":\"brackets\","
+                + "\"Value\":\"a\\u002eb\\u005b0\\u005d\"}";
+        Map<String, String> fields = new JsonReader().read(body, "Resp");
+        Assert.assertEquals("literal", fields.get("Resp.Au002eB"));
+        Assert.assertEquals("nested", fields.get("Resp.A.B"));
+        Assert.assertEquals("brackets", fields.get("Resp.Au005b0u005d"));
+        Assert.assertEquals("a.b[0]", fields.get("Resp.Value"));
+
+        Assert.assertEquals(fields, new JsonReader().readForHideArrayItem(body, "Resp"));
+    }
+
+    @Test
+    public void unpairedSurrogatesPreserveLegacyText() {
+        String body = "{\"v\":\"a\\uD800b\\uDC00\\uD800\\u0026\\uD83D\\uDE00\\uD801\"}";
+        Map<String, String> fields = new JsonReader().read(body, "Resp");
+        Assert.assertEquals("auD800buDC00uD800&\uD83D\uDE00uD801", fields.get("Resp.v"));
+    }
+
+    @Test
+    public void invalidUnicodeEscapesPreserveLegacyText() {
+        String body = "{\"v\":\"\\u00\\n\\u００２６\\u12\",\"RequestId\":\"r1\"}";
+        Map<String, String> result = new JsonReader().read(body, "Resp");
+        Assert.assertEquals("u00\nu００２６u12", result.get("Resp.v"));
+        Assert.assertEquals("r1", result.get("Resp.RequestId"));
+    }
+
 }

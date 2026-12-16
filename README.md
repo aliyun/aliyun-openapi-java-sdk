@@ -38,6 +38,15 @@ If you have any problem while using Alibaba Cloud SDK for Java (V1.0), please [s
 - **V2.0 Documentation**: [https://help.aliyun.com/zh/sdk/developer-reference/v2-java-sdk](https://help.aliyun.com/zh/sdk/developer-reference/v2-java-sdk)
 - **V1/V2 SDK Differences**: [https://help.aliyun.com/zh/sdk/product-overview/differences-between-v1-and-v2-sdks](https://help.aliyun.com/zh/sdk/product-overview/differences-between-v1-and-v2-sdks)
 
+## JSON response compatibility starting with Core 4.8.0
+
+Starting with `com.aliyun:aliyun-java-sdk-core` **4.8.0**, the Java V1 SDK's legacy JSON reader decodes valid Unicode escapes in response strings. This affects response models that use the legacy reader, including KMS `GetSecretValue` (`SecretData`), and JSON error responses.
+
+- **Decoded values.** A JSON value of `"a\u0026b"` is returned as `a&b`. A JSON value of `"a\\u0026b"` is returned as the literal text `a\u0026b`.
+- **Error matching.** JSON `Code` written as `"\u0046orbidden"` now yields `Forbidden` where earlier versions yielded `u0046orbidden`. Decoded `Message` values can also change `getErrMsg()` and `getMessage()`. Check exact string matches used for error handling, retries, and alerts before upgrading.
+- **HTTP 400 signature errors.** If decoding `Message` makes the server's string to sign match the local one, the SDK can report `SDK.InvalidAccessKeySecret` for `SignatureDoesNotMatch` or `IncompleteSignature`, even when the service's `Code` contains no escapes. If either string is missing, the SDK reports the service error through `ClientException`.
+- **Legacy parsing cases.** Malformed escapes such as `\u00zz` and unpaired UTF-16 surrogates such as `\uD800` keep their legacy text (`u00zz` and `uD800`). Escaped path separators (`.`, `[`, `]`) in object keys keep their legacy representation in the flattened field map.
+
 ## Requirements
 
 - To use Alibaba Cloud SDK for Java, you must have an Alibaba Cloud account as well as an `AccessKey ID` and an `AccessKey Secret`. Create and view your AccessKey on the [RAM console](https://ram.console.aliyun.com "RAM console") or contact your system administrator.
