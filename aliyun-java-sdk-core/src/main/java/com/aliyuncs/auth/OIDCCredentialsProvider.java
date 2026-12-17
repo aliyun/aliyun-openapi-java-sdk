@@ -41,6 +41,7 @@ public class OIDCCredentialsProvider implements AlibabaCloudCredentialsProvider 
     }
 
     private String oidcTokenFilePath;
+    private String oidcSource = "p";
     String getOidcTokenFilePath() {
         return oidcTokenFilePath;
     }
@@ -86,6 +87,7 @@ public class OIDCCredentialsProvider implements AlibabaCloudCredentialsProvider 
             throw new ClientException("OIDCProviderArn does not exist and env ALIBABA_CLOUD_OIDC_PROVIDER_ARN is null.");
         }
 
+        this.oidcSource = StringUtils.isEmpty(oidcTokenFilePath) ? "e" : "p";
         this.oidcTokenFilePath = !StringUtils.isEmpty(oidcTokenFilePath) ? oidcTokenFilePath : AuthUtils.getEnvironmentOIDCTokenFilePath();
         if (StringUtils.isEmpty(this.oidcTokenFilePath)) {
             throw new ClientException("OIDCTokenFilePath does not exist and env ALIBABA_CLOUD_OIDC_TOKEN_FILE is null.");
@@ -125,6 +127,7 @@ public class OIDCCredentialsProvider implements AlibabaCloudCredentialsProvider 
             throw new IllegalArgumentException("OIDCProviderArn or environment variable ALIBABA_CLOUD_OIDC_PROVIDER_ARN cannot be empty.");
         }
 
+        this.oidcSource = builder.oidcTokenFilePath == null ? "e" : builder.oidcSource;
         this.oidcTokenFilePath = builder.oidcTokenFilePath == null ? AuthUtils.getEnvironmentOIDCTokenFilePath() : builder.oidcTokenFilePath;
         if (StringUtils.isEmpty(this.oidcTokenFilePath)) {
             throw new IllegalArgumentException("OIDCTokenFilePath or environment variable ALIBABA_CLOUD_OIDC_TOKEN_FILE cannot be empty.");
@@ -152,12 +155,12 @@ public class OIDCCredentialsProvider implements AlibabaCloudCredentialsProvider 
     public AlibabaCloudCredentials getCredentials() throws ClientException, ServerException {
         if (credentials == null || credentials.willSoonExpire()) {
             String body = this.invokeAssumeRoleWithOIDC();
-            credentials = parseCredentials(body, this.durationSeconds);
+            credentials = parseCredentials(body, this.durationSeconds, this.oidcSource);
         }
         return credentials;
     }
 
-    private static BasicSessionCredentials parseCredentials(String body, long durationSeconds) throws ClientException {
+    private static BasicSessionCredentials parseCredentials(String body, long durationSeconds, String source) throws ClientException {
         Gson gson = new Gson();
         Map<String, Object> map = gson.fromJson(body, Map.class);
         if (null == map) {
@@ -167,7 +170,7 @@ public class OIDCCredentialsProvider implements AlibabaCloudCredentialsProvider 
             String accessKeyId = result.get("AccessKeyId");
             String accessKeySecret = result.get("AccessKeySecret");
             String securityToken = result.get("SecurityToken");
-            return new BasicSessionCredentials(accessKeyId, accessKeySecret, securityToken, durationSeconds);
+            return new BasicSessionCredentials(accessKeyId, accessKeySecret, securityToken, durationSeconds, source + ",o,w,t");
         } else {
             throw new ClientException("AssumeRoleWithOIDC failed: " + body);
         }
@@ -254,6 +257,7 @@ public class OIDCCredentialsProvider implements AlibabaCloudCredentialsProvider 
         private String roleArn;
         private String oidcProviderArn;
         private String oidcTokenFilePath;
+        private String oidcSource = "p";
         private String policy;
         private Integer connectionTimeout;
         private Integer readTimeout;
@@ -307,6 +311,11 @@ public class OIDCCredentialsProvider implements AlibabaCloudCredentialsProvider 
 
         public Builder enableVpc(Boolean enableVpc) {
             this.enableVpc = enableVpc;
+            return this;
+        }
+
+        Builder tokenFileSource(String source) {
+            this.oidcSource = source;
             return this;
         }
 

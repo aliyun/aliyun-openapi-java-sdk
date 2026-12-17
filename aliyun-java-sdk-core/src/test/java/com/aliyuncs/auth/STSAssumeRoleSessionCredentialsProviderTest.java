@@ -2,6 +2,11 @@ package com.aliyuncs.auth;
 
 import com.aliyuncs.AcsRequest;
 import com.aliyuncs.IAcsClient;
+import com.aliyuncs.DefaultAcsClient;
+import com.aliyuncs.http.FormatType;
+import com.aliyuncs.http.HttpRequest;
+import com.aliyuncs.http.HttpResponse;
+import com.aliyuncs.http.IHttpClient;
 import com.aliyuncs.auth.sts.AssumeRoleRequest;
 import com.aliyuncs.auth.sts.AssumeRoleResponse;
 import com.aliyuncs.exceptions.ClientException;
@@ -16,6 +21,9 @@ import java.lang.reflect.Field;
 
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import org.mockito.ArgumentCaptor;
 import static org.mockito.Mockito.when;
 
 public class STSAssumeRoleSessionCredentialsProviderTest {
@@ -192,6 +200,37 @@ public class STSAssumeRoleSessionCredentialsProviderTest {
 
         AlibabaCloudCredentials credentials3 = provider.getCredentials();
         Assert.assertEquals(credentials2, credentials3);
+    }
+
+    @Test
+    public void roleExchangeAndCacheKeepTheActualSourceChain() throws Exception {
+        AlibabaCloudCredentialsProvider source = mock(AlibabaCloudCredentialsProvider.class);
+        when(source.getCredentials()).thenReturn(
+                new BasicSessionCredentials("source-key", "source-secret", "source-token", 0, "c,t"));
+        STSAssumeRoleSessionCredentialsProvider provider = STSAssumeRoleSessionCredentialsProvider.builder()
+                .credentialsProvider(source).roleArn("role").build();
+        Field field = STSAssumeRoleSessionCredentialsProvider.class.getDeclaredField("stsClient");
+        field.setAccessible(true);
+        DefaultAcsClient stsClient = (DefaultAcsClient) field.get(provider);
+        IHttpClient transport = mock(IHttpClient.class);
+        HttpResponse response = new HttpResponse("https://sts.aliyuncs.com");
+        response.setStatus(200);
+        response.setHttpContent(("{\"Credentials\":{\"AccessKeyId\":\"role-key\","
+                + "\"AccessKeySecret\":\"role-secret\",\"SecurityToken\":\"role-token\"}}").getBytes("UTF-8"),
+                "UTF-8", FormatType.JSON);
+        when(transport.syncInvoke(any(HttpRequest.class))).thenReturn(response);
+        stsClient.setHttpClient(transport);
+        try {
+            AlibabaCloudCredentials first = provider.getCredentials();
+            Assert.assertEquals("c,t,r,t", CredentialPath.from(first));
+            Assert.assertSame(first, provider.getCredentials());
+            verify(source, times(1)).getCredentials();
+            ArgumentCaptor<HttpRequest> request = ArgumentCaptor.forClass(HttpRequest.class);
+            verify(transport, times(1)).syncInvoke(request.capture());
+            Assert.assertTrue(request.getValue().getHeaderValue("User-Agent").contains(";cp=c,t;"));
+        } finally {
+            stsClient.shutdown();
+        }
     }
 
     @Test

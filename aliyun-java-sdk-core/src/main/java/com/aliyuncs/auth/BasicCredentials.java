@@ -4,8 +4,13 @@ public class BasicCredentials implements AlibabaCloudCredentials {
 
     private final String accessKeyId;
     private final String accessKeySecret;
+    final String credentialPath;
 
     public BasicCredentials(String accessKeyId, String accessKeySecret) {
+        this(accessKeyId, accessKeySecret, "p,a");
+    }
+
+    BasicCredentials(String accessKeyId, String accessKeySecret, String credentialPath) {
         if (accessKeyId == null) {
             throw new IllegalArgumentException("Access key ID cannot be null.");
         }
@@ -15,6 +20,7 @@ public class BasicCredentials implements AlibabaCloudCredentials {
 
         this.accessKeyId = accessKeyId;
         this.accessKeySecret = accessKeySecret;
+        this.credentialPath = credentialPath;
     }
 
     @Override

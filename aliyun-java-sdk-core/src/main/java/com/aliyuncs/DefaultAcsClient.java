@@ -267,7 +267,7 @@ public class DefaultAcsClient implements IAcsClient {
             resolveEndpointRequest.setProductNetwork(request.productNetwork);
             resolveEndpointRequest.setProductSuffix(request.productSuffix);
             String endpoint = endpointResolver.resolve(resolveEndpointRequest);
-            domain = new ProductDomain(request.getSysProduct(), endpoint);
+            domain = new ResolvedProductDomain(request.getSysProduct(), endpoint, resolveEndpointRequest.getResolvedSource());
 
             if (endpoint.endsWith("endpoint-test.exception.com")) {
                 // For endpoint testability, if the endpoint is xxxx.endpoint-test.special.com
@@ -334,8 +334,26 @@ public class DefaultAcsClient implements IAcsClient {
             if (request.getSysProtocol() == null) {
                 request.setSysProtocol(this.clientProfile.getHttpClientConfig().getProtocolType());
             }
-            request.putHeaderParameter("User-Agent",
-                    UserAgentConfig.resolve(request.getSysUserAgentConfig(), this.userAgentConfig));
+            String agentPrefix = UserAgentConfig.getDefaultMessage();
+            String callerAgent = UserAgentConfig.resolve(request.getSysUserAgentConfig(), this.userAgentConfig)
+                    .substring(agentPrefix.length()).trim();
+            String httpClientAgent = "HTTPClient/" + this.httpClient.getClass().getSimpleName();
+            if (callerAgent.equals(httpClientAgent)) {
+                callerAgent = "";
+                agentPrefix += " " + httpClientAgent;
+            } else if (callerAgent.startsWith(httpClientAgent + " ")) {
+                callerAgent = callerAgent.substring(httpClientAgent.length() + 1);
+                agentPrefix += " " + httpClientAgent;
+            }
+            String endpointSource = domain instanceof ResolvedProductDomain
+                    ? ((ResolvedProductDomain) domain).source : domain == request.getSysProductDomain() ? "p" : "u";
+            String rawAgent = request.rawUserAgent();
+            if (rawAgent != null && UserAgentInsights.validCallerText(rawAgent)) {
+                callerAgent = callerAgent.isEmpty() ? rawAgent : callerAgent + " " + rawAgent;
+            }
+            request.setGeneratedUserAgent(UserAgentInsights.format(agentPrefix, UserAgentConfig.getCoreVersion(),
+                    CredentialPath.from(credentials), endpointSource, UserAgentInsights.productVersion(request),
+                    callerAgent));
             request.putHeaderParameter("x-acs-version", request.getSysVersion());
             if (null != request.getSysActionName()) {
                 request.putHeaderParameter("x-acs-action", request.getSysActionName());
@@ -665,4 +683,13 @@ public class DefaultAcsClient implements IAcsClient {
         this.retryPolicy = retryPolicy;
     }
 
+
+    private static final class ResolvedProductDomain extends ProductDomain {
+        private final String source;
+
+        private ResolvedProductDomain(String product, String domain, String source) {
+            super(product, domain);
+            this.source = source;
+        }
+    }
 }

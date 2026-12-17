@@ -21,8 +21,8 @@ public class EnvironmentVariableCredentialsProvider implements AlibabaCloudCrede
             throw new ClientException("Environment variable accessKeySecret cannot be empty.");
         }
         if (!StringUtils.isEmpty(securityToken)) {
-            return new BasicSessionCredentials(accessKeyId, accessKeySecret, securityToken);
+            return new BasicSessionCredentials(accessKeyId, accessKeySecret, securityToken, 0, "e,t");
         }
-        return new BasicCredentials(accessKeyId, accessKeySecret);
+        return new BasicCredentials(accessKeyId, accessKeySecret, "e,a");
     }
 }

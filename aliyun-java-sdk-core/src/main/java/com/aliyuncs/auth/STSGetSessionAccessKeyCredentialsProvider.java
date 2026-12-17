@@ -16,6 +16,7 @@ public class STSGetSessionAccessKeyCredentialsProvider implements AlibabaCloudCr
     public static final int DEFAULT_DURATION_SECONDS = 3600;
     private KeyPairCredentials keyPairCredentials;
     private String publicKeyId;
+    private String credentialSource = "p";
     private IAcsClient stsClient;
     private long sessionDurationSeconds = DEFAULT_DURATION_SECONDS;
     private BasicSessionCredentials sessionCredentials = null;
@@ -27,6 +28,11 @@ public class STSGetSessionAccessKeyCredentialsProvider implements AlibabaCloudCr
     }
 
     public STSGetSessionAccessKeyCredentialsProvider(String publicKeyId, String privateKey) {
+        this(publicKeyId, privateKey, "p");
+    }
+
+    STSGetSessionAccessKeyCredentialsProvider(String publicKeyId, String privateKey, String credentialSource) {
+        this.credentialSource = credentialSource;
         this.publicKeyId = publicKeyId;
         DefaultProfile profile = DefaultProfile.getProfile("ap-northeast-1", publicKeyId, privateKey);
         this.stsClient = new DefaultAcsClient(profile);
@@ -67,7 +73,8 @@ public class STSGetSessionAccessKeyCredentialsProvider implements AlibabaCloudCr
                 response.getSessionAccessKey().getSessionAccessKeyId(),
                 response.getSessionAccessKey().getSessionAccessKeySecret(),
                 null,
-                sessionDurationSeconds
+                sessionDurationSeconds,
+                credentialSource + ",q,a"
         );
     }
 }

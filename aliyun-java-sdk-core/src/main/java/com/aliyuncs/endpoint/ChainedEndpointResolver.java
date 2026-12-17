@@ -68,6 +68,14 @@ public class ChainedEndpointResolver implements EndpointResolver {
         for (EndpointResolverBase resolver : endpointResolvers) {
             String endpoint = resolver.resolve(request);
             if (endpoint != null) {
+                if (resolver instanceof LocationServiceEndpointResolver) {
+                    request.source = "s";
+                } else if (resolver instanceof UserCustomizedEndpointResolver) {
+                    request.source = "p";
+                } else if (resolver instanceof UserVpcEndpointResolver || resolver instanceof LocalConfigRegionalEndpointResolver
+                        || resolver instanceof LocalConfigGlobalEndpointResolver || resolver instanceof EndpointResolverRules) {
+                    request.source = "l";
+                }
                 return endpoint;
             }
         }
