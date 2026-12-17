@@ -11,17 +11,24 @@ import java.util.Properties;
 import com.aliyuncs.utils.StringUtils;
 
 public class UserAgentConfig {
+    private static String coreVersion = "unknown";
 
     static {
         Properties sysProps = System.getProperties();
-        String coreVersion = "";
+
         Properties props = new Properties();
         try {
-            props.load(UserAgentConfig.class.getClassLoader().getResourceAsStream("project.properties"));
-            coreVersion = props.getProperty("sdk.project.version");
-        } catch (IOException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            java.io.InputStream stream = UserAgentConfig.class.getResourceAsStream("/project.properties");
+            if (stream != null) {
+                try {
+                    props.load(stream);
+                    coreVersion = props.getProperty("sdk.project.version", "unknown");
+                } finally {
+                    stream.close();
+                }
+            }
+        } catch (IOException ignored) {
+            // Keep the SDK identity even if packaging omitted the version properties.
         }
         DEFAULT_MESSAGE = String.format("AlibabaCloud (%s; %s) Java/%s %s/%s", sysProps.getProperty("os.name"), sysProps
                 .getProperty("os.arch"), sysProps.getProperty("java.runtime.version"), "Core", coreVersion);
@@ -34,6 +41,11 @@ public class UserAgentConfig {
     public UserAgentConfig() {
         excludeList.add("java");
         excludeList.add("Core");
+    }
+
+    /** Internal core version from packaged build metadata. */
+    public static String getCoreVersion() {
+        return coreVersion;
     }
 
     public static String getDefaultMessage() {

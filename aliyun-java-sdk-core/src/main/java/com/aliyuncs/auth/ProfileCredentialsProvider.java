@@ -83,7 +83,7 @@ public class ProfileCredentialsProvider implements AlibabaCloudCredentialsProvid
         if (StringUtils.isEmpty(accessKeyId) || StringUtils.isEmpty(accessKeySecret)) {
             throw new ClientException("The configured access_key_id or access_key_secret is empty.");
         }
-        return new BasicCredentials(accessKeyId, accessKeySecret);
+        return new BasicCredentials(accessKeyId, accessKeySecret, "s,a");
     }
 
     private AlibabaCloudCredentials getSTSAssumeRoleSessionCredentials(Map<String, String> clientConfig,
@@ -103,7 +103,7 @@ public class ProfileCredentialsProvider implements AlibabaCloudCredentialsProvid
         }
         STSAssumeRoleSessionCredentialsProvider provider =
                 factory.createCredentialsProvider(new STSAssumeRoleSessionCredentialsProvider(accessKeyId,
-                        accessKeySecret, roleSessionName, roleArn, regionId, policy));
+                        accessKeySecret, roleSessionName, roleArn, regionId, "s", policy));
         return provider.getCredentials();
     }
 
@@ -126,6 +126,7 @@ public class ProfileCredentialsProvider implements AlibabaCloudCredentialsProvid
                         .roleSessionName(roleSessionName)
                         .oidcProviderArn(OIDCProviderArn)
                         .oidcTokenFilePath(OIDCTokenFilePath)
+                        .tokenFileSource("s")
                         .policy(policy)
                         .build());
         return provider.getCredentials();
@@ -144,7 +145,7 @@ public class ProfileCredentialsProvider implements AlibabaCloudCredentialsProvid
             throw new ClientException("The configured public_key_id or private_key_file content is empty");
         }
         STSGetSessionAccessKeyCredentialsProvider provider =
-                factory.createCredentialsProvider(new STSGetSessionAccessKeyCredentialsProvider(publicKeyId, privateKey));
+                factory.createCredentialsProvider(new STSGetSessionAccessKeyCredentialsProvider(publicKeyId, privateKey, "k"));
         return provider.getCredentials();
     }
 

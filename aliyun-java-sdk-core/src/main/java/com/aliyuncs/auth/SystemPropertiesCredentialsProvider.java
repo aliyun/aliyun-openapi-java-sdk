@@ -25,9 +25,9 @@ public class SystemPropertiesCredentialsProvider implements AlibabaCloudCredenti
             throw new ClientException("System property alibabacloud.accessKeySecret cannot be empty.");
         }
         if (!StringUtils.isEmpty(securityToken)) {
-            return new BasicSessionCredentials(accessKeyId, accessKeySecret, securityToken);
+            return new BasicSessionCredentials(accessKeyId, accessKeySecret, securityToken, 0, "j,t");
         }
 
-        return new BasicCredentials(accessKeyId, accessKeySecret);
+        return new BasicCredentials(accessKeyId, accessKeySecret, "j,a");
     }
 }

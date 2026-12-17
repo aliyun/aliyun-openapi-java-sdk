@@ -200,11 +200,11 @@ public class OIDCCredentialsProviderTest {
 
     @Test
     public void parseCredentialsTest() throws NoSuchMethodException, SecurityException, IllegalAccessException, InvocationTargetException {
-        final Method parseCredentials = OIDCCredentialsProvider.class.getDeclaredMethod("parseCredentials", String.class, long.class);
+        final Method parseCredentials = OIDCCredentialsProvider.class.getDeclaredMethod("parseCredentials", String.class, long.class, String.class);
         parseCredentials.setAccessible(true);
         InvocationTargetException ex = Assert.assertThrows(InvocationTargetException.class, new ThrowingRunnable() {
             public void run() throws IllegalAccessException, InvocationTargetException {
-                parseCredentials.invoke(null, "{}", 3600L);
+                parseCredentials.invoke(null, "{}", 3600L, "c");
             }
         });
 
@@ -214,11 +214,11 @@ public class OIDCCredentialsProviderTest {
 
     @Test
     public void parseCredentialsWithEmptyBodyTest() throws NoSuchMethodException, SecurityException, IllegalAccessException, InvocationTargetException {
-        final Method parseCredentials = OIDCCredentialsProvider.class.getDeclaredMethod("parseCredentials", String.class, long.class);
+        final Method parseCredentials = OIDCCredentialsProvider.class.getDeclaredMethod("parseCredentials", String.class, long.class, String.class);
         parseCredentials.setAccessible(true);
         InvocationTargetException ex = Assert.assertThrows(InvocationTargetException.class, new ThrowingRunnable() {
             public void run() throws IllegalAccessException, InvocationTargetException {
-                parseCredentials.invoke(null, "", 3600L);
+                parseCredentials.invoke(null, "", 3600L, "c");
             }
         });
 
@@ -228,12 +228,13 @@ public class OIDCCredentialsProviderTest {
 
     @Test
     public void parseCredentialsWithCredentialsTest() throws NoSuchMethodException, SecurityException, IllegalAccessException, InvocationTargetException {
-        final Method parseCredentials = OIDCCredentialsProvider.class.getDeclaredMethod("parseCredentials", String.class, long.class);
+        final Method parseCredentials = OIDCCredentialsProvider.class.getDeclaredMethod("parseCredentials", String.class, long.class, String.class);
         parseCredentials.setAccessible(true);
-        BasicSessionCredentials c = (BasicSessionCredentials) parseCredentials.invoke(null, "{\"Credentials\": {\"AccessKeyId\": \"sts_ak_id\",\"AccessKeySecret\": \"sts_ak_secret\", \"SecurityToken\": \"securitytoken\",\"Expiration\": \"2021-10-20T04:27:09Z\"}}", 3600L);
+        BasicSessionCredentials c = (BasicSessionCredentials) parseCredentials.invoke(null, "{\"Credentials\": {\"AccessKeyId\": \"sts_ak_id\",\"AccessKeySecret\": \"sts_ak_secret\", \"SecurityToken\": \"securitytoken\",\"Expiration\": \"2021-10-20T04:27:09Z\"}}", 3600L, "c");
         Assert.assertEquals("sts_ak_id", c.getAccessKeyId());
         Assert.assertEquals("sts_ak_secret", c.getAccessKeySecret());
         Assert.assertEquals("securitytoken", c.getSessionToken());
+        Assert.assertEquals("c,o,w,t", CredentialPath.from(c));
         Assert.assertFalse(c.willSoonExpire());
     }
 }

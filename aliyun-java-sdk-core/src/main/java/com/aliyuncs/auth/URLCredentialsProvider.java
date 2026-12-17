@@ -87,7 +87,8 @@ public class URLCredentialsProvider implements AlibabaCloudCredentialsProvider {
         String accessKeyId = map.get("AccessKeyId");
         String accessKeySecret = map.get("AccessKeySecret");
         String securityToken = map.get("SecurityToken");
-        return new BasicSessionCredentials(accessKeyId, accessKeySecret, securityToken, expiration - System.currentTimeMillis());
+        return new BasicSessionCredentials(accessKeyId, accessKeySecret, securityToken,
+                expiration - System.currentTimeMillis(), "h,t");
     }
 
     public static final class Builder {

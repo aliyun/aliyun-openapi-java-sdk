@@ -65,13 +65,14 @@ public class CLIProfileCredentialsProvider implements AlibabaCloudCredentialsPro
 
                     if ("AK".equals(mode)) {
                         return new StaticCredentialsProvider(
-                                new BasicCredentials(profile.getAccessKeyId(), profile.getAccessKeySecret()));
+                                new BasicCredentials(profile.getAccessKeyId(), profile.getAccessKeySecret(), "c,a"));
                     } else if ("StsToken".equals(mode)) {
                         return new StaticCredentialsProvider(
-                                new BasicSessionCredentials(profile.getAccessKeyId(), profile.getAccessKeySecret(), profile.getSecurityToken()));
+                                new BasicSessionCredentials(profile.getAccessKeyId(), profile.getAccessKeySecret(),
+                                        profile.getSecurityToken(), 0, "c,t"));
                     } else if ("RamRoleArn".equals(mode)) {
                         AlibabaCloudCredentialsProvider innerProvider = new StaticCredentialsProvider(
-                                new BasicCredentials(profile.getAccessKeyId(), profile.getAccessKeySecret()));
+                                new BasicCredentials(profile.getAccessKeyId(), profile.getAccessKeySecret(), "c,a"));
                         return STSAssumeRoleSessionCredentialsProvider.builder()
                                 .credentialsProvider(innerProvider)
                                 .durationSeconds(profile.getDurationSeconds())
@@ -83,7 +84,7 @@ public class CLIProfileCredentialsProvider implements AlibabaCloudCredentialsPro
                                 .externalId(profile.getExternalId())
                                 .build();
                     } else if ("EcsRamRole".equals(mode)) {
-                        return InstanceProfileCredentialsProvider.builder()
+                        return InstanceProfileCredentialsProvider.fromCliProfile()
                                 .roleName(profile.getRamRoleName())
                                 .build();
                     } else if ("OIDC".equals(mode)) {
@@ -93,6 +94,7 @@ public class CLIProfileCredentialsProvider implements AlibabaCloudCredentialsPro
                                 .roleSessionName(profile.getRoleSessionName())
                                 .oidcProviderArn(profile.getOidcProviderArn())
                                 .oidcTokenFilePath(profile.getOidcTokenFile())
+                                .tokenFileSource("c")
                                 .stsRegionId(profile.getStsRegionId())
                                 .enableVpc(profile.getEnableVpc())
                                 .policy(profile.getPolicy())

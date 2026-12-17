@@ -36,11 +36,17 @@ public class InstanceProfileCredentialsProvider implements AlibabaCloudCredentia
                 roleName,
                 disableIMDSv1,
                 builder.connectionTimeout,
-                builder.readTimeout);
+                builder.readTimeout, builder.credentialPath);
     }
 
     public static Builder builder() {
         return new BuilderImpl();
+    }
+
+    static Builder fromCliProfile() {
+        BuilderImpl builder = new BuilderImpl();
+        builder.credentialPath = "c,i,f,t";
+        return builder;
     }
 
     @Override
@@ -74,6 +80,7 @@ public class InstanceProfileCredentialsProvider implements AlibabaCloudCredentia
 
     private static final class BuilderImpl implements Builder {
         private String roleName;
+        private String credentialPath = "i,f,t";
         private Boolean disableIMDSv1;
         private Integer connectionTimeout;
         private Integer readTimeout;

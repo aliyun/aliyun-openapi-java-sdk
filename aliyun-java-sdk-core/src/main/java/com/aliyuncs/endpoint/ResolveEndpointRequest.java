@@ -9,6 +9,7 @@ public class ResolveEndpointRequest {
     public static final String ENDPOINT_TYPE_INNER = "innerAPI";
     public static final String ENDPOINT_TYPE_OPEN = "openAPI";
 
+    String source = "u";
     public String productCode;
     public String regionId;
     public String endpointType;
@@ -52,5 +53,9 @@ public class ResolveEndpointRequest {
 
     public void setProductSuffix(String suffix) {
         this.productSuffix = suffix;
+    }
+    /** Internal endpoint provenance for the selected resolution. */
+    public String getResolvedSource() {
+        return source;
     }
 }
