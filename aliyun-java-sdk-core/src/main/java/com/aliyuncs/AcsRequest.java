@@ -41,6 +41,11 @@ public abstract class AcsRequest<T extends AcsResponse> extends HttpRequest {
         return rawUserAgent;
     }
 
+    /** Product request classes can provide the version packaged with their generated SDK. */
+    protected String sdkProductVersion() {
+        return null;
+    }
+
     void setGeneratedUserAgent(String value) {
         this.lastGeneratedUserAgent = value;
         putHeaderParameter("User-Agent", value);

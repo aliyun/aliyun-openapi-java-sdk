@@ -1,19 +1,8 @@
 package com.aliyuncs;
 
 import java.nio.charset.Charset;
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.URL;
-import java.io.File;
-import java.security.CodeSource;
-import java.util.Enumeration;
 import java.util.Map;
 import java.util.Iterator;
-import java.util.concurrent.ConcurrentMap;
-import java.util.Properties;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.jar.JarEntry;
-import java.util.jar.JarFile;
 import java.util.TreeSet;
 
 /** Internal encoding shared by the request paths of this SDK. */
@@ -54,88 +43,18 @@ final class UserAgentInsights {
     private static final String AGENTS = detectAgents();
     private static final String LANGUAGE = "Java/" + encode(System.getProperty("java.version", "unknown"), false);
 
-    private static final ConcurrentMap<URL, String> PRODUCT_VERSIONS = new ConcurrentHashMap<URL, String>();
-
     static String productVersion(AcsRequest<?> request) {
         Class<?> type = request.getClass();
         if (type == CommonRpcRequest.class || type == CommonRoaRequest.class) {
             return "n";
         }
-        String packageName = type.getPackage() == null ? "" : type.getPackage().getName();
-        if (!packageName.startsWith("com.aliyuncs.") || !packageName.contains(".model.")) {
-            return null;
+        String version = request.sdkProductVersion();
+        if (version != null) {
+            return version.isEmpty() || "n".equals(version) ? "u" : version;
         }
-        Package productPackage = type.getPackage();
-        String version = productPackage.getImplementationVersion();
-        if (version != null && !version.isEmpty() && !"n".equals(version) && !"u".equals(version)) {
-            return version;
-        }
-        try {
-            CodeSource source = type.getProtectionDomain().getCodeSource();
-            if (source == null || source.getLocation() == null || !"file".equals(source.getLocation().getProtocol())) {
-                return "u";
-            }
-            URL location = source.getLocation();
-            String versionFromJar = PRODUCT_VERSIONS.get(location);
-            if (versionFromJar == null) {
-                versionFromJar = readProductVersion(location);
-                String previous = PRODUCT_VERSIONS.putIfAbsent(location, versionFromJar);
-                if (previous != null) {
-                    versionFromJar = previous;
-                }
-            }
-            return versionFromJar;
-        } catch (SecurityException ignored) {
-            return "u";
-        }
-    }
-
-    private static String readProductVersion(URL location) {
-        if (!"file".equals(location.getProtocol()) || !location.getPath().endsWith(".jar")) {
-            return "u";
-        }
-        JarFile jar = null;
-        try {
-            jar = new JarFile(new File(location.toURI()));
-            String version = null;
-            Enumeration<JarEntry> entries = jar.entries();
-            while (entries.hasMoreElements()) {
-                JarEntry entry = entries.nextElement();
-                if (!entry.getName().startsWith("META-INF/maven/com.aliyun/aliyun-java-sdk-")
-                        || !entry.getName().endsWith("/pom.properties")) {
-                    continue;
-                }
-                if (version != null) {
-                    return "u";
-                }
-                Properties info = new Properties();
-                InputStream in = jar.getInputStream(entry);
-                try {
-                    info.load(in);
-                } finally {
-                    in.close();
-                }
-                version = info.getProperty("version", "");
-            }
-            if (version != null && !version.isEmpty() && !"n".equals(version) && !"u".equals(version)) {
-                return version;
-            }
-        } catch (IOException ignored) {
-            // Package identity is known; build metadata may be absent.
-        } catch (java.net.URISyntaxException ignored) {
-            // Some class loaders return locations that are not JAR file URIs.
-        } catch (IllegalArgumentException ignored) {
-            // Some class loaders return locations that are not JAR file URIs.
-        } finally {
-            if (jar != null) {
-                try {
-                    jar.close();
-                } catch (IOException ignored) {
-                    // Closing the metadata input must not affect a request.
-                }
-            }
-        }
-        return "u";
+        Package requestPackage = type.getPackage();
+        String name = requestPackage == null ? "" : requestPackage.getName();
+        return name.startsWith("com.aliyuncs.") && name.contains(".model.") ? "u" : null;
     }
 
     private UserAgentInsights() {

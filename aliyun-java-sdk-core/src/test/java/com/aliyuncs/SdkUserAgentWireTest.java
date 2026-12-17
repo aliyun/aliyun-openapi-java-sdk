@@ -104,6 +104,32 @@ public class SdkUserAgentWireTest {
     }
 
     @Test
+    public void sendsTheVersionFromTheProductRequest() throws Exception {
+        DefaultAcsClient client = new DefaultAcsClient(DefaultProfile.getProfile("cn-hangzhou"));
+        try {
+            RpcAcsRequest<CommonResponse> request = new RpcAcsRequest<CommonResponse>(
+                    "Ecs", "2014-05-26", "DescribeRegions") {
+                @Override
+                protected String sdkProductVersion() {
+                    return "7.11.8";
+                }
+
+                @Override
+                public Class<CommonResponse> getResponseClass() {
+                    return CommonResponse.class;
+                }
+            };
+            request.setSysEndpoint(endpoint());
+            request.setSysProtocol(ProtocolType.HTTP);
+            request.setSysMethod(MethodType.GET);
+            assertEquals(200, client.doAction(request).getStatus());
+            assertTrue(userAgent(), userAgent().endsWith(";pv=7.11.8)"));
+        } finally {
+            client.shutdown();
+        }
+    }
+
+    @Test
     public void reusedRoaRequestKeepsCallerAgentAndNeverNestsTheGeneratedAgent() throws Exception {
         DefaultAcsClient client = new DefaultAcsClient(DefaultProfile.getProfile("cn-hangzhou"));
         try {
