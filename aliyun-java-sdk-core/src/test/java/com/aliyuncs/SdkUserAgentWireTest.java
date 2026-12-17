@@ -6,6 +6,11 @@ import com.aliyuncs.auth.BasicSessionCredentials;
 import com.aliyuncs.http.MethodType;
 import com.aliyuncs.http.ProtocolType;
 import com.aliyuncs.profile.DefaultProfile;
+import com.aliyuncs.exceptions.ClientException;
+import com.aliyuncs.regions.ProductDomain;
+import org.junit.After;
+import org.junit.Before;
+import java.util.List;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpServer;
@@ -24,15 +29,16 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 public class SdkUserAgentWireTest {
-    @Test
-    public void commonRequestUsesActualCredentialsAndEndpoint() throws Exception {
-        final AtomicInteger acquisitions = new AtomicInteger();
-        final AtomicReference<String> header = new AtomicReference<String>();
-        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+    private final AtomicReference<List<String>> headers = new AtomicReference<List<String>>();
+    private HttpServer server;
+
+    @Before
+    public void startServer() throws IOException {
+        server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/", new HttpHandler() {
             @Override
             public void handle(HttpExchange exchange) throws IOException {
-                header.set(exchange.getRequestHeaders().getFirst("User-Agent"));
+                headers.set(exchange.getRequestHeaders().get("User-Agent"));
                 byte[] body = "{\"RequestId\":\"loopback\"}".getBytes("UTF-8");
                 exchange.getResponseHeaders().set("Content-Type", "application/json");
                 exchange.sendResponseHeaders(200, body.length);
@@ -45,6 +51,25 @@ public class SdkUserAgentWireTest {
             }
         });
         server.start();
+    }
+
+    @After
+    public void stopServer() {
+        server.stop(0);
+    }
+
+    private String endpoint() {
+        return "127.0.0.1:" + server.getAddress().getPort();
+    }
+
+    private String userAgent() {
+        assertEquals("one User-Agent header", 1, headers.get().size());
+        return headers.get().get(0);
+    }
+
+    @Test
+    public void commonRequestUsesActualCredentialsAndEndpoint() throws Exception {
+        final AtomicInteger acquisitions = new AtomicInteger();
         DefaultAcsClient client = new DefaultAcsClient(DefaultProfile.getProfile("cn-hangzhou"),
                 new AlibabaCloudCredentialsProvider() {
                     @Override
@@ -56,14 +81,14 @@ public class SdkUserAgentWireTest {
         try {
             CommonRequest request = new CommonRequest();
             request.setSysProduct("Ecs");
-            request.setSysDomain("127.0.0.1:" + server.getAddress().getPort());
+            request.setSysDomain(endpoint());
             request.setSysProtocol(ProtocolType.HTTP);
             request.setSysMethod(MethodType.GET);
             request.setSysVersion("2014-05-26");
             request.setSysAction("DescribeRegions");
             client.appendUserAgent("team", "custom) acua/1.0.0 (a=d");
             assertEquals(200, client.getCommonResponse(request).getHttpStatus());
-            String ua = header.get();
+            String ua = userAgent();
             assertTrue(ua, ua.startsWith("AlibabaCloud "));
             assertTrue(ua, ua.contains(";d=openapi-core@"));
             assertTrue(ua, ua.contains(" acua/1.0.0 (l=Java/"));
@@ -75,7 +100,52 @@ public class SdkUserAgentWireTest {
             assertEquals(1, acquisitions.get());
         } finally {
             client.shutdown();
-            server.stop(0);
+        }
+    }
+
+    @Test
+    public void reusedRoaRequestKeepsCallerAgentAndNeverNestsTheGeneratedAgent() throws Exception {
+        DefaultAcsClient client = new DefaultAcsClient(DefaultProfile.getProfile("cn-hangzhou"));
+        try {
+            CommonRoaRequest request = new CommonRoaRequest("Ecs", "2014-05-26", "DescribeRegions");
+            request.setSysEndpoint(endpoint());
+            request.setSysUriPattern("/");
+            request.setSysProtocol(ProtocolType.HTTP);
+            request.setSysMethod(MethodType.GET);
+            request.putHeaderParameter("uSeR-aGeNt", "raw\\caller");
+            assertEquals(200, client.doAction(request).getStatus());
+            String first = userAgent();
+            assertTrue(first, first.endsWith(";cp=n;ep=p;pv=n) acuc/0.1 (raw%5Ccaller)"));
+            assertEquals(200, client.doAction(request).getStatus());
+            assertEquals(first, userAgent());
+
+            request.putHeaderParameter("user-agent", "unsafe\r\nheader");
+            assertEquals(200, client.doAction(request).getStatus());
+            assertFalse(userAgent(), userAgent().contains(" acuc/"));
+            assertFalse(userAgent(), userAgent().contains("unsafe"));
+        } finally {
+            client.shutdown();
+        }
+    }
+
+    @Test
+    public void preservesClientAgentWhenRequestAgentIsAlsoSupplied() throws Exception {
+        DefaultAcsClient client = new DefaultAcsClient(DefaultProfile.getProfile("cn-hangzhou")) {
+            @Override
+            public ProductDomain getDomain(AcsRequest request, String region) throws ClientException {
+                return new ProductDomain(request.getSysProduct(), endpoint());
+            }
+        };
+        try {
+            CommonRpcRequest request = new CommonRpcRequest("Ecs", "2014-05-26", "DescribeRegions");
+            request.setSysProtocol(ProtocolType.HTTP);
+            request.setSysMethod(MethodType.GET);
+            client.appendUserAgent("team", "client");
+            request.putHeaderParameter("User-Agent", "from-request");
+            client.doAction(request);
+            assertTrue(userAgent(), userAgent().endsWith(";ep=u;pv=n) acuc/0.1 (team/client from-request)"));
+        } finally {
+            client.shutdown();
         }
     }
 
