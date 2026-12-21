@@ -1,4 +1,9 @@
-functional-test:
+.PHONY: functional-test functional-test-libs
+
+functional-test: functional-test-libs
+	mvn test -B -f ./java-sdk-function-test/pom.xml
+
+functional-test-libs:
 	mkdir -p ./java-sdk-function-test/lib
 	mvn package -B -Dmaven.test.skip=true -f ./aliyun-java-sdk-core/pom.xml
 	mv ./aliyun-java-sdk-core/target/*.jar ./java-sdk-function-test/lib/core.jar
@@ -28,4 +33,3 @@ functional-test:
 	mv ./aliyun-java-sdk-airec/target/*.jar ./java-sdk-function-test/lib/airec.jar
 	mvn package -B -Dmaven.test.skip=true -f ./aliyun-java-sdk-green/pom.xml
 	mv ./aliyun-java-sdk-green/target/*.jar ./java-sdk-function-test/lib/green.jar
-	mvn test -B -f ./java-sdk-function-test/pom.xml

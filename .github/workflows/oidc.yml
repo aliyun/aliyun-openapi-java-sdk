@@ -34,6 +34,8 @@ jobs:
           test -n "$ALIBABA_CLOUD_ROLE_ARN"
           test -n "$SDK_CI_TARGET_ROLE_ARN"
           test "$SDK_CI_TARGET_ROLE_ARN" != "$ALIBABA_CLOUD_ROLE_ARN"
+      - name: Build SDKs for live product tests
+        run: make functional-test-libs
       - name: Request a GitHub ID token
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
@@ -48,6 +50,10 @@ jobs:
           ALIBABA_CLOUD_OIDC_TOKEN_FILE: ${{ runner.temp }}/sdk-oidc-token
           SDK_OIDC_INTEGRATION: '1'
         run: mvn -B -f aliyun-java-sdk-core/pom.xml -Dtest=GitHubOidcIT test
+      - name: Verify read-only product calls with OIDC
+        env:
+          ALIBABA_CLOUD_OIDC_TOKEN_FILE: ${{ runner.temp }}/sdk-oidc-token
+        run: mvn -B -f java-sdk-function-test/pom.xml -Dtest=GitHubProductIT test
       - name: Remove temporary token
         if: always()
         run: rm -f "$RUNNER_TEMP/sdk-oidc-token"
