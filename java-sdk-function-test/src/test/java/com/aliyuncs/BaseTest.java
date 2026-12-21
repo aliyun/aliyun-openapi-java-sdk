@@ -57,12 +57,12 @@ public class BaseTest {
                 "{time}\n" +
                 "");
 
-        return new DefaultAcsClient(profile);
+        return offline(new DefaultAcsClient(profile));
     }
 
     public DefaultAcsClient getClientWithRegionId(String regionId) throws ClientException, IOException {
         IClientProfile profile = DefaultProfile.getProfile(regionId, accesskeyId, accesskeySecret);
-        return new DefaultAcsClient(profile);
+        return offline(new DefaultAcsClient(profile));
     }
 
     protected DefaultAcsClient getReadTimeoutClientWithRegionId(String regionId, Long readTimeoutMillis)
@@ -71,7 +71,7 @@ public class BaseTest {
         clientConfig.setReadTimeoutMillis(readTimeoutMillis);
         IClientProfile profile = DefaultProfile.getProfile(regionId, accesskeyId, accesskeySecret);
         profile.setHttpClientConfig(clientConfig);
-        return new DefaultAcsClient(profile);
+        return offline(new DefaultAcsClient(profile));
     }
 
     protected DefaultAcsClient getConnectTimeoutClientWithRegionId(String regionId, Long connectionTimeoutMillis)
@@ -80,7 +80,7 @@ public class BaseTest {
         clientConfig.setConnectionTimeoutMillis(connectionTimeoutMillis);
         IClientProfile profile = DefaultProfile.getProfile(regionId, accesskeyId, accesskeySecret);
         profile.setHttpClientConfig(clientConfig);
-        return new DefaultAcsClient(profile);
+        return offline(new DefaultAcsClient(profile));
     }
 
     protected DefaultAcsClient getCompatibleUrlConnClient(String regionId) {
@@ -88,7 +88,7 @@ public class BaseTest {
         clientConfig.setClientType(HttpClientType.Compatible);
         IClientProfile profile = DefaultProfile.getProfile(regionId, accesskeyId, accesskeySecret);
         profile.setHttpClientConfig(clientConfig);
-        return new DefaultAcsClient(profile);
+        return offline(new DefaultAcsClient(profile));
     }
 
     protected DefaultAcsClient getReadTimeoutCompatibleUrlConnClient(String regionId, Long readTimeoutMillis)
@@ -98,7 +98,7 @@ public class BaseTest {
         clientConfig.setReadTimeoutMillis(readTimeoutMillis);
         IClientProfile profile = DefaultProfile.getProfile(regionId, accesskeyId, accesskeySecret);
         profile.setHttpClientConfig(clientConfig);
-        return new DefaultAcsClient(profile);
+        return offline(new DefaultAcsClient(profile));
     }
 
     protected DefaultAcsClient getConnectTimeoutCompatibleUrlConnClient(String regionId, Long connectionTimeoutMillis) {
@@ -107,16 +107,21 @@ public class BaseTest {
         clientConfig.setConnectionTimeoutMillis(connectionTimeoutMillis);
         IClientProfile profile = DefaultProfile.getProfile(regionId, accesskeyId, accesskeySecret);
         profile.setHttpClientConfig(clientConfig);
-        return new DefaultAcsClient(profile);
+        return offline(new DefaultAcsClient(profile));
+    }
+
+    protected DefaultAcsClient offline(DefaultAcsClient sdk) {
+        sdk.setHttpClient(new FixtureTransport(sdk.getProfile().getHttpClientConfig(), false));
+        return sdk;
     }
 
     @Before
     public void init() throws IOException, ClientException {
-        this.accesskeyId = System.getenv("ACCESS_KEY_ID");
-        this.accesskeySecret = System.getenv("ACCESS_KEY_SECRET");
-        this.tokenAccesskeyId = System.getenv("RAMAccessKeyId");
-        this.tokenAccesskeySecret = System.getenv("RAMAccessKeySecret");
-        this.roleArn = System.getenv("roleArn");
+        this.accesskeyId = "fixture-ACCESS_KEY_ID";
+        this.accesskeySecret = "fixture-ACCESS_KEY_SECRET";
+        this.tokenAccesskeyId = "fixture-RAMAccessKeyId";
+        this.tokenAccesskeySecret = "fixture-RAMAccessKeySecret";
+        this.roleArn = "acs:ram::123:role/test";
         this.regionId = "cn-hangzhou";
         this.client = getClientWithRegionId(this.regionId);
         dailyEnvCredentail = new Credential(accesskeyId, accesskeySecret);
@@ -125,7 +130,7 @@ public class BaseTest {
     protected BasicSessionCredentials getStsCredentials() throws ClientException {
         DefaultProfile profile = DefaultProfile.getProfile(this.regionId, this.tokenAccesskeyId,
                 this.tokenAccesskeySecret);
-        IAcsClient client = new DefaultAcsClient(profile);
+        IAcsClient client = offline(new DefaultAcsClient(profile));
         AssumeRoleRequest assumeRoleRequest = new AssumeRoleRequest();
         assumeRoleRequest.setRoleArn(this.roleArn);
         assumeRoleRequest.setRoleSessionName("alice_test");
@@ -138,7 +143,7 @@ public class BaseTest {
     protected DefaultAcsClient createDefaultAcsClient() throws ClientException {
         BasicSessionCredentials credentials = getStsCredentials();
         DefaultProfile profile = DefaultProfile.getProfile(this.regionId);
-        return new DefaultAcsClient(profile, credentials);
+        return offline(new DefaultAcsClient(profile, credentials));
     }
 
     @After

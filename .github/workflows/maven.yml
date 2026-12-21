@@ -32,6 +32,8 @@ jobs:
         java-version: ${{ matrix.java }}
     - name: Test with Maven
       run: mvn test -B -f ./aliyun-java-sdk-core/pom.xml
+    - name: Test product clients with local fixtures
+      run: make functional-test
     - name: Upload Coverage Report
       uses: codecov/codecov-action@v4
       with:
