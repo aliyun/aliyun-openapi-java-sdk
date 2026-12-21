@@ -1,6 +1,7 @@
 package com.aliyuncs;
 
 import com.aliyuncs.auth.OIDCCredentialsProvider;
+import com.aliyuncs.auth.STSAssumeRoleSessionCredentialsProvider;
 import com.aliyuncs.http.FormatType;
 import com.aliyuncs.http.MethodType;
 import com.aliyuncs.http.ProtocolType;
@@ -20,6 +21,18 @@ public class GitHubOidcIT {
                 System.getenv("ALIBABA_CLOUD_OIDC_TOKEN_FILE"), session, null);
         DefaultAcsClient client = new DefaultAcsClient(DefaultProfile.getProfile("cn-hangzhou"), provider);
         verifyIdentity(client, role, session);
+
+        String target = System.getenv("SDK_CI_TARGET_ROLE_ARN");
+        String chainedSession = session + "-chain";
+        STSAssumeRoleSessionCredentialsProvider chained = STSAssumeRoleSessionCredentialsProvider.builder()
+                .credentialsProvider(provider)
+                .roleArn(target)
+                .roleSessionName(chainedSession)
+                .durationSeconds(900)
+                .externalId("for-test")
+                .build();
+        verifyIdentity(new DefaultAcsClient(DefaultProfile.getProfile("cn-hangzhou"), chained),
+                target, chainedSession);
     }
 
     @Test
