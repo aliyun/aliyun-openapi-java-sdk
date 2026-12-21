@@ -3,13 +3,16 @@ name: STS integration
 on:
   push:
     branches: ['**']
+  workflow_dispatch: # Also exercise APIs that need separate product permissions.
 
 permissions: {}
 
 jobs:
   oidc:
     name: OIDC and AssumeRole
-    if: github.repository == 'aliyun/aliyun-openapi-java-sdk' && !github.event.deleted
+    if: >-
+      github.repository == 'aliyun/aliyun-openapi-java-sdk' && !github.event.deleted &&
+      startsWith(github.ref, 'refs/heads/')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -53,7 +56,12 @@ jobs:
       - name: Verify read-only product calls with OIDC
         env:
           ALIBABA_CLOUD_OIDC_TOKEN_FILE: ${{ runner.temp }}/sdk-oidc-token
-        run: mvn -B -f java-sdk-function-test/pom.xml -Dtest=GitHubProductIT test
+        run: |
+          tests=GitHubProductIT
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            tests="$tests,GitHubProductAccessIT"
+          fi
+          mvn -B -f java-sdk-function-test/pom.xml "-Dtest=$tests" test
       - name: Remove temporary token
         if: always()
         run: rm -f "$RUNNER_TEMP/sdk-oidc-token"
