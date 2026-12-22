@@ -1,0 +1,83 @@
+name: STS integration
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  oidc:
+    name: OIDC and AssumeRole
+    if: >-
+      github.repository == 'aliyun/aliyun-openapi-java-sdk' && !github.event.deleted &&
+      startsWith(github.ref, 'refs/heads/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ALIBABA_CLOUD_OIDC_PROVIDER_ARN: ${{ vars.SDK_CI_OIDC_PROVIDER_ARN }}
+      ALIBABA_CLOUD_ROLE_ARN: ${{ vars.SDK_CI_ROLE_ARN }}
+      SDK_CI_TARGET_ROLE_ARN: ${{ vars.SDK_CI_TARGET_ROLE_ARN }}
+      ALIBABA_CLOUD_ROLE_SESSION_NAME: sdk-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - name: Check role configuration
+        run: |
+          test -n "$ALIBABA_CLOUD_OIDC_PROVIDER_ARN"
+          test -n "$ALIBABA_CLOUD_ROLE_ARN"
+          test -n "$SDK_CI_TARGET_ROLE_ARN"
+          test "$SDK_CI_TARGET_ROLE_ARN" != "$ALIBABA_CLOUD_ROLE_ARN"
+      - name: Build SDKs for live product tests
+        run: make functional-test-libs
+      - name: Request a GitHub ID token
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const fs = require('node:fs/promises');
+            const path = require('node:path');
+            const token = await core.getIDToken('sts.aliyuncs.com');
+            const file = path.join(process.env.RUNNER_TEMP, 'sdk-oidc-token');
+            await fs.writeFile(file, token, { mode: 0o600, flag: 'wx' });
+      - name: Verify OIDC providers and chained AssumeRole
+        env:
+          ALIBABA_CLOUD_OIDC_TOKEN_FILE: ${{ runner.temp }}/sdk-oidc-token
+          SDK_OIDC_INTEGRATION: '1'
+        run: mvn -B -f aliyun-java-sdk-core/pom.xml -Dtest=GitHubOidcIT test
+      - name: Verify read-only product calls with OIDC
+        env:
+          ALIBABA_CLOUD_OIDC_TOKEN_FILE: ${{ runner.temp }}/sdk-oidc-token
+        run: mvn -B -f java-sdk-function-test/pom.xml -Dtest=GitHubProductIT,GitHubProductAccessIT test
+      - name: Check live coverage and summarize the run
+        run: |
+          python3 - <<'PYTHON'
+          import os
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          suites = [
+              ("aliyun-java-sdk-core", "GitHubOidcIT", 2),
+              ("java-sdk-function-test", "GitHubProductIT", 7),
+              ("java-sdk-function-test", "GitHubProductAccessIT", 3),
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              for module, suite, minimum in suites:
+                  report = Path(module, "target/surefire-reports", f"TEST-com.aliyuncs.{suite}.xml")
+                  cases = ElementTree.parse(report).findall("testcase")
+                  if len(cases) < minimum or any(case.find(tag) is not None for case in cases
+                                                  for tag in ("skipped", "failure", "error")):
+                      raise SystemExit(f"Missing or unsuccessful live tests in {suite}")
+                  print(f"- {suite} ({len(cases)} passed)", file=summary)
+          PYTHON
+      - name: Remove temporary token
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sdk-oidc-token"

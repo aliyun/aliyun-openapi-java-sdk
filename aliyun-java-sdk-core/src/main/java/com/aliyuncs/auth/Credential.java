@@ -11,6 +11,7 @@ public class Credential {
     private String accessKeyId;
     private String accessSecret;
     private String securityToken;
+    String credentialPath = "p,a";
 
     public Credential() {
         this.refreshDate = new Date();

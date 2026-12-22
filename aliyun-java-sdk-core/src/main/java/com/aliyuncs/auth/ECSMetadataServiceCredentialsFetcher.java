@@ -27,6 +27,8 @@ public class ECSMetadataServiceCredentialsFetcher {
     private int connectionTimeout;
     private int readTimeout;
 
+    private String credentialPath = "i,f,t";
+
     public ECSMetadataServiceCredentialsFetcher() {
         this.connectionTimeout = DEFAULT_TIMEOUT_IN_MILLISECONDS;
         this.readTimeout = DEFAULT_TIMEOUT_IN_MILLISECONDS;
@@ -38,6 +40,12 @@ public class ECSMetadataServiceCredentialsFetcher {
         this.readTimeout = readTimeout == null ? 1000 : readTimeout;
         this.disableIMDSv1 = disableIMDSv1 == null ? false : disableIMDSv1;
         this.roleName = roleName;
+    }
+
+    ECSMetadataServiceCredentialsFetcher(String roleName, Boolean disableIMDSv1, Integer connectionTimeout,
+                                         Integer readTimeout, String credentialPath) {
+        this(roleName, disableIMDSv1, connectionTimeout, readTimeout);
+        this.credentialPath = credentialPath;
     }
 
     @Deprecated
@@ -125,7 +133,7 @@ public class ECSMetadataServiceCredentialsFetcher {
                 jsonObject.get("AccessKeySecret").getAsString(),
                 jsonObject.get("SecurityToken").getAsString(),
                 jsonObject.get("Expiration").getAsString(),
-                DEFAULT_ECS_SESSION_TOKEN_DURATION_SECONDS);
+                DEFAULT_ECS_SESSION_TOKEN_DURATION_SECONDS, credentialPath);
     }
 
     public InstanceProfileCredentials fetch(int retryTimes) throws ClientException {

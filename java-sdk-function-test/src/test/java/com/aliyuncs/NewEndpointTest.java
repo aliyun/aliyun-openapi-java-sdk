@@ -307,7 +307,7 @@ public class NewEndpointTest extends BaseTest {
     public void testInvalidAccessKeyId() throws ClientException {
         IClientProfile profile = DefaultProfile.getProfile("cn-hangzhou", "BadAccessKeyId", accesskeyId,
                 accesskeySecret);
-        DefaultAcsClient client = new DefaultAcsClient(profile);
+        DefaultAcsClient client = offline(new DefaultAcsClient(profile));
         initEnv(null, client, false, false);
         try {
             resolve("cn-hangzhou", "Ecs", "ecs", "innerAPI");
@@ -321,6 +321,7 @@ public class NewEndpointTest extends BaseTest {
     public void testInvalidAccessKeySecret() {
         IClientProfile profile = DefaultProfile.getProfile("cn-hangzhou", accesskeyId, "BadAccesskeySecret");
         DefaultAcsClient client = new DefaultAcsClient(profile);
+        client.setHttpClient(new FixtureTransport(profile.getHttpClientConfig(), true));
         LocationServiceEndpointResolver.setLocationServiceEndpoint("location-readonly.aliyuncs.com");
         initEnv(null, client, false, false);
         try {
@@ -392,7 +393,7 @@ public class NewEndpointTest extends BaseTest {
     public void testSetLocationEndpoint() throws ClientException {
         DefaultProfile profile = DefaultProfile.getProfile("cn-blah", accesskeyId, accesskeySecret);
         profile.enableUsingInternalLocationService();
-        DefaultAcsClient client2 = new DefaultAcsClient(profile);
+        DefaultAcsClient client2 = offline(new DefaultAcsClient(profile));
 
         DescribeInstancesRequest request = new DescribeInstancesRequest();
         try {

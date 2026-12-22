@@ -6,6 +6,7 @@ public class BasicSessionCredentials implements AlibabaCloudCredentials {
     private final String accessKeyId;
     private final String accessKeySecret;
     private final String sessionToken;
+    final String credentialPath;
     private long sessionStartedTimeInMilliSeconds;
 
     public BasicSessionCredentials(String accessKeyId, String accessKeySecret, String sessionToken) {
@@ -14,6 +15,11 @@ public class BasicSessionCredentials implements AlibabaCloudCredentials {
 
     public BasicSessionCredentials(String accessKeyId, String accessKeySecret, String sessionToken,
             long roleSessionDurationSeconds) {
+        this(accessKeyId, accessKeySecret, sessionToken, roleSessionDurationSeconds, null);
+    }
+
+    BasicSessionCredentials(String accessKeyId, String accessKeySecret, String sessionToken,
+                            long roleSessionDurationSeconds, String credentialPath) {
         if (accessKeyId == null) {
             throw new IllegalArgumentException("Access key ID cannot be null.");
         }
@@ -24,6 +30,8 @@ public class BasicSessionCredentials implements AlibabaCloudCredentials {
         this.accessKeyId = accessKeyId;
         this.accessKeySecret = accessKeySecret;
         this.sessionToken = sessionToken;
+        this.credentialPath = credentialPath != null ? credentialPath
+                : sessionToken == null || sessionToken.isEmpty() ? "p,a" : "p,t";
         this.roleSessionDurationSeconds = roleSessionDurationSeconds;
         this.sessionStartedTimeInMilliSeconds = System.currentTimeMillis();
     }

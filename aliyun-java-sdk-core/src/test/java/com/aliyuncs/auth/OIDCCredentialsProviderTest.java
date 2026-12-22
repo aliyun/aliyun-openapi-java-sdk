@@ -6,6 +6,18 @@ import java.lang.reflect.Method;
 import com.aliyuncs.utils.AuthUtils;
 import org.junit.Assert;
 import org.junit.Test;
+import org.junit.Rule;
+import org.junit.rules.TemporaryFolder;
+
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpHandler;
+import com.sun.net.httpserver.HttpServer;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.net.InetSocketAddress;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.function.ThrowingRunnable;
 
 import java.lang.reflect.Field;
@@ -13,6 +25,53 @@ import java.lang.reflect.Field;
 import com.aliyuncs.exceptions.ClientException;
 
 public class OIDCCredentialsProviderTest {
+    @Rule
+    public TemporaryFolder oidcFiles = new TemporaryFolder();
+
+    @Test
+    public void successfulExchangeReusesThePathOfTheCachedCredential() throws Exception {
+        File token = oidcFiles.newFile("oidc-token");
+        FileOutputStream out = new FileOutputStream(token);
+        try {
+            out.write("test-oidc-token".getBytes("UTF-8"));
+        } finally {
+            out.close();
+        }
+        final AtomicInteger exchanges = new AtomicInteger();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", new HttpHandler() {
+            @Override
+            public void handle(HttpExchange exchange) throws IOException {
+                exchanges.incrementAndGet();
+                byte[] payload = ("{\"Credentials\":{\"AccessKeyId\":\"ak\",\"AccessKeySecret\":\"sk\","
+                        + "\"SecurityToken\":\"exchanged-token\"}}").getBytes("UTF-8");
+                exchange.sendResponseHeaders(200, payload.length);
+                try {
+                    exchange.getResponseBody().write(payload);
+                } finally {
+                    exchange.close();
+                }
+            }
+        });
+        server.start();
+        try {
+            OIDCCredentialsProvider provider = OIDCCredentialsProvider.builder()
+                    .roleArn("role").oidcProviderArn("issuer").oidcTokenFilePath(token.getAbsolutePath())
+                    .tokenFileSource("c").build();
+            Field endpoint = OIDCCredentialsProvider.class.getDeclaredField("stsEndpoint");
+            endpoint.setAccessible(true);
+            endpoint.set(provider, "http://127.0.0.1:" + server.getAddress().getPort() + "/");
+
+            AlibabaCloudCredentials first = provider.getCredentials();
+            Assert.assertEquals("c,o,w,t", CredentialPath.from(first));
+            Assert.assertEquals("exchanged-token", ((BasicSessionCredentials) first).getSessionToken());
+            Assert.assertSame(first, provider.getCredentials());
+            Assert.assertEquals(1, exchanges.get());
+        } finally {
+            server.stop(0);
+        }
+    }
+
     @Test
     public void constructorOIDCCredentialsProvider() throws ClientException {
         String filePath = OIDCCredentialsProviderTest.class.getClassLoader().getResource("oidctoken").getPath();
@@ -200,11 +259,11 @@ public class OIDCCredentialsProviderTest {
 
     @Test
     public void parseCredentialsTest() throws NoSuchMethodException, SecurityException, IllegalAccessException, InvocationTargetException {
-        final Method parseCredentials = OIDCCredentialsProvider.class.getDeclaredMethod("parseCredentials", String.class, long.class);
+        final Method parseCredentials = OIDCCredentialsProvider.class.getDeclaredMethod("parseCredentials", String.class, long.class, String.class);
         parseCredentials.setAccessible(true);
         InvocationTargetException ex = Assert.assertThrows(InvocationTargetException.class, new ThrowingRunnable() {
             public void run() throws IllegalAccessException, InvocationTargetException {
-                parseCredentials.invoke(null, "{}", 3600L);
+                parseCredentials.invoke(null, "{}", 3600L, "c");
             }
         });
 
@@ -214,11 +273,11 @@ public class OIDCCredentialsProviderTest {
 
     @Test
     public void parseCredentialsWithEmptyBodyTest() throws NoSuchMethodException, SecurityException, IllegalAccessException, InvocationTargetException {
-        final Method parseCredentials = OIDCCredentialsProvider.class.getDeclaredMethod("parseCredentials", String.class, long.class);
+        final Method parseCredentials = OIDCCredentialsProvider.class.getDeclaredMethod("parseCredentials", String.class, long.class, String.class);
         parseCredentials.setAccessible(true);
         InvocationTargetException ex = Assert.assertThrows(InvocationTargetException.class, new ThrowingRunnable() {
             public void run() throws IllegalAccessException, InvocationTargetException {
-                parseCredentials.invoke(null, "", 3600L);
+                parseCredentials.invoke(null, "", 3600L, "c");
             }
         });
 
@@ -228,12 +287,13 @@ public class OIDCCredentialsProviderTest {
 
     @Test
     public void parseCredentialsWithCredentialsTest() throws NoSuchMethodException, SecurityException, IllegalAccessException, InvocationTargetException {
-        final Method parseCredentials = OIDCCredentialsProvider.class.getDeclaredMethod("parseCredentials", String.class, long.class);
+        final Method parseCredentials = OIDCCredentialsProvider.class.getDeclaredMethod("parseCredentials", String.class, long.class, String.class);
         parseCredentials.setAccessible(true);
-        BasicSessionCredentials c = (BasicSessionCredentials) parseCredentials.invoke(null, "{\"Credentials\": {\"AccessKeyId\": \"sts_ak_id\",\"AccessKeySecret\": \"sts_ak_secret\", \"SecurityToken\": \"securitytoken\",\"Expiration\": \"2021-10-20T04:27:09Z\"}}", 3600L);
+        BasicSessionCredentials c = (BasicSessionCredentials) parseCredentials.invoke(null, "{\"Credentials\": {\"AccessKeyId\": \"sts_ak_id\",\"AccessKeySecret\": \"sts_ak_secret\", \"SecurityToken\": \"securitytoken\",\"Expiration\": \"2021-10-20T04:27:09Z\"}}", 3600L, "c");
         Assert.assertEquals("sts_ak_id", c.getAccessKeyId());
         Assert.assertEquals("sts_ak_secret", c.getAccessKeySecret());
         Assert.assertEquals("securitytoken", c.getSessionToken());
+        Assert.assertEquals("c,o,w,t", CredentialPath.from(c));
         Assert.assertFalse(c.willSoonExpire());
     }
 }

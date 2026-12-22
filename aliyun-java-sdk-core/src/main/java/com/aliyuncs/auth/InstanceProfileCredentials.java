@@ -14,7 +14,12 @@ public class InstanceProfileCredentials extends BasicSessionCredentials {
 
     public InstanceProfileCredentials(String accessKeyId, String accessKeySecret, String sessionToken,
             String expiration, long roleSessionDurationSeconds) {
-        super(accessKeyId, accessKeySecret, sessionToken, roleSessionDurationSeconds);
+        this(accessKeyId, accessKeySecret, sessionToken, expiration, roleSessionDurationSeconds, "i,f,t");
+    }
+
+    InstanceProfileCredentials(String accessKeyId, String accessKeySecret, String sessionToken, String expiration,
+                               long roleSessionDurationSeconds, String path) {
+        super(accessKeyId, accessKeySecret, sessionToken, roleSessionDurationSeconds, path);
 
         SimpleDateFormat parser = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         parser.setTimeZone(TimeZone.getTimeZone("GMT"));

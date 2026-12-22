@@ -95,6 +95,7 @@ public class CLIProfileCredentialsProviderTest {
         BasicCredentials credential = (BasicCredentials) credentialsProvider.getCredentials();
         Assert.assertEquals("akid", credential.getAccessKeyId());
         Assert.assertEquals("secret", credential.getAccessKeySecret());
+        Assert.assertEquals("c,a", CredentialPath.from(credential));
 
         credentialsProvider = provider.reloadCredentialsProvider(config, "StsToken");
         Assert.assertTrue(credentialsProvider instanceof StaticCredentialsProvider);
@@ -102,6 +103,7 @@ public class CLIProfileCredentialsProviderTest {
         Assert.assertEquals("accessKeyId", sessionCredentials.getAccessKeyId());
         Assert.assertEquals("accessKeySecret", sessionCredentials.getAccessKeySecret());
         Assert.assertEquals("stsToken", sessionCredentials.getSessionToken());
+        Assert.assertEquals("c,t", CredentialPath.from(sessionCredentials));
 
         credentialsProvider = provider.reloadCredentialsProvider(config, "RamRoleArn");
         Assert.assertTrue(credentialsProvider instanceof STSAssumeRoleSessionCredentialsProvider);

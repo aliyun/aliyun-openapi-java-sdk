@@ -4,6 +4,7 @@ import com.aliyuncs.exceptions.ClientException;
 import org.junit.Test;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 
@@ -13,6 +14,30 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 public class ChainedEndpointResolverTest {
+
+    @Test
+    public void recordsWhichResolverActuallyReturnedTheAddress() throws ClientException {
+        assertSelectedSource(mock(LocationServiceEndpointResolver.class), "s");
+        assertSelectedSource(mock(UserCustomizedEndpointResolver.class), "p");
+        assertSelectedSource(new UserVpcEndpointResolver(), "l");
+        assertSelectedSource(mock(LocalConfigRegionalEndpointResolver.class), "l");
+        assertSelectedSource(mock(LocalConfigGlobalEndpointResolver.class), "l");
+        assertSelectedSource(mock(EndpointResolverRules.class), "l");
+        assertSelectedSource(mock(EndpointResolverBase.class), "u");
+    }
+
+    private void assertSelectedSource(EndpointResolverBase winner, String expectedSource) throws ClientException {
+        ResolveEndpointRequest request = new ResolveEndpointRequest("cn-hangzhou", "Ecs", "ecs", "openAPI");
+        LocalConfigGlobalEndpointResolver miss = mock(LocalConfigGlobalEndpointResolver.class);
+        if (winner instanceof UserVpcEndpointResolver) {
+            assertEquals("ecs-vpc.cn-hangzhou.aliyuncs.com",
+                    new ChainedEndpointResolver(Arrays.asList(miss, winner)).resolve(request));
+        } else {
+            when(winner.resolve(request)).thenReturn("resolved.example.com");
+            assertEquals("resolved.example.com", new ChainedEndpointResolver(Arrays.asList(miss, winner)).resolve(request));
+        }
+        assertEquals(expectedSource, request.getResolvedSource());
+    }
 
     @Test
     public void testChainedEndpointResolver() throws ClientException {

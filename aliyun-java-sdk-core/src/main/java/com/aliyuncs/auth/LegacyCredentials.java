@@ -9,6 +9,10 @@ public class LegacyCredentials implements AlibabaCloudCredentials {
         this.legacyCredential = legacyCredential;
     }
 
+    String credentialPath() {
+        return legacyCredential.credentialPath;
+    }
+
     @Override
     public String getAccessKeyId() {
         return legacyCredential.getAccessKeyId();

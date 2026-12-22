@@ -23,6 +23,33 @@ public abstract class AcsRequest<T extends AcsResponse> extends HttpRequest {
     private final Map<String, String> domainParameters = new HashMap<String, String>();
     private final Map<String, String> bodyParameters = new HashMap<String, String>();
     private UserAgentConfig userAgentConfig;
+    private String lastGeneratedUserAgent;
+    private String rawUserAgent;
+
+    String rawUserAgent() {
+        java.util.Iterator<Map.Entry<String, String>> headers = this.headers.entrySet().iterator();
+        while (headers.hasNext()) {
+            Map.Entry<String, String> header = headers.next();
+            if ("User-Agent".equalsIgnoreCase(header.getKey())) {
+                // Reusing the request should not wrap one SDK-generated segment inside another.
+                if (header.getValue() != lastGeneratedUserAgent) {
+                    rawUserAgent = header.getValue();
+                }
+                headers.remove();
+            }
+        }
+        return rawUserAgent;
+    }
+
+    /** Product request classes can provide the version packaged with their generated SDK. */
+    protected String sdkProductVersion() {
+        return null;
+    }
+
+    void setGeneratedUserAgent(String value) {
+        this.lastGeneratedUserAgent = value;
+        putHeaderParameter("User-Agent", value);
+    }
     protected ISignatureComposer composer = null;
     private String version = null;
     private String product;
