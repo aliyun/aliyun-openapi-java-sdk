@@ -9,7 +9,7 @@ import com.aliyuncs.http.ProtocolType;
 import org.junit.Assert;
 import org.junit.Test;
 
-/** Manual permission checks. Each service must return its expected result, never a RAM denial. */
+/** Live read-only checks for ECS instances, API Gateway APIs and the CDN error response. */
 public class GitHubProductAccessIT extends LiveProductSupport {
     @Test
     public void ecsDescribeInstances() throws ClientException {

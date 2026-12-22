@@ -3,7 +3,7 @@ name: STS integration
 on:
   push:
     branches: ['**']
-  workflow_dispatch: # Also exercise APIs that need separate product permissions.
+  workflow_dispatch:
 
 permissions: {}
 
@@ -56,12 +56,28 @@ jobs:
       - name: Verify read-only product calls with OIDC
         env:
           ALIBABA_CLOUD_OIDC_TOKEN_FILE: ${{ runner.temp }}/sdk-oidc-token
+        run: mvn -B -f java-sdk-function-test/pom.xml -Dtest=GitHubProductIT,GitHubProductAccessIT test
+      - name: Check live coverage and summarize the run
         run: |
-          tests=GitHubProductIT
-          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
-            tests="$tests,GitHubProductAccessIT"
-          fi
-          mvn -B -f java-sdk-function-test/pom.xml "-Dtest=$tests" test
+          python3 - <<'PYTHON'
+          import os
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          suites = [
+              ("aliyun-java-sdk-core", "GitHubOidcIT", 2),
+              ("java-sdk-function-test", "GitHubProductIT", 7),
+              ("java-sdk-function-test", "GitHubProductAccessIT", 3),
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              for module, suite, minimum in suites:
+                  report = Path(module, "target/surefire-reports", f"TEST-com.aliyuncs.{suite}.xml")
+                  cases = ElementTree.parse(report).findall("testcase")
+                  if len(cases) < minimum or any(case.find(tag) is not None for case in cases
+                                                  for tag in ("skipped", "failure", "error")):
+                      raise SystemExit(f"Missing or unsuccessful live tests in {suite}")
+                  print(f"- {suite} ({len(cases)} passed)", file=summary)
+          PYTHON
       - name: Remove temporary token
         if: always()
         run: rm -f "$RUNNER_TEMP/sdk-oidc-token"
