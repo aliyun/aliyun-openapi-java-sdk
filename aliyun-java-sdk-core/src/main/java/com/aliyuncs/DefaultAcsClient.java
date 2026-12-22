@@ -335,8 +335,7 @@ public class DefaultAcsClient implements IAcsClient {
                 request.setSysProtocol(this.clientProfile.getHttpClientConfig().getProtocolType());
             }
             String agentPrefix = UserAgentConfig.getDefaultMessage();
-            String callerAgent = UserAgentConfig.resolve(request.getSysUserAgentConfig(), this.userAgentConfig)
-                    .substring(agentPrefix.length()).trim();
+            String callerAgent = UserAgentInsights.callerAgents(this.userAgentConfig, request.getSysUserAgentConfig());
             String httpClientAgent = "HTTPClient/" + this.httpClient.getClass().getSimpleName();
             if (callerAgent.equals(httpClientAgent)) {
                 callerAgent = "";

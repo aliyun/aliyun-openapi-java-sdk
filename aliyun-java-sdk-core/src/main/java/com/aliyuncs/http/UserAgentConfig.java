@@ -18,7 +18,8 @@ public class UserAgentConfig {
 
         Properties props = new Properties();
         try {
-            java.io.InputStream stream = UserAgentConfig.class.getResourceAsStream("/project.properties");
+            java.io.InputStream stream = UserAgentConfig.class.getResourceAsStream(
+                    "/com/aliyuncs/core/sdk-ua/project.properties");
             if (stream != null) {
                 try {
                     props.load(stream);

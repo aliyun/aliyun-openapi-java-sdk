@@ -25,7 +25,7 @@ public final class CredentialPath {
             return "p,y";
         }
         if (credentials instanceof LegacyCredentials) {
-            return "p,a";
+            return ((LegacyCredentials) credentials).credentialPath();
         }
         return credentials == null ? "u" : "u,g,a";
     }

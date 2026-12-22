@@ -17,10 +17,12 @@ import com.sun.net.httpserver.HttpServer;
 import org.junit.Test;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Properties;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -172,6 +174,48 @@ public class SdkUserAgentWireTest {
             assertTrue(userAgent(), userAgent().endsWith(";ep=u;pv=n) acuc/0.1 (team/client from-request)"));
         } finally {
             client.shutdown();
+        }
+    }
+
+    @Test
+    public void ignoresApplicationVersionPropertiesAndKeepsValidCallerEntries() throws Exception {
+        assertEquals("99.0.0", versionProperty("/project.properties"));
+        String version = versionProperty("/com/aliyuncs/core/sdk-ua/project.properties");
+        assertTrue(version, version.matches("[0-9]+\\.[0-9]+\\.[0-9]+.*"));
+
+        DefaultAcsClient client = new DefaultAcsClient(DefaultProfile.getProfile("cn-hangzhou"));
+        try {
+            CommonRpcRequest request = new CommonRpcRequest("Ecs", "2014-05-26", "DescribeRegions");
+            request.setSysEndpoint(endpoint());
+            request.setSysProtocol(ProtocolType.HTTP);
+            request.setSysMethod(MethodType.GET);
+            client.appendUserAgent("bad", "with\ttab");
+            client.appendUserAgent("bad\tkey", "client");
+            client.appendUserAgent("good", "kept-value");
+            client.appendUserAgent("team", "client");
+            client.appendUserAgent("fallback", "kept");
+            request.appendUserAgent("fallback", "with\ttab");
+            request.appendUserAgent("badRequest", "with\nnewline");
+            request.appendUserAgent("team", "request");
+
+            assertEquals(200, client.doAction(request).getStatus());
+            String ua = userAgent();
+            assertTrue(ua, ua.contains(" Core/" + version + " "));
+            assertTrue(ua, ua.contains(";d=openapi-core@" + version + ";"));
+            assertTrue(ua, ua.endsWith(" acuc/0.1 (good/kept-value team/request fallback/kept)"));
+        } finally {
+            client.shutdown();
+        }
+    }
+
+    private String versionProperty(String resource) throws IOException {
+        Properties properties = new Properties();
+        InputStream input = getClass().getResourceAsStream(resource);
+        try {
+            properties.load(input);
+            return properties.getProperty("sdk.project.version");
+        } finally {
+            input.close();
         }
     }
 

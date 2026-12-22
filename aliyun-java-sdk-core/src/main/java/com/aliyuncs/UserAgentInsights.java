@@ -1,8 +1,11 @@
 package com.aliyuncs;
 
 import java.nio.charset.Charset;
-import java.util.Map;
+import com.aliyuncs.http.UserAgentConfig;
+
 import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.TreeSet;
 
 /** Internal encoding shared by the request paths of this SDK. */
@@ -87,6 +90,30 @@ final class UserAgentInsights {
             return agents(System.getenv());
         } catch (SecurityException ignored) {
             return "u";
+        }
+    }
+
+    static String callerAgents(UserAgentConfig clientConfig, UserAgentConfig requestConfig) {
+        Map<String, String> entries = new LinkedHashMap<String, String>();
+        addValidCallerAgents(entries, clientConfig);
+        addValidCallerAgents(entries, requestConfig);
+        StringBuilder caller = new StringBuilder();
+        for (Map.Entry<String, String> entry : entries.entrySet()) {
+            if (caller.length() > 0) {
+                caller.append(' ');
+            }
+            caller.append(entry.getKey()).append('/').append(entry.getValue());
+        }
+        return caller.toString().trim();
+    }
+
+    private static void addValidCallerAgents(Map<String, String> entries, UserAgentConfig config) {
+        if (config != null) {
+            for (Map.Entry<String, String> entry : config.getSysUserAgentsMap().entrySet()) {
+                if (validCallerText(entry.getKey()) && validCallerText(entry.getValue())) {
+                    entries.put(entry.getKey(), entry.getValue());
+                }
+            }
         }
     }
 

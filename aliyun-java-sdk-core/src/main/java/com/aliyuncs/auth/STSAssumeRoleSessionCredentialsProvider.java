@@ -6,10 +6,17 @@ import com.aliyuncs.auth.sts.AssumeRoleRequest;
 import com.aliyuncs.auth.sts.AssumeRoleResponse;
 import com.aliyuncs.exceptions.ClientException;
 import com.aliyuncs.exceptions.ServerException;
+import com.aliyuncs.http.FormatType;
+import com.aliyuncs.http.HttpRequest;
 import com.aliyuncs.profile.DefaultProfile;
 import com.aliyuncs.profile.IClientProfile;
+import com.aliyuncs.regions.ProductDomain;
 import com.aliyuncs.utils.AuthUtils;
 import com.aliyuncs.utils.StringUtils;
+
+import java.io.UnsupportedEncodingException;
+import java.security.InvalidKeyException;
+import java.security.NoSuchAlgorithmException;
 
 /**
  * This implementation of AlibabaCloudCredentialsProvider accesses Alibaba Cloud STS service to assume a Role and get
@@ -34,7 +41,7 @@ public class STSAssumeRoleSessionCredentialsProvider implements AlibabaCloudCred
      * The client for starting STS sessions.
      */
     private IAcsClient stsClient;
-    private final ThreadLocal<String> sourcePath = new ThreadLocal<String>();
+    private boolean usingInjectedStsClient;
     /**
      * An identifier for the assumed role session.
      */
@@ -68,7 +75,7 @@ public class STSAssumeRoleSessionCredentialsProvider implements AlibabaCloudCred
         }
         this.roleArn = roleArn;
         this.roleSessionName = getNewRoleSessionName();
-        this.stsClient = newStsClient(clientProfile, longLivedCredentialsProvider);
+        this.stsClient = new DefaultAcsClient(clientProfile, longLivedCredentialsProvider);
         this.roleSessionDurationSeconds = DEFAULT_DURATION_SECONDS;
         this.connectTimeout = 5000;
         this.readTimeout = 10000;
@@ -85,8 +92,8 @@ public class STSAssumeRoleSessionCredentialsProvider implements AlibabaCloudCred
         this.roleSessionName = roleSessionName;
         this.policy = policy;
         DefaultProfile profile = DefaultProfile.getProfile(regionId, accessKeyId, accessKeySecret);
-        this.stsClient = newStsClient(profile, new StaticCredentialsProvider(
-                new BasicCredentials(accessKeyId, accessKeySecret, source + ",a")));
+        profile.getCredential().credentialPath = source + ",a";
+        this.stsClient = new DefaultAcsClient(profile);
         this.roleSessionDurationSeconds = AuthConstant.TSC_VALID_TIME_SECONDS;
         this.connectTimeout = 5000;
         this.readTimeout = 10000;
@@ -117,6 +124,7 @@ public class STSAssumeRoleSessionCredentialsProvider implements AlibabaCloudCred
 
     public STSAssumeRoleSessionCredentialsProvider withSTSClient(IAcsClient client) {
         this.stsClient = client;
+        this.usingInjectedStsClient = true;
         return this;
     }
 
@@ -150,15 +158,15 @@ public class STSAssumeRoleSessionCredentialsProvider implements AlibabaCloudCred
 
 
         if (null != builder.credentialsProvider) {
-            this.stsClient = newStsClient(profile, builder.credentialsProvider);
+            this.stsClient = new DefaultAcsClient(profile, builder.credentialsProvider);
         } else if (!StringUtils.isEmpty(builder.securityToken)) {
             AlibabaCloudCredentialsProvider credentialsProvider = new StaticCredentialsProvider(
                     new BasicSessionCredentials(builder.accessKeyId, builder.accessKeySecret, builder.securityToken));
-            this.stsClient = newStsClient(profile, credentialsProvider);
+            this.stsClient = new DefaultAcsClient(profile, credentialsProvider);
         } else {
             AlibabaCloudCredentialsProvider credentialsProvider = new StaticCredentialsProvider(
                     new BasicCredentials(builder.accessKeyId, builder.accessKeySecret));
-            this.stsClient = newStsClient(profile, credentialsProvider);
+            this.stsClient = new DefaultAcsClient(profile, credentialsProvider);
         }
     }
 
@@ -178,7 +186,8 @@ public class STSAssumeRoleSessionCredentialsProvider implements AlibabaCloudCred
 
         assumeRoleRound += 1;
 
-        AssumeRoleRequest assumeRoleRequest = new AssumeRoleRequest();
+        SigningAssumeRoleRequest signingRequest = usingInjectedStsClient ? null : new SigningAssumeRoleRequest();
+        AssumeRoleRequest assumeRoleRequest = signingRequest == null ? new AssumeRoleRequest() : signingRequest;
         assumeRoleRequest.setRoleArn(roleArn);
         assumeRoleRequest.setRoleSessionName(roleSessionName);
         assumeRoleRequest.setDurationSeconds(roleSessionDurationSeconds);
@@ -193,27 +202,24 @@ public class STSAssumeRoleSessionCredentialsProvider implements AlibabaCloudCred
         if (null != externalId) {
             assumeRoleRequest.setExternalId(externalId);
         }
-        try {
-            AssumeRoleResponse response = stsClient.getAcsResponse(assumeRoleRequest);
-            return new BasicSessionCredentials(
-                    response.getCredentials().getAccessKeyId(),
-                    response.getCredentials().getAccessKeySecret(),
-                    response.getCredentials().getSecurityToken(),
-                    roleSessionDurationSeconds, CredentialPath.assumeRole(sourcePath.get()));
-        } finally {
-            sourcePath.remove();
-        }
+        AssumeRoleResponse response = stsClient.getAcsResponse(assumeRoleRequest);
+        return new BasicSessionCredentials(
+                response.getCredentials().getAccessKeyId(),
+                response.getCredentials().getAccessKeySecret(),
+                response.getCredentials().getSecurityToken(),
+                roleSessionDurationSeconds, CredentialPath.assumeRole(signingRequest == null ? null : signingRequest.sourcePath));
     }
 
-    private IAcsClient newStsClient(IClientProfile profile, final AlibabaCloudCredentialsProvider provider) {
-        return new DefaultAcsClient(profile, new AlibabaCloudCredentialsProvider() {
-            @Override
-            public AlibabaCloudCredentials getCredentials() throws ClientException, ServerException {
-                AlibabaCloudCredentials credential = provider.getCredentials();
-                sourcePath.set(CredentialPath.from(credential));
-                return credential;
-            }
-        });
+    private static final class SigningAssumeRoleRequest extends AssumeRoleRequest {
+        private String sourcePath;
+
+        @Override
+        public HttpRequest signRequest(Signer signer, AlibabaCloudCredentials credentials, FormatType format,
+                                       ProductDomain domain)
+                throws InvalidKeyException, UnsupportedEncodingException, NoSuchAlgorithmException {
+            sourcePath = CredentialPath.from(credentials);
+            return super.signRequest(signer, credentials, format, domain);
+        }
     }
 
     public static final class Builder {
