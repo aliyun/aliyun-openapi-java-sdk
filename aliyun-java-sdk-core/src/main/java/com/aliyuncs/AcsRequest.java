@@ -17,7 +17,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.*;
 import java.util.Map.Entry;
 
-public abstract class AcsRequest<T extends AcsResponse> extends HttpRequest {
+public abstract class AcsRequest<T extends AcsResponse> extends HttpRequest implements Cloneable {
 
     private final Map<String, String> queryParameters = new HashMap<String, String>();
     private final Map<String, String> domainParameters = new HashMap<String, String>();
@@ -69,13 +69,58 @@ public abstract class AcsRequest<T extends AcsResponse> extends HttpRequest {
     private SignatureVersion signatureVersion;
     private SignatureAlgorithm signatureAlgorithm;
     private String endpointSuffix;
-    private final Map<String, String> v4CredentialHeaders = new HashMap<String, String>();
+    private Map<String, String> v4CredentialHeaders = new HashMap<String, String>();
 
     public AcsRequest(String product) {
         super(null);
         this.headers.put("x-sdk-client", "Java/2.0.0");
         this.headers.put("x-sdk-invoke-type", "normal");
         this.product = product;
+    }
+
+    // Keep the original request for product-specific signRequest overrides.
+    // Only the resolved defaults and generated headers belong to a single send.
+    final class SigningState {
+        private final SignatureVersion version = signatureVersion;
+        private final SignatureAlgorithm algorithm = signatureAlgorithm;
+        private final String suffix = endpointSuffix;
+        private final String region = regionId;
+        private final ISignatureComposer originalComposer = composer;
+        private final Map<String, String> originalHeaders = headers;
+        private final Map<String, String> credentialHeaders = v4CredentialHeaders;
+
+        private SigningState() {
+            if (headers != null) {
+                headers = new LinkedHashMap<String, String>(headers);
+            }
+            if (v4CredentialHeaders != null) {
+                v4CredentialHeaders = new HashMap<String, String>(v4CredentialHeaders);
+            }
+            strToSign = null;
+        }
+
+        void restore() {
+            signatureVersion = version;
+            signatureAlgorithm = algorithm;
+            endpointSuffix = suffix;
+            regionId = region;
+            composer = originalComposer;
+            headers = originalHeaders;
+            v4CredentialHeaders = credentialHeaders;
+        }
+    }
+
+    final SigningState beginSigning() {
+        return new SigningState();
+    }
+
+    // Transport implementations may retain the signed request after the call.
+    final HttpRequest snapshotForTransport() {
+        try {
+            return (HttpRequest) super.clone();
+        } catch (CloneNotSupportedException impossible) {
+            throw new AssertionError(impossible);
+        }
     }
 
     public void resolveSignatureComposer() {
