@@ -120,12 +120,22 @@ public class DefaultAcsClient implements IAcsClient {
     @Override
     public <T extends AcsResponse> HttpResponse doAction(AcsRequest<T> request, String regionId, Credential credential)
             throws ClientException, ServerException {
-        resolveSignature(request);
-        Signer signer = Signer.getSigner(new LegacyCredentials(credential), request.getSysSignatureVersion(), request.getSysSignatureAlgorithm());
-        if (null == request.getSysRegionId()) {
-            request.setSysRegionId(regionId);
+        return sendWithDefaults(request, regionId, new LegacyCredentials(credential), null);
+    }
+
+    private <T extends AcsResponse> HttpResponse sendWithDefaults(AcsRequest<T> request, String regionId,
+            AlibabaCloudCredentials credentials, FormatType format) throws ClientException, ServerException {
+        AcsRequest<T>.SigningState state = request.beginSigning();
+        try {
+            if (request.getSysRegionId() == null) {
+                request.setSysRegionId(regionId);
+            }
+            resolveSignature(request);
+            Signer signer = Signer.getSigner(credentials, request.getSysSignatureVersion(), request.getSysSignatureAlgorithm());
+            return doAction(request, request.getSysRegionId(), credentials, signer, format);
+        } finally {
+            state.restore();
         }
-        return doAction(request, regionId, new LegacyCredentials(credential), signer, null);
     }
 
     @Override
@@ -193,21 +203,13 @@ public class DefaultAcsClient implements IAcsClient {
         if (null == profile) {
             throw new ClientException("SDK.InvalidProfile", "No active profile found.");
         }
-        String region = profile.getRegionId();
-        if (null == request.getSysRegionId()) {
-            request.setSysRegionId(region);
-        }
         AlibabaCloudCredentials credentials;
         if (null == credentialsProvider) {
             credentials = new AnonymousCredentials();
         } else {
             credentials = this.credentialsProvider.getCredentials();
         }
-        resolveSignature(request);
-        Signer signer = Signer.getSigner(credentials, request.getSysSignatureVersion(), request.getSysSignatureAlgorithm());
-        FormatType format = profile.getFormat();
-
-        return this.doAction(request, request.getSysRegionId(), credentials, signer, format);
+        return sendWithDefaults(request, profile.getRegionId(), credentials, profile.getFormat());
     }
 
     private <T extends AcsResponse> T parseAcsResponse(AcsRequest<T> request, HttpResponse baseResponse)
@@ -375,6 +377,9 @@ public class DefaultAcsClient implements IAcsClient {
             while (retryPolicy.shouldRetry(context)) {
                 TimeUnit.MILLISECONDS.sleep(retryPolicy.getBackoffDelay(context));
                 HttpRequest httpRequest = request.signRequest(signer, credentials, format, domain);
+                if (httpRequest == request) {
+                    httpRequest = request.snapshotForTransport();
+                }
                 Exception ex;
                 try {
                     HttpUtil.debugHttpRequest(httpRequest);

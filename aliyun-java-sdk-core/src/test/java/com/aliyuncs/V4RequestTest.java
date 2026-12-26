@@ -239,6 +239,75 @@ public class V4RequestTest {
     }
 
     @Test
+    public void typedRequestResolvesDefaultsOnEverySend() throws Exception {
+        DefaultAcsClient client = new DefaultAcsClient(DefaultProfile.getProfile("test-region", "test-key", "test-secret"));
+        IHttpClient transport = mock(IHttpClient.class);
+        HttpResponse ok = new HttpResponse("https://ecs.example.test");
+        ok.setStatus(200);
+        when(transport.syncInvoke(any(HttpRequest.class))).thenReturn(ok);
+        client.setHttpClient(transport);
+        RpcAcsRequest<AcsResponse> request = new RpcAcsRequest<AcsResponse>("Ecs", "2014-05-26", "DescribeInstances") {
+            @Override
+            public Class<AcsResponse> getResponseClass() {
+                return AcsResponse.class;
+            }
+        };
+        request.setSysEndpoint("ecs.example.test");
+        request.setSysMethod(MethodType.GET);
+        request.setSysProtocol(ProtocolType.HTTPS);
+        try {
+            client.doAction(request);
+            client.setSignatureVersion(SignatureVersion.V4);
+            client.setEndpointSuffix("one.test");
+            client.doAction(request);
+            client.setEndpointSuffix("two.test");
+            client.doAction(request, "other-region", new Credential("other-key", "test-secret"));
+            client.setSignatureVersion(SignatureVersion.V3);
+            client.doAction(request);
+            client.setSignatureVersion(SignatureVersion.V1);
+            client.doAction(request);
+
+            ArgumentCaptor<HttpRequest> capture = ArgumentCaptor.forClass(HttpRequest.class);
+            verify(transport, times(5)).syncInvoke(capture.capture());
+            List<HttpRequest> sends = capture.getAllValues();
+            Assert.assertTrue(sends.get(0).getSysUrl().contains("Signature="));
+            Assert.assertTrue(sends.get(1).getHeaderValue("Authorization").startsWith("ACS4-HMAC-SHA256 "));
+            Assert.assertEquals("one.test", ((AcsRequest<?>) sends.get(1)).getSysEndpointSuffix());
+            Assert.assertEquals("two.test", ((AcsRequest<?>) sends.get(2)).getSysEndpointSuffix());
+            Assert.assertTrue(sends.get(2).getHeaderValue("Authorization").contains("/other-region/Ecs/"));
+            Assert.assertTrue(sends.get(3).getHeaderValue("Authorization").startsWith("ACS3-HMAC-SHA256 "));
+            Assert.assertTrue(sends.get(4).getSysUrl().contains("Signature="));
+            Assert.assertNull(sends.get(4).getHeaderValue("Authorization"));
+            Assert.assertNull(sends.get(4).getHeaderValue("x-acs-content-sha256"));
+            Assert.assertEquals(sends.get(4).getSysUrl(), request.getSysUrl());
+            Assert.assertEquals(((AcsRequest<?>) sends.get(4)).getSysStrToSign(), request.getSysStrToSign());
+            Assert.assertNull(request.getSysSignatureVersion());
+            Assert.assertNull(request.getSysSignatureAlgorithm());
+            Assert.assertNull(request.getSysEndpointSuffix());
+            Assert.assertNull(request.getSysRegionId());
+
+            request.setSysSignatureVersion(SignatureVersion.V4);
+            request.setSysEndpointSuffix("override.test");
+            client.setSignatureAlgorithm(SignatureAlgorithm.ACS3_HMAC_SHA256);
+            try {
+                client.doAction(request);
+                Assert.fail("incompatible algorithm should fail before sending");
+            } catch (IllegalArgumentException expected) {
+                Assert.assertTrue(expected.getMessage().contains("Unsupported signature V4 algorithm"));
+            }
+            Assert.assertNull(request.getSysSignatureAlgorithm());
+            Assert.assertEquals(SignatureVersion.V4, request.getSysSignatureVersion());
+            Assert.assertEquals("override.test", request.getSysEndpointSuffix());
+            request.setSysSignatureAlgorithm(SignatureAlgorithm.ACS4_HMAC_SHA256);
+            client.doAction(request);
+            Assert.assertTrue(request.getSysStrToSign().startsWith("GET\n/\n"));
+            Assert.assertEquals(SignatureAlgorithm.ACS4_HMAC_SHA256, request.getSysSignatureAlgorithm());
+        } finally {
+            client.shutdown();
+        }
+    }
+
+    @Test
     public void clientDefaultsAndRequestOverridesRemainIndependent() throws Exception {
         DefaultAcsClient client = new DefaultAcsClient(DefaultProfile.getProfile("cn-hangzhou", "test-key-id", "test-secret"));
         IHttpClient transport = mock(IHttpClient.class);
