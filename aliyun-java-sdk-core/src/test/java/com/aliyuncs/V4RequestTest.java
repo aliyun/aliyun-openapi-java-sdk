@@ -241,6 +241,102 @@ public class V4RequestTest {
     }
 
     @Test
+    public void reusedRequestInheritsEachClientsProtocolUnlessExplicit() throws Exception {
+        DefaultProfile first = DefaultProfile.getProfile("first-region", "test-key", "test-secret");
+        DefaultProfile second = DefaultProfile.getProfile("second-region", "test-key", "test-secret");
+        first.getHttpClientConfig().setProtocolType(ProtocolType.HTTP);
+        second.getHttpClientConfig().setProtocolType(ProtocolType.HTTPS);
+        DefaultAcsClient http = new DefaultAcsClient(first);
+        DefaultAcsClient https = new DefaultAcsClient(second);
+        try {
+            IHttpClient transport = mock(IHttpClient.class);
+            HttpResponse ok = new HttpResponse("https://ecs.example.test");
+            ok.setStatus(200);
+            when(transport.syncInvoke(any(HttpRequest.class))).thenReturn(ok);
+            http.setHttpClient(transport);
+            https.setHttpClient(transport);
+            CommonRpcRequest request = new CommonRpcRequest("Ecs", "2014-05-26", "DescribeInstances");
+            request.setSysEndpoint("ecs.example.test");
+            http.doAction(request);
+            https.doAction(request);
+            http.setSignatureVersion(SignatureVersion.V4);
+            http.doAction(request);
+            https.doAction(request);
+            Assert.assertNull(request.getSysProtocol());
+            request.setSysProtocol(ProtocolType.HTTPS);
+            http.doAction(request);
+            Assert.assertEquals(ProtocolType.HTTPS, request.getSysProtocol());
+
+            ArgumentCaptor<HttpRequest> capture = ArgumentCaptor.forClass(HttpRequest.class);
+            verify(transport, times(5)).syncInvoke(capture.capture());
+            String[] protocols = {"http", "https", "http", "https", "https"};
+            for (int i = 0; i < protocols.length; i++) {
+                HttpRequest sent = capture.getAllValues().get(i);
+                URL url = new URL(sent.getSysUrl());
+                Assert.assertEquals(protocols[i], url.getProtocol());
+                if (i == 2 || i == 4) {
+                    Assert.assertTrue(sent.getHeaderValue("Authorization").startsWith("ACS4-HMAC-SHA256 "));
+                } else {
+                    Assert.assertTrue(url.getQuery().contains("SignatureMethod=HMAC-SHA1"));
+                    Assert.assertNull(sent.getHeaderValue("Authorization"));
+                }
+            }
+        } finally {
+            http.shutdown();
+            https.shutdown();
+        }
+    }
+
+    @Test
+    public void getAcsResponseRegionAppliesOnlyToTheCurrentCall() throws Exception {
+        DefaultAcsClient client = new DefaultAcsClient(DefaultProfile.getProfile("profile-region", "test-key", "test-secret"));
+        client.setEndpointResolver(new EndpointResolver() {
+            @Override
+            public String resolve(ResolveEndpointRequest request) {
+                return "ecs." + request.regionId + ".example.test";
+            }
+        });
+        IHttpClient transport = mock(IHttpClient.class);
+        HttpResponse ok = new HttpResponse("https://ecs.example.test");
+        ok.setStatus(200);
+        ok.setHttpContent("{}".getBytes("UTF-8"), "UTF-8", FormatType.JSON);
+        when(transport.syncInvoke(any(HttpRequest.class))).thenReturn(ok);
+        client.setHttpClient(transport);
+        CommonRpcRequest request = new CommonRpcRequest("Ecs", "2014-05-26", "DescribeInstances");
+        try {
+            client.getAcsResponse(request, "first-region");
+            client.getAcsResponse(request, "second-region");
+            client.getAcsResponse(request);
+            Assert.assertNull(request.getSysRegionId());
+            request.setSysRegionId("explicit-region");
+            client.getAcsResponse(request, "ignored-region");
+            Assert.assertEquals("explicit-region", request.getSysRegionId());
+
+            ArgumentCaptor<HttpRequest> capture = ArgumentCaptor.forClass(HttpRequest.class);
+            verify(transport, times(4)).syncInvoke(capture.capture());
+            String[] expected = {"first-region", "second-region", "profile-region", "explicit-region"};
+            for (int i = 0; i < expected.length; i++) {
+                URL url = new URL(capture.getAllValues().get(i).getSysUrl());
+                Assert.assertEquals("ecs." + expected[i] + ".example.test", url.getHost());
+                Assert.assertTrue(url.getQuery().contains("RegionId=" + expected[i]));
+                Assert.assertTrue(url.getQuery().contains("SignatureMethod=HMAC-SHA1"));
+            }
+
+            request.setSysRegionId(null);
+            ok.setStatus(400);
+            try {
+                client.getAcsResponse(request, "failed-region");
+                Assert.fail("Expected a failed response");
+            } catch (com.aliyuncs.exceptions.ClientException expectedError) {
+                Assert.assertNull(request.getSysRegionId());
+                Assert.assertNull(request.getSysProtocol());
+            }
+        } finally {
+            client.shutdown();
+        }
+    }
+
+    @Test
     public void legacyRegionOverloadsKeepTheirEndpointPrecedence() throws Exception {
         DefaultAcsClient client = new DefaultAcsClient(DefaultProfile.getProfile("profile-region", "test-key", "test-secret"));
         client.setEndpointResolver(new EndpointResolver() {

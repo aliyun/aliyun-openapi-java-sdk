@@ -170,11 +170,19 @@ public class DefaultAcsClient implements IAcsClient {
     @Override
     public <T extends AcsResponse> T getAcsResponse(AcsRequest<T> request, String regionId)
             throws ServerException, ClientException {
-        if (null == request.getSysRegionId()) {
+        // The region argument is a per-call default set before doAction captures its state.
+        boolean temporaryRegion = request.getSysRegionId() == null && regionId != null;
+        if (temporaryRegion) {
             request.setSysRegionId(regionId);
         }
-        HttpResponse baseResponse = this.doAction(request);
-        return parseAcsResponse(request, baseResponse);
+        try {
+            HttpResponse baseResponse = this.doAction(request);
+            return parseAcsResponse(request, baseResponse);
+        } finally {
+            if (temporaryRegion) {
+                request.setSysRegionId(null);
+            }
+        }
     }
 
     @SuppressWarnings("unchecked")

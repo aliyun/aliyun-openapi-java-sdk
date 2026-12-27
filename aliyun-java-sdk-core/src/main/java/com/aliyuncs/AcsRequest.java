@@ -85,6 +85,7 @@ public abstract class AcsRequest<T extends AcsResponse> extends HttpRequest impl
         private final SignatureAlgorithm algorithm = signatureAlgorithm;
         private final String suffix = endpointSuffix;
         private final String region = regionId;
+        private final ProtocolType originalProtocol = protocol;
         private final ISignatureComposer originalComposer = composer;
         // URLConnection moves the POST query into the form only for null content.
         private final byte[] originalContent = httpContent;
@@ -108,6 +109,7 @@ public abstract class AcsRequest<T extends AcsResponse> extends HttpRequest impl
             signatureAlgorithm = algorithm;
             endpointSuffix = suffix;
             regionId = region;
+            protocol = originalProtocol;
             composer = originalComposer;
             httpContent = originalContent;
             httpContentType = originalContentType;
