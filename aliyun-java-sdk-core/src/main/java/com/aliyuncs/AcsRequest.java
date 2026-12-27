@@ -79,13 +79,17 @@ public abstract class AcsRequest<T extends AcsResponse> extends HttpRequest impl
     }
 
     // Keep the original request for product-specific signRequest overrides.
-    // Only the resolved defaults and generated headers belong to a single send.
+    // Resolved defaults, headers and serialized content belong to a single send.
     final class SigningState {
         private final SignatureVersion version = signatureVersion;
         private final SignatureAlgorithm algorithm = signatureAlgorithm;
         private final String suffix = endpointSuffix;
         private final String region = regionId;
         private final ISignatureComposer originalComposer = composer;
+        // URLConnection moves the POST query into the form only for null content.
+        private final byte[] originalContent = httpContent;
+        private final FormatType originalContentType = httpContentType;
+        private final String originalEncoding = encoding;
         private final Map<String, String> originalHeaders = headers;
         private final Map<String, String> credentialHeaders = v4CredentialHeaders;
 
@@ -105,6 +109,9 @@ public abstract class AcsRequest<T extends AcsResponse> extends HttpRequest impl
             endpointSuffix = suffix;
             regionId = region;
             composer = originalComposer;
+            httpContent = originalContent;
+            httpContentType = originalContentType;
+            encoding = originalEncoding;
             headers = originalHeaders;
             v4CredentialHeaders = credentialHeaders;
         }

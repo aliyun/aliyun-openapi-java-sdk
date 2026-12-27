@@ -123,16 +123,18 @@ public class DefaultAcsClient implements IAcsClient {
         return sendWithDefaults(request, regionId, new LegacyCredentials(credential), null);
     }
 
-    private <T extends AcsResponse> HttpResponse sendWithDefaults(AcsRequest<T> request, String regionId,
+    // The explicit credential overload routes by its region argument, even when
+    // the request already has a separate RegionId for signing.
+    private <T extends AcsResponse> HttpResponse sendWithDefaults(AcsRequest<T> request, String endpointRegion,
             AlibabaCloudCredentials credentials, FormatType format) throws ClientException, ServerException {
         AcsRequest<T>.SigningState state = request.beginSigning();
         try {
             if (request.getSysRegionId() == null) {
-                request.setSysRegionId(regionId);
+                request.setSysRegionId(endpointRegion);
             }
             resolveSignature(request);
             Signer signer = Signer.getSigner(credentials, request.getSysSignatureVersion(), request.getSysSignatureAlgorithm());
-            return doAction(request, request.getSysRegionId(), credentials, signer, format);
+            return doAction(request, endpointRegion, credentials, signer, format);
         } finally {
             state.restore();
         }
@@ -209,7 +211,8 @@ public class DefaultAcsClient implements IAcsClient {
         } else {
             credentials = this.credentialsProvider.getCredentials();
         }
-        return sendWithDefaults(request, profile.getRegionId(), credentials, profile.getFormat());
+        String region = request.getSysRegionId();
+        return sendWithDefaults(request, region == null ? profile.getRegionId() : region, credentials, profile.getFormat());
     }
 
     private <T extends AcsResponse> T parseAcsResponse(AcsRequest<T> request, HttpResponse baseResponse)

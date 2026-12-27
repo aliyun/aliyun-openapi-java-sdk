@@ -2,6 +2,8 @@ package com.aliyuncs;
 
 import com.aliyuncs.auth.*;
 import com.aliyuncs.auth.signers.SignatureAlgorithm;
+import com.aliyuncs.endpoint.EndpointResolver;
+import com.aliyuncs.endpoint.ResolveEndpointRequest;
 import com.aliyuncs.http.*;
 import com.aliyuncs.profile.DefaultProfile;
 import com.aliyuncs.regions.ProductDomain;
@@ -236,6 +238,46 @@ public class V4RequestTest {
         Assert.assertEquals("/clusters/test%2Fmissing", new URL(roa.getSysUrl()).getPath());
         Assert.assertTrue(generated.getSysStrToSign().startsWith("GET\n/clusters/test%2Fmissing\n"));
         Assert.assertTrue(roa.getHeaderValue("Authorization").contains("/center/CS/aliyun_v4_request,"));
+    }
+
+    @Test
+    public void legacyRegionOverloadsKeepTheirEndpointPrecedence() throws Exception {
+        DefaultAcsClient client = new DefaultAcsClient(DefaultProfile.getProfile("profile-region", "test-key", "test-secret"));
+        client.setEndpointResolver(new EndpointResolver() {
+            @Override
+            public String resolve(ResolveEndpointRequest request) {
+                return "ecs." + request.regionId + ".example.test";
+            }
+        });
+        IHttpClient transport = mock(IHttpClient.class);
+        HttpResponse ok = new HttpResponse("https://ecs.example.test");
+        ok.setStatus(200);
+        when(transport.syncInvoke(any(HttpRequest.class))).thenReturn(ok);
+        client.setHttpClient(transport);
+        CommonRpcRequest request = new CommonRpcRequest("Ecs", "2014-05-26", "DescribeInstances");
+        request.setSysProtocol(ProtocolType.HTTPS);
+        request.setSysRegionId("request-region");
+        try {
+            client.doAction(request, "argument-region", new Credential("test-key", "test-secret"));
+            client.doAction(request);
+            request.setSysRegionId(null);
+            client.doAction(request);
+            ArgumentCaptor<HttpRequest> capture = ArgumentCaptor.forClass(HttpRequest.class);
+            verify(transport, times(3)).syncInvoke(capture.capture());
+            String[] routes = {"argument-region", "request-region", "profile-region"};
+            String[] regions = {"request-region", "request-region", "profile-region"};
+            for (int i = 0; i < routes.length; i++) {
+                HttpRequest sent = capture.getAllValues().get(i);
+                URL url = new URL(sent.getSysUrl());
+                Assert.assertEquals("ecs." + routes[i] + ".example.test", url.getHost());
+                Assert.assertTrue(url.getQuery().contains("RegionId=" + regions[i]));
+                Assert.assertTrue(url.getQuery().contains("Signature="));
+                Assert.assertNull(sent.getHeaderValue("Authorization"));
+            }
+            Assert.assertNull(request.getSysRegionId());
+        } finally {
+            client.shutdown();
+        }
     }
 
     @Test
