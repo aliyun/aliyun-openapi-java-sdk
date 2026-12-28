@@ -28,9 +28,7 @@ public class V4TransportTest {
         String customHeader;
     }
 
-    @Test
-    public void actualTransportsPreserveQueryBodyDigestAndCombinedHeaders() throws Exception {
-        final BlockingQueue<Received> requests = new LinkedBlockingQueue<Received>();
+    private HttpServer startServer(final BlockingQueue<Received> requests) throws IOException {
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/", new HttpHandler() {
             @Override
@@ -55,6 +53,53 @@ public class V4TransportTest {
             }
         });
         server.start();
+        return server;
+    }
+
+    @Test
+    public void reusedPostReturnsToLegacyFormAfterV4() throws Exception {
+        BlockingQueue<Received> requests = new LinkedBlockingQueue<Received>();
+        HttpServer server = startServer(requests);
+        DefaultProfile profile = DefaultProfile.getProfile("test-region", "test-key", "test-secret");
+        profile.getHttpClientConfig().setCompatibleMode(true);
+        DefaultAcsClient client = new DefaultAcsClient(profile);
+        try {
+            CommonRpcRequest request = new CommonRpcRequest("Ecs", "2014-05-26", "DescribeInstances");
+            request.setSysProtocol(ProtocolType.HTTP);
+            request.setSysEndpoint("127.0.0.1:" + server.getAddress().getPort());
+            request.setSysMethod(MethodType.POST);
+            request.putQueryParameter("Status", "fixture");
+            request.setSysEncoding("ISO-8859-1");
+            for (SignatureVersion version : new SignatureVersion[]{SignatureVersion.V1, SignatureVersion.V4, SignatureVersion.V1}) {
+                client.setSignatureVersion(version);
+                Assert.assertEquals(200, client.doAction(request).getStatus());
+                Received sent = requests.poll(5, TimeUnit.SECONDS);
+                Assert.assertNotNull(sent);
+                if (version == SignatureVersion.V4) {
+                    Assert.assertTrue(sent.query.contains("Status=fixture"));
+                    Assert.assertEquals(0, sent.body.length);
+                    Assert.assertNotNull(sent.digest);
+                } else {
+                    String form = new String(sent.body, "UTF-8");
+                    Assert.assertTrue(form.contains("Status=fixture"));
+                    Assert.assertTrue(form.contains("Signature="));
+                    Assert.assertTrue(sent.query == null);
+                    Assert.assertNull(sent.digest);
+                }
+            }
+            Assert.assertNull(request.getHttpContent());
+            Assert.assertEquals("ISO-8859-1", request.getSysEncoding());
+            Assert.assertEquals(FormatType.FORM, request.getHttpContentType());
+        } finally {
+            client.shutdown();
+            server.stop(0);
+        }
+    }
+
+    @Test
+    public void actualTransportsPreserveQueryBodyDigestAndCombinedHeaders() throws Exception {
+        BlockingQueue<Received> requests = new LinkedBlockingQueue<Received>();
+        HttpServer server = startServer(requests);
         try {
             for (boolean compatible : new boolean[]{false, true}) {
                 DefaultProfile profile = DefaultProfile.getProfile("cn-hangzhou", "test-key-id", "test-secret");

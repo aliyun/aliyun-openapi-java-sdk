@@ -120,12 +120,24 @@ public class DefaultAcsClient implements IAcsClient {
     @Override
     public <T extends AcsResponse> HttpResponse doAction(AcsRequest<T> request, String regionId, Credential credential)
             throws ClientException, ServerException {
-        resolveSignature(request);
-        Signer signer = Signer.getSigner(new LegacyCredentials(credential), request.getSysSignatureVersion(), request.getSysSignatureAlgorithm());
-        if (null == request.getSysRegionId()) {
-            request.setSysRegionId(regionId);
+        return sendWithDefaults(request, regionId, new LegacyCredentials(credential), null);
+    }
+
+    // The explicit credential overload routes by its region argument, even when
+    // the request already has a separate RegionId for signing.
+    private <T extends AcsResponse> HttpResponse sendWithDefaults(AcsRequest<T> request, String endpointRegion,
+            AlibabaCloudCredentials credentials, FormatType format) throws ClientException, ServerException {
+        AcsRequest<T>.SigningState state = request.beginSigning();
+        try {
+            if (request.getSysRegionId() == null) {
+                request.setSysRegionId(endpointRegion);
+            }
+            resolveSignature(request);
+            Signer signer = Signer.getSigner(credentials, request.getSysSignatureVersion(), request.getSysSignatureAlgorithm());
+            return doAction(request, endpointRegion, credentials, signer, format);
+        } finally {
+            state.restore();
         }
-        return doAction(request, regionId, new LegacyCredentials(credential), signer, null);
     }
 
     @Override
@@ -158,11 +170,19 @@ public class DefaultAcsClient implements IAcsClient {
     @Override
     public <T extends AcsResponse> T getAcsResponse(AcsRequest<T> request, String regionId)
             throws ServerException, ClientException {
-        if (null == request.getSysRegionId()) {
+        // The region argument is a per-call default set before doAction captures its state.
+        boolean temporaryRegion = request.getSysRegionId() == null && regionId != null;
+        if (temporaryRegion) {
             request.setSysRegionId(regionId);
         }
-        HttpResponse baseResponse = this.doAction(request);
-        return parseAcsResponse(request, baseResponse);
+        try {
+            HttpResponse baseResponse = this.doAction(request);
+            return parseAcsResponse(request, baseResponse);
+        } finally {
+            if (temporaryRegion) {
+                request.setSysRegionId(null);
+            }
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -193,21 +213,14 @@ public class DefaultAcsClient implements IAcsClient {
         if (null == profile) {
             throw new ClientException("SDK.InvalidProfile", "No active profile found.");
         }
-        String region = profile.getRegionId();
-        if (null == request.getSysRegionId()) {
-            request.setSysRegionId(region);
-        }
         AlibabaCloudCredentials credentials;
         if (null == credentialsProvider) {
             credentials = new AnonymousCredentials();
         } else {
             credentials = this.credentialsProvider.getCredentials();
         }
-        resolveSignature(request);
-        Signer signer = Signer.getSigner(credentials, request.getSysSignatureVersion(), request.getSysSignatureAlgorithm());
-        FormatType format = profile.getFormat();
-
-        return this.doAction(request, request.getSysRegionId(), credentials, signer, format);
+        String region = request.getSysRegionId();
+        return sendWithDefaults(request, region == null ? profile.getRegionId() : region, credentials, profile.getFormat());
     }
 
     private <T extends AcsResponse> T parseAcsResponse(AcsRequest<T> request, HttpResponse baseResponse)
@@ -375,6 +388,9 @@ public class DefaultAcsClient implements IAcsClient {
             while (retryPolicy.shouldRetry(context)) {
                 TimeUnit.MILLISECONDS.sleep(retryPolicy.getBackoffDelay(context));
                 HttpRequest httpRequest = request.signRequest(signer, credentials, format, domain);
+                if (httpRequest == request) {
+                    httpRequest = request.snapshotForTransport();
+                }
                 Exception ex;
                 try {
                     HttpUtil.debugHttpRequest(httpRequest);
